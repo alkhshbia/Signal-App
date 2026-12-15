@@ -1,0 +1,9 @@
+// Default search terms per hazard code. Pure module: shared by the app (enrichment) and the EIOS connector.
+export const HAZARD_TERMS = {
+  BIO_AWD: ['cholera', 'choléra', 'acute watery diarrhoea', 'diarrhée aqueuse'], BIO_BLOODY_DIARRHOEA: ['shigellosis', 'bloody diarrhoea', 'dysentery', 'shigellose'], BIO_SARI: ['severe acute respiratory', 'SARI', 'pneumonia'], BIO_ARI: ['respiratory illness', 'influenza'],
+  BIO_VHF: ['haemorrhagic fever', 'hemorrhagic fever', 'Ebola', 'Marburg', 'Crimean-Congo', 'fièvre hémorragique'], BIO_AFP: ['acute flaccid paralysis', 'poliovirus', 'polio'], BIO_MEASLES: ['measles', 'rougeole', 'rubella'], BIO_MENINGITIS: ['meningitis', 'méningite'],
+  BIO_DIPHTHERIA: ['diphtheria', 'diphtérie'], BIO_DENGUE: ['dengue', 'chikungunya', 'arbovirus'], BIO_MALARIA: ['malaria', 'paludisme'], BIO_JAUNDICE: ['hepatitis E', 'acute jaundice', 'hépatite'], BIO_PLAGUE: ['plague', 'peste', 'Yersinia pestis'], BIO_RABIES: ['rabies', 'rage', 'dog bite'],
+  BIO_MPOX: ['mpox', 'monkeypox', 'variole du singe'], BIO_ANIMAL_DEATHS: ['animal deaths', 'livestock deaths', 'abortion storm'], BIO_ZOONOSIS: ['Rift Valley fever', 'avian influenza', 'H5N1', 'zoonotic'], BIO_FOODBORNE: ['food poisoning', 'foodborne', 'intoxication alimentaire'],
+  CHE_SPILL: ['chemical spill', 'chemical leak'], CHE_POISONING: ['poisoning', 'intoxication'], CHE_WATER: ['water contamination'], CHE_AIR: ['air pollution', 'toxic smoke'], NAT_FLOOD: ['flood', 'inondation', 'heavy rain'], NAT_DROUGHT: ['drought', 'sécheresse', 'food insecurity'], NAT_HEAT: ['heatwave', 'extreme heat', 'canicule'], NAT_EARTHQUAKE: ['earthquake', 'séisme'], NAT_STORM: ['cyclone', 'storm'],
+  SOC_DISPLACEMENT: ['displacement', 'refugees', 'migrants'], SOC_CONFLICT: ['conflict', 'violence', 'attack'], TEC_FIRE: ['fire', 'explosion'], TEC_TRANSPORT: ['accident', 'mass casualty']
+};

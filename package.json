@@ -1,0 +1,22 @@
+{
+  "name": "signal-management",
+  "version": "1.2.0",
+  "description": "All-hazard signal management app for DHIS2 (event-based surveillance, 7-1-7, EIOS connector)",
+  "main": "src/main.js",
+  "scripts": {
+    "check": "esbuild src/main.js --bundle --format=esm --outfile=/tmp/signal-check.js --log-level=warning",
+    "metadata": "node tools/gen-metadata.mjs",
+    "connector": "sh tools/build-connector.sh",
+    "zip": "sh tools/build-connector.sh && rm -f signal-management.zip && zip -qr signal-management.zip manifest.webapp index.html styles.css icon.svg vendor src connector/eios-connector.zip"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "private": true
+}

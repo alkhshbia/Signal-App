@@ -1,0 +1,13 @@
+{
+  "version": "1.2.0",
+  "name": "Signal management",
+  "description": "All-hazard, multisectoral signal management: intake, duplicates, triage, verification, QIRA risk assessment, early action, monitoring, closure, 7-1-7 dashboard, configuration and email notifications.",
+  "appType": "APP",
+  "launch_path": "index.html",
+  "default_locale": "en",
+  "icons": { "48": "icon.svg", "128": "icon.svg" },
+  "developer": { "name": "WHO EMRO – Information Systems and Digital Health", "url": "" },
+  "activities": { "dhis": { "href": "*", "namespace": "signal-mgmt" } },
+  "authorities": [],
+  "settings": { "dashboardWidget": { "hideTitle": false } }
+}
