@@ -2,6 +2,17 @@
 
 This is an all-hazard, multisectoral **event-based surveillance signal management** app for DHIS2. It covers a signal from the first report to the early response. It was developed by the WHO Regional Office for the Eastern Mediterranean (EMRO), Information Systems and Digital Health unit, and piloted on the Djibouti DHIS2 instance.
 
+## Documentation
+
+- [User manual](docs/user-manual.md)
+- [Configuration guide](docs/configuration-guide.md)
+- [EIOS connector](connector/README.md)
+- [DHIS2 metadata](metadata/README.md)
+- [Presentation (PDF)](docs/presentation/Signal-management-on-DHIS2.pdf)
+- [Screenshots](docs/screenshots/)
+
+![Signals board](docs/screenshots/signals-board.jpg)
+
 ## Features
 
 - **Workflow.** Every signal goes through the same stages:
@@ -50,7 +61,9 @@ This is an all-hazard, multisectoral **event-based surveillance signal managemen
 
 1. Build the zip with `npm run zip`, or download it from the DHIS2 App Hub.
 2. Install it in **App Management → Manual install**.
-3. Open the app, go to **Setup → Install metadata**, then **Configuration**.
+3. Open the app, go to **Setup → Install / update metadata**, then **Configuration**.
+
+See the [Configuration guide](docs/configuration-guide.md) for the full setup.
 
 ## Repository layout
 
@@ -62,6 +75,8 @@ This is an all-hazard, multisectoral **event-based surveillance signal managemen
 | `tools/model.mjs`, `tools/gen-metadata.mjs` | Metadata model and generator (`npm run metadata`) |
 | `connector/` | EIOS → DHIS2 connector (Node.js 18+, runs on a server every minute) |
 | `vendor/` | jsPDF, html2canvas and Leaflet, with their licences |
+| `metadata/` | DHIS2 metadata package (same as `src/metadata.json`) |
+| `docs/` | User manual, configuration guide, presentation and screenshots |
 
 ## Development
 
