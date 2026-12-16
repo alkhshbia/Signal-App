@@ -1,6 +1,7 @@
 // Open-source enrichment: searches recognised surveillance sources (PubMed, WHO DON, WHO regional feeds, ECDC, outbreak
 // news, media) for the signal's hazard and area, then asks the configured AI model to summarise what is relevant.
 // Only the hazard, place names, dates and counts are sent: never reporter details; confidential signals are blocked.
+import { routeSharing } from './access.js';
 import { get, post, put, API } from './api.js';
 import { HAZARD_TERMS } from './hazard-terms.js';
 import { cfg } from './config.js';
@@ -165,7 +166,7 @@ export async function ensureSourceRoutes() {
   const out = [];
   for (const src of sources().filter(s => s.mode === 'route' && s.url)) {
     const u = new URL(src.url.replace(/\{[^}]+\}/g, 'x')); const url = `${u.protocol}//${u.host}/**`;
-    const body = { name: 'Signal management – source ' + src.name, code: routeCode(src), url, disabled: false, responseTimeoutSeconds: 30, sharing: { public: 'r-------', external: false, users: {}, userGroups: {} } };
+    const body = { name: 'Signal management – source ' + src.name, code: routeCode(src), url, disabled: false, responseTimeoutSeconds: 30, sharing: routeSharing() };
     try {
       const ex = await findRoute(routeCode(src));
       if (ex) { // a route with a stored credential is left untouched (an update would erase the secret)

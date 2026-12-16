@@ -121,7 +121,7 @@ export async function checkOverdue(signals) {
     state[s.id] = stamp; n++;
     if (n >= 20) break;
   }
-  if (n) await dsSet('notify-state', state);
+  if (n) await dsSet('notify-state', state).catch(e => console.warn('notify-state not saved', e.status));
   return n;
 }
 

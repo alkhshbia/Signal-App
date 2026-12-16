@@ -1,5 +1,6 @@
 // AI providers through a DHIS2 route (/api/routes): the API key is stored server-side in the route's auth and is never
 // returned to the browser or saved in the app configuration. Works with hosted models and local OpenAI-compatible servers.
+import { routeSharing } from './access.js';
 import { get, post, put, API } from './api.js';
 import { cfg } from './config.js';
 import { IDS } from './ids.js';
@@ -35,7 +36,7 @@ export async function saveAiRoute({ provider, endpoint, key }) {
   const p = PROVIDERS[provider] || PROVIDERS.custom; const url = endpoint || p.endpoint;
   const headers = {}; if (p.format === 'anthropic') headers['anthropic-version'] = '2023-06-01';
   const authHeaders = key ? (p.auth === 'bearer' ? { Authorization: 'Bearer ' + key } : p.auth === 'x-api-key' ? { 'x-api-key': key } : p.auth === 'api-key' ? { 'api-key': key } : null) : null;
-  const sharing = { public: '--------', external: false, users: {}, userGroups: Object.fromEntries(Object.values(IDS.userGroups).map(id => [id, { id, access: 'r-------' }])) };
+  const sharing = routeSharing(); // run: triage, assessors, managers; change: configuration admins
   const existing = await findRoute(AI_ROUTE_CODE);
   const body = { name: 'Signal management – AI (' + p.label + ')', code: AI_ROUTE_CODE, url, headers, disabled: false, sharing, responseTimeoutSeconds: 60 }; // DHIS2 default is 5 s: too short for model answers
   if (authHeaders) body.auth = { type: 'api-headers', headers: authHeaders };

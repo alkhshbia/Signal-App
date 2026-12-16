@@ -88,7 +88,8 @@ Click **+ New signal**. Required fields are marked `*`.
 - **Dates**: give the **Date of onset** or the **Date detected by source**, or both. These feed the 7-1-7 detection interval.
 - **Counts**: cases, deaths, people affected, animals affected and animal deaths.
 - **Sectors involved**, **Lead sector** (defaults from the hazard group) and **Confidentiality level**.
-- **Reporter details** are confidential and visible only to cleared users.
+- **Reporter details** are confidential. They are stored separately and only the triage, risk assessment and manager groups can read them.
+- **Confidentiality level Restricted or Confidential:** the title and report are stored the same way. Other users see only a placeholder title, such as "Confidential signal – Cholera", plus the hazard, place, dates and counts.
 
 Click **Create signal**. The app gives the signal a key such as `SIG-DJ-20261210-LTTZ7` and places it in **Raw**. It checks for possible duplicates (same hazard and area within the duplicate window). If notification rules exist, it sends the "signal created" notifications.
 
@@ -324,6 +325,7 @@ Triage these signals the same way as any other.
 | Situation | What to do |
 |---|---|
 | A button is missing | Your user groups don't allow that action. Ask a configuration admin. |
+| A signal shows a placeholder title and a 🔒 message | The signal is restricted, and your user groups can't read its details. |
 | A signal you expect is not in the list | Check the filters and the selected queue, and that the signal is in your org units. |
 | The 7-1-7 card says *Invalid* | A date is before the previous milestone. Correct it in **Edit milestones**. |
 | Emails do not arrive | Ask the administrator to check **Setup → Email server configured** and send a test email. |

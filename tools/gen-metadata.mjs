@@ -8,11 +8,12 @@ const ug = {};
 for (const [k, name] of Object.entries(userGroups)) { ug[k] = uid('ug:' + k); ids.userGroups[k] = ug[k]; }
 const share = (pub, groups) => ({ public: pub, external: false, users: {}, userGroups: Object.fromEntries(Object.entries(groups).map(([k, a]) => [ug[k], { id: ug[k], access: a }])) });
 const META_READ = share('r-------', {});
-const DATA_GROUPS = { reporters: 'r-rw----', triage: 'r-rw----', assessors: 'r-rw----', managers: 'rwrw----', viewers: 'r-r-----', admins: 'rwrw----' };
+// Metadata write is kept for configuration admins only; managers get data write, not metadata write.
+const DATA_GROUPS = { reporters: 'r-rw----', triage: 'r-rw----', assessors: 'r-rw----', managers: 'r-rw----', viewers: 'r-r-----', admins: 'rwrw----' };
 
 const md = { optionSets: [], options: [], trackedEntityAttributes: [], dataElements: [], trackedEntityTypes: [], programs: [], programStages: [], relationshipTypes: [], userGroups: [], programIndicators: [] };
 
-for (const [k, name] of Object.entries(userGroups)) md.userGroups.push({ id: ug[k], name, code: 'SIG_UG_' + snake(k), sharing: share('r-------', { managers: 'rw------', admins: 'rw------' }) });
+for (const [k, name] of Object.entries(userGroups)) md.userGroups.push({ id: ug[k], name, code: 'SIG_UG_' + snake(k), sharing: share('r-------', { admins: 'rw------' }) });
 
 for (const [k, list] of Object.entries(optionSets)) {
   const id = uid('os:' + k); ids.optionSets[k] = id;
@@ -40,20 +41,21 @@ md.trackedEntityTypes.push({ id: ids.tet, name: 'Signal', shortName: 'Signal', d
   sharing: share('--------', DATA_GROUPS) });
 
 const STAGE_ACCESS = {
-  intake: { reporters: 'r-rw----', triage: 'r-rw----', assessors: 'r-rw----', managers: 'rwrw----', viewers: 'r-r-----' },
-  sourceReport: { reporters: 'r-rw----', triage: 'r-rw----', assessors: 'r-rw----', managers: 'rwrw----', viewers: 'r-r-----' },
-  ibs: { reporters: 'r-rw----', triage: 'r-rw----', assessors: 'r-rw----', managers: 'rwrw----', viewers: 'r-r-----' },
-  triage: { triage: 'r-rw----', managers: 'rwrw----', assessors: 'r-r-----', viewers: 'r-r-----', reporters: 'r-r-----' },
-  verification: { triage: 'r-rw----', managers: 'rwrw----', assessors: 'r-r-----', viewers: 'r-r-----', reporters: 'r-r-----' },
-  risk: { assessors: 'r-rw----', managers: 'rwrw----', triage: 'r-rw----', viewers: 'r-r-----', reporters: 'r-r-----' },
-  action: { assessors: 'r-rw----', managers: 'rwrw----', triage: 'r-r-----', viewers: 'r-r-----', reporters: 'r-r-----' },
-  closure: { assessors: 'r-rw----', managers: 'rwrw----', triage: 'r-rw----', viewers: 'r-r-----', reporters: 'r-r-----' },
-  log: { reporters: 'r-rw----', triage: 'r-rw----', assessors: 'r-rw----', managers: 'rwrw----', viewers: 'r-r-----' },
-  notification: { reporters: 'r-rw----', triage: 'r-rw----', assessors: 'r-rw----', managers: 'rwrw----', viewers: 'r-r-----' },
-  s717: { assessors: 'r-rw----', managers: 'rwrw----', triage: 'r-rw----', viewers: 'r-r-----', reporters: 'r-r-----' },
-  bottleneck: { assessors: 'r-rw----', managers: 'rwrw----', triage: 'r-rw----', viewers: 'r-r-----', reporters: 'r-r-----' },
-  corrective: { assessors: 'r-rw----', managers: 'rwrw----', triage: 'r-rw----', viewers: 'r-r-----', reporters: 'r-r-----' },
-  enrichment: { assessors: 'r-rw----', managers: 'rwrw----', triage: 'r-rw----', viewers: 'r-r-----', reporters: 'r-r-----' }
+  intake: { reporters: 'r-rw----', triage: 'r-rw----', assessors: 'r-rw----', managers: 'r-rw----', viewers: 'r-r-----' },
+  sourceReport: { reporters: 'r-rw----', triage: 'r-rw----', assessors: 'r-rw----', managers: 'r-rw----', viewers: 'r-r-----' },
+  ibs: { reporters: 'r-rw----', triage: 'r-rw----', assessors: 'r-rw----', managers: 'r-rw----', viewers: 'r-r-----' },
+  triage: { triage: 'r-rw----', managers: 'r-rw----', assessors: 'r-r-----', viewers: 'r-r-----', reporters: 'r-r-----' },
+  verification: { triage: 'r-rw----', managers: 'r-rw----', assessors: 'r-r-----', viewers: 'r-r-----', reporters: 'r-r-----' },
+  risk: { assessors: 'r-rw----', managers: 'r-rw----', triage: 'r-rw----', viewers: 'r-r-----', reporters: 'r-r-----' },
+  action: { assessors: 'r-rw----', managers: 'r-rw----', triage: 'r-r-----', viewers: 'r-r-----', reporters: 'r-r-----' },
+  closure: { assessors: 'r-rw----', managers: 'r-rw----', triage: 'r-rw----', viewers: 'r-r-----', reporters: 'r-r-----' },
+  log: { reporters: 'r-rw----', triage: 'r-rw----', assessors: 'r-rw----', managers: 'r-rw----', viewers: 'r-r-----' },
+  notification: { reporters: 'r--w----', triage: 'r-rw----', assessors: 'r-rw----', managers: 'r-rw----' },
+  restricted: { reporters: 'r--w----', triage: 'r-rw----', assessors: 'r-rw----', managers: 'r-rw----' },
+  s717: { assessors: 'r-rw----', managers: 'r-rw----', triage: 'r-rw----', viewers: 'r-r-----', reporters: 'r-r-----' },
+  bottleneck: { assessors: 'r-rw----', managers: 'r-rw----', triage: 'r-rw----', viewers: 'r-r-----', reporters: 'r-r-----' },
+  corrective: { assessors: 'r-rw----', managers: 'r-rw----', triage: 'r-rw----', viewers: 'r-r-----', reporters: 'r-r-----' },
+  enrichment: { assessors: 'r-rw----', managers: 'r-rw----', triage: 'r-rw----', viewers: 'r-r-----', reporters: 'r-r-----' }
 };
 
 let order = 1;
@@ -74,7 +76,7 @@ for (const [k, name] of [['duplicateOf', 'Signal is duplicate of signal'], ['rel
   const id = uid('rt:' + k); ids.relationshipTypes[k] = id;
   md.relationshipTypes.push({ id, name, code: 'SIG_RT_' + snake(k), bidirectional: k === 'relatedTo', fromToName: k === 'duplicateOf' ? 'Duplicate of' : 'Related to', toFromName: k === 'duplicateOf' ? 'Has duplicate' : 'Related to',
     fromConstraint: { relationshipEntity: 'TRACKED_ENTITY_INSTANCE', trackedEntityType: { id: ids.tet }, program: { id: ids.program } },
-    toConstraint: { relationshipEntity: 'TRACKED_ENTITY_INSTANCE', trackedEntityType: { id: ids.tet }, program: { id: ids.program } }, sharing: share('rwrw----', {}) });
+    toConstraint: { relationshipEntity: 'TRACKED_ENTITY_INSTANCE', trackedEntityType: { id: ids.tet }, program: { id: ids.program } }, sharing: share('--------', DATA_GROUPS) });
 }
 
 const A = k => `A{${ids.attributes[k]}}`;

@@ -4,6 +4,8 @@ import { IDS } from './ids.js';
 import { cfg, hazardGroupOf } from './config.js';
 import { S, loadSignal } from './store.js';
 import { utcStamp, localDateInput } from './ui.js';
+import { optLabel } from './i18n.js';
+import { splitRestricted } from './restricted.js';
 
 export const TRANSITIONS = {
   RAW: ['TRIAGE', 'VERIFICATION', 'DISCARDED', 'DUPLICATE'],
@@ -41,8 +43,9 @@ export async function createSignal(d) {
   const key = makeKey();
   const official = d.method === 'IBS' || (c.officialChannels || []).includes(d.source);
   const hg = hazardGroupOf(d.hazard);
+  const split = splitRestricted(d, optLabel('hazard', d.hazard));
   const attrs = {
-    key, title: d.title, stage: 'RAW', method: d.method || 'EBS', hazardGroup: hg, hazard: d.hazard, leadSector: d.leadSector || c.leadSector[hg] || 'HUMAN',
+    key, title: split.title, stage: 'RAW', method: d.method || 'EBS', hazardGroup: hg, hazard: d.hazard, leadSector: d.leadSector || c.leadSector[hg] || 'HUMAN',
     sectors: (d.sectors || []).join(','), source: d.source, owner: d.owner || '', priority: d.priority || '', confidentiality: d.confidentiality || 'OPEN',
     onset: d.onset || '', detectedAt: d.detectedAt || now, notifiedAt: official ? now : '', stageEnteredAt: now,
     cases: d.cases || '', deaths: d.deaths || '', sourceCount: 1, historical: d.historical ? 'true' : '', ibsKey: d.ibsKey || '', externalRef: d.externalRef || '',
@@ -51,7 +54,8 @@ export async function createSignal(d) {
   for (const k of ['extId', 'extUrl', 'extPinnedAt', 'extBoards', 'ibsKey', 'externalRef']) if (!attrs[k]) delete attrs[k];
   const sig = { id: te, enrollment: en, orgUnit: d.orgUnit, enrolledAt: now, occurredAt: d.onset || now.slice(0, 10) };
   const events = [];
-  events.push(eventObj(sig, 'intake', { report: d.report, reliability: d.reliability, sourceDetection: d.sourceDetection, peopleAffected: d.peopleAffected, cases: d.cases, deaths: d.deaths, animals: d.animals, animalDeaths: d.animalDeaths, place: d.place, reporterName: d.reporterName, reporterPhone: d.reporterPhone, reporterOrg: d.reporterOrg, signalDefinition: d.signalDefinition }, now));
+  events.push(eventObj(sig, 'intake', { report: split.report, reliability: d.reliability, sourceDetection: d.sourceDetection, peopleAffected: d.peopleAffected, cases: d.cases, deaths: d.deaths, animals: d.animals, animalDeaths: d.animalDeaths, place: d.place, reporterOrg: d.reporterOrg, signalDefinition: d.signalDefinition }, now));
+  if (split.restricted) events.push(eventObj(sig, 'restricted', split.restricted, now));
   if (d.ibs) events.push(eventObj(sig, 'ibs', d.ibs, now));
   events.push(logEvent(sig, '', 'RAW', 'CREATED', d.method === 'IBS' ? 'Threshold rule' : ''));
   // Historical threshold periods (older than the configured window) are recorded for completeness but closed at once:

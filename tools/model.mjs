@@ -103,11 +103,16 @@ export const stages = {
     sourceDetection: ['Source detection date', 'DATE'], peopleAffected: ['People affected', 'INTEGER_ZERO_OR_POSITIVE'],
     cases: ['Cases at intake', 'INTEGER_ZERO_OR_POSITIVE'], deaths: ['Deaths at intake', 'INTEGER_ZERO_OR_POSITIVE'],
     animals: ['Animals affected', 'INTEGER_ZERO_OR_POSITIVE'], animalDeaths: ['Animal deaths', 'INTEGER_ZERO_OR_POSITIVE'],
-    place: ['Place detail (village, site)', 'TEXT'], reporterName: ['Reporter name', 'TEXT'], reporterPhone: ['Reporter phone', 'TEXT'],
-    reporterOrg: ['Reporter organisation', 'TEXT'], signalDefinition: ['Signal definition (reporter)', 'TEXT'] } },
+    place: ['Place detail (village, site)', 'TEXT'],
+    reporterOrg: ['Reporting organisation or channel', 'TEXT'], signalDefinition: ['Signal definition (reporter)', 'TEXT'] } },
   sourceReport: { name: 'Source report', repeatable: true, des: {
     srcChannel: ['Additional source channel', 'TEXT', 'source'], srcText: ['Additional report text', 'LONG_TEXT'],
-    srcReporter: ['Additional reporter', 'TEXT'], srcFromSignal: ['Merged from signal key', 'TEXT'] } },
+    srcFromSignal: ['Merged from signal key', 'TEXT'] } },
+  // Personal and confidential content lives only here. The stage is shared with the triage, risk assessment and
+  // manager groups; reporters can write to it but not read it, viewers have no access. DHIS2 enforces this.
+  restricted: { name: 'Restricted details', repeatable: true, des: {
+    rdKind: ['Restricted record type', 'TEXT'], rdTitle: ['Restricted title', 'TEXT'], rdReport: ['Restricted report text', 'LONG_TEXT'],
+    reporterName: ['Reporter name', 'TEXT'], reporterPhone: ['Reporter phone', 'TEXT'], srcReporter: ['Additional reporter', 'TEXT'] } },
   ibs: { name: 'IBS trigger', repeatable: false, des: {
     ibsRule: ['IBS rule id', 'TEXT'], ibsDataElement: ['IBS data element', 'TEXT'], ibsPeriod: ['IBS period', 'TEXT'],
     ibsObserved: ['IBS observed value', 'NUMBER'], ibsThreshold: ['IBS threshold', 'NUMBER'], ibsType: ['IBS threshold type', 'TEXT'],

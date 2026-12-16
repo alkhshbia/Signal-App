@@ -1,6 +1,6 @@
 # DHIS2 metadata
 
-`signal-management-metadata.json` is the DHIS2 metadata package for the Signal management app, version 1.2.0. It's the same file the app installs from **Setup → Install / update metadata**, which is the file `src/metadata.json`.
+`signal-management-metadata.json` is the DHIS2 metadata package for the Signal management app, version 1.3.0. It's the same file the app installs from **Setup → Install / update metadata**, which is the file `src/metadata.json`.
 
 ## Contents
 
@@ -8,9 +8,9 @@
 |---|---|
 | Tracked entity type (*Signal*) | 1 |
 | Tracker program *Signal management (all-hazard)* (`mmrtjwGq9pg`) | 1 |
-| Program stages | 14 |
+| Program stages (including *Restricted details*) | 15 |
 | Tracked entity attributes | 37 |
-| Data elements | 135 |
+| Data elements | 138 |
 | Option sets / options | 26 / 177 |
 | Relationship types (*duplicate of*, *related to*) | 2 |
 | User groups (SIG – reporters, triage and verification, risk assessors and response, managers, viewers, configuration admins) | 6 |
@@ -23,7 +23,10 @@ The file contains:
 - no organisation units;
 - no data.
 
-Sharing is set by user group only: the program is shared with the six SIG groups, and its public access is none.
+Sharing is set by user group only, and public access is none:
+- the program is shared with the six SIG groups;
+- each stage carries its own group access, and *Restricted details* is readable only by the triage, risk assessor and manager groups;
+- only configuration admins can edit the metadata.
 
 ## How to import
 

@@ -87,7 +87,14 @@ npm run metadata     # regenerate src/metadata.json and src/ids.js from tools/mo
 npm run zip          # build the connector package and signal-management.zip
 ```
 
+## Licence
+
+BSD-3-Clause; see [LICENSE](LICENSE). Bundled libraries are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 ## Security
+
+The access model enforced by DHIS2, and its known limitations, are in [SECURITY.md](SECURITY.md). Changes per version are in [CHANGELOG.md](CHANGELOG.md).
+
 
 - Never commit credentials. AI keys and source credentials are stored in DHIS2 route authentication.
 - The EIOS connector's secrets live only in `connector/.env` on the server, which is ignored by git.

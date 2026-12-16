@@ -3,7 +3,7 @@ import { t, optLabel, LANGS, setCustomLabels } from '../i18n.js';
 import { S, can, loadSignals } from '../store.js';
 import { cfg, saveConfig, hazardGroupOf, GROUP_OF_PREFIX, PLACEHOLDERS } from '../config.js';
 import { OPTION_CODES, IDS } from '../ids.js';
-import { get, post, del, dsGet, newUid } from '../api.js';
+import { get, post, del, dsGet, dsSet, newUid } from '../api.js';
 import { runScan, seedRules } from '../ibs.js';
 import { userGroups as UG_NAMES } from './ugnames.js';
 import { richEditor, isHtml, sanitizeHtml } from './richtext.js';
@@ -24,7 +24,7 @@ export function renderAdmin(root, sub) {
   if (!draft) draft = JSON.parse(JSON.stringify(cfg()));
   const bar = h('div', { class: 'save-bar' + (dirty ? ' dirty' : '') }, dirty ? h('span', null, '● ' + t('discardChanges').replace('?', '')) : null,
     h('button', { class: 'btn', disabled: !dirty, onclick: () => { draft = null; dirty = false; renderAdmin(root); } }, t('cancel')),
-    h('button', { class: 'btn btn-primary', disabled: !dirty, onclick: async () => { await saveConfig(draft, S.me.username); setCustomLabels(customLabelMap(draft)); dirty = false; draft = null; toast(t('configSaved')); renderAdmin(root); } }, t('save')));
+    h('button', { class: 'btn btn-primary', disabled: !dirty, onclick: async (e) => { e.target.disabled = true; try { await saveConfig(draft, S.me.username); } catch (x) { e.target.disabled = false; toast(x.status === 403 || x.status === 401 ? t('noWriteConfig') : x.message, 'error'); return; } setCustomLabels(customLabelMap(draft)); dirty = false; draft = null; toast(t('configSaved')); renderAdmin(root); } }, t('save')));
   mount(root, h('div', { class: 'page-head' }, h('h1', null, t('adminTitle')), bar),
     h('div', { class: 'tabs', role: 'tablist' }, TABS.map(k => h('a', { role: 'tab', 'aria-selected': tab === k, class: tab === k ? 'on' : '', href: '#/admin/' + k }, t(TAB_LABEL[k])))),
     h('div', { class: 'tab-body' }, VIEWS[tab](root)));
@@ -90,7 +90,9 @@ const VIEWS = {
     const deSel = (i, val) => { const s = select('de' + i, [], val); loadDes().then(des => { for (const d of des) s.appendChild(h('option', { value: d.id, selected: d.id === val }, d.displayName)); }); return bind(root, s, `ibsRules.${i}.dataElement`); };
     const weeksBack = input('wb', '1', 'number', { min: 1, max: 104, style: { width: '6em' } });
     const closeHist = h('input', { type: 'checkbox', checked: true });
-    return h('div', null, h('div', { class: 'card' }, h('p', null, t('ibsIntro')), cfg().lastScan ? h('p', { class: 'muted' }, t('lastScan', { d: fmtDateTime(cfg().lastScan.at) + ' · ' + JSON.stringify(cfg().lastScan.result) })) : null,
+    const lastScanP = h('p', { class: 'muted' });
+    dsGet('ibs-state', null).catch(() => null).then(st => { const ls = (st && st.lastScan) || cfg().lastScan; if (ls) lastScanP.textContent = t('lastScan', { d: fmtDateTime(ls.at) + ' · ' + JSON.stringify(ls.result) }); });
+    return h('div', null, h('div', { class: 'card' }, h('p', null, t('ibsIntro')), lastScanP,
       h('div', { class: 'filter-row' }, h('button', { class: 'btn', onclick: () => { rules.push({ id: 'ibs_' + Date.now().toString(36), name: '', dataElement: '', hazard: 'BIO_OTHER', type: 'ABSOLUTE', value: 1, min: 1, weeks: 8, level: 4, enabled: true }); mark(root); renderAdmin(root); } }, '+ ' + t('addRule')),
         h('button', { class: 'btn', onclick: async () => { draft.ibsRules = await seedRules(draft.ibsDataSet); mark(root); renderAdmin(root); } }, '↺ ' + t('seedDefaults')),
         h('label', { class: 'inline' }, t('weeksToScan'), weeksBack),
@@ -105,7 +107,7 @@ const VIEWS = {
               h('tbody', null, res.preview.map(p => h('tr', null, h('td', null, p.rule), h('td', null, p.ou), h('td', null, p.pe), h('td', null, String(p.observed)), h('td', null, String(p.threshold)), h('td', null, p.historical ? t('historical') : '')))))),
             res.preview.length < res.created ? h('p', { class: 'muted' }, `+ ${res.created - res.preview.length}`) : null), wide: true, cancelLabel: t('close') });
         } finally { e.target.disabled = false; } } }, '👁 ' + t('previewScan')),
-        h('button', { class: 'btn btn-primary', disabled: dirty, title: dirty ? t('save') + ' first' : '', onclick: async (e) => { e.target.disabled = true; try { const res = await runScan({ weeksBack: Number(weeksBack.value) || 1, closeHistorical: closeHist.checked, onProgress: (i, n) => { prog.textContent = t('scanning', { i, n }); } }); const c = { ...cfg(), lastScan: { at: new Date().toISOString(), result: { created: res.created, historical: res.historical, updated: res.updated, skipped: res.skipped } } }; await saveConfig(c, S.me.username); draft = null; await loadSignals(); toast(t('scanDone', { c: res.created, u: res.updated, s: res.skipped }) + (res.errors.length ? ` (${res.errors.length} errors: ${res.errors.slice(0, 2).join('; ')})` : ''), res.errors.length ? 'warn' : 'ok', 10000); renderAdmin(root); } finally { e.target.disabled = false; } } }, '▶ ' + t('runScan')), prog)),
+        h('button', { class: 'btn btn-primary', disabled: dirty, title: dirty ? t('save') + ' first' : '', onclick: async (e) => { e.target.disabled = true; try { const res = await runScan({ weeksBack: Number(weeksBack.value) || 1, closeHistorical: closeHist.checked, onProgress: (i, n) => { prog.textContent = t('scanning', { i, n }); } }); await dsSet('ibs-state', { lastScan: { at: new Date().toISOString(), by: S.me.username, result: { created: res.created, historical: res.historical, updated: res.updated, skipped: res.skipped } } }).catch(x => console.warn('ibs-state', x)); await loadSignals(); toast(t('scanDone', { c: res.created, u: res.updated, s: res.skipped }) + (res.errors.length ? ` (${res.errors.length} errors: ${res.errors.slice(0, 2).join('; ')})` : ''), res.errors.length ? 'warn' : 'ok', 10000); renderAdmin(root); } finally { e.target.disabled = false; } } }, '▶ ' + t('runScan')), prog)),
       h('div', { class: 'card table-wrap' }, h('table', { class: 'table compact' }, h('thead', null, h('tr', null, [t('enabled'), t('ruleName'), t('dataElement'), t('hazard'), t('ruleType'), t('ruleValue'), t('ruleMin'), t('ruleWeeks'), t('ruleLevel'), ''].map(x => h('th', null, x)))),
         h('tbody', null, rules.map((r, i) => h('tr', null, h('td', null, bind(root, checkbox('en' + i, r.enabled !== false), `ibsRules.${i}.enabled`)), h('td', null, bind(root, input('n' + i, r.name), `ibsRules.${i}.name`)), h('td', null, deSel(i, r.dataElement)),
           h('td', null, bind(root, select('h' + i, opts('hazard'), r.hazard, { empty: false }), `ibsRules.${i}.hazard`)), h('td', null, bind(root, select('t' + i, [{ value: 'ABSOLUTE', label: t('absolute') }, { value: 'MEAN_SD', label: t('meanSd') }, { value: 'PCT', label: t('pctIncrease') }], r.type, { empty: false }), `ibsRules.${i}.type`)),

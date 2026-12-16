@@ -1,3 +1,4 @@
+import { restrictedView, displayTitle, MASKED_REPORT } from '../restricted.js';
 import { h, mount, field, select, input, textarea, yesNo, checkbox, formValues, missingRequired, toast, modal, fmtDate, fmtDateTime, fmtDuration, emptyState, badge, utcStamp, localDateInput } from '../ui.js';
 import { t, optLabel, getLang } from '../i18n.js';
 import { S, can, loadSignal, ouLabel, ouName, findDuplicates, findRelated, stageClock, isOpen } from '../store.js';
@@ -34,7 +35,7 @@ function draw(root) {
     h('div', { class: 'crumbs' }, h('a', { href: '#/queues' }, '‹ ' + t('navQueues'))),
     h('div', { class: 'sig-head card' },
       h('div', { class: 'sig-title' }, h('div', null, h('span', { class: 'key big' }, a.key), ' ', stageBadge(a.stage), ' ', originBadge(sig), a.historical === 'true' ? badge(t('historical'), 'b-muted') : null, a.confidentiality && a.confidentiality !== 'OPEN' ? badge('🔒 ' + optLabel('confidentiality', a.confidentiality), 'b-warn') : null),
-        h('h1', null, a.title || optLabel('hazard', a.hazard))),
+        h('h1', null, displayTitle(sig) || optLabel('hazard', a.hazard))),
       h('div', { class: 'sig-meta' },
         kv(t('hazard'), optLabel('hazard', a.hazard)), kv(t('location'), ouLabel(sig.orgUnit)), kv(t('risk'), riskBadge(a.risk)), kv(t('owner'), a.owner),
         kv(t('sla'), slaBadge(sig)), kv(t('leadSector'), optLabel('sector', a.leadSector)), kv(t('received'), fmtDateTime(sig.enrolledAt)), kv(t('priority'), optLabel('priority', a.priority))),
@@ -73,12 +74,13 @@ const TAB = {
   overview(sig) {
     const intake = lastOf(sig, 'intake') || { v: {} }; const ibs = lastOf(sig, 'ibs'); const v = intake.v;
     const srcs = (sig.events || []).filter(e => e.stage === 'sourceReport');
-    const showConf = can('viewConfidential');
+    const rv = restrictedView(sig);
     const clock = stageClock(sig);
     const mark = (st) => h('span', { class: 'badge m-' + st }, st === 'met' ? '✓ ' + t('met') : st === 'missed' ? '✕ ' + t('missed') : st === 'pending' ? '… ' + t('notReached') : st === 'historical' ? t('historical') : '—');
     return h('div', { class: 'grid2' },
       h('div', null,
-        section(t('originalReport'), h('pre', { class: 'report' }, v.report || '—')),
+        rv.hidden ? h('div', { class: 'alert warn' }, '🔒 ', t('restrictedHidden')) : null,
+        section(t('originalReport') + (rv.restrictedSig && !rv.hidden ? ' 🔒' : ''), h('pre', { class: 'report' }, (rv.restrictedSig && rv.report) || v.report || '—')),
         ibs ? section(t('ibsTrigger'), h('div', { class: 'kv-grid' }, kv(t('rule'), (cfg().ibsRules.find(r => r.id === ibs.v.ibsRule) || {}).name || ibs.v.ibsRule), kv(t('period'), ibs.v.ibsPeriod), kv(t('observed'), ibs.v.ibsObserved), kv(t('threshold'), `${ibs.v.ibsThreshold} (${ibs.v.ibsType})`)),
           (() => { try { const tr = JSON.parse(ibs.v.ibsTrend || '[]'); return tr.length ? h('div', null, h('h4', null, t('trend')), lineChart(tr.map(([p, val]) => ({ label: p, value: Number(val) || 0 })), { height: 140 })) : null; } catch { return null; } })(),
           h('a', { class: 'link', target: '_blank', rel: 'noopener', href: `${CONTEXT}/dhis-web-aggregate-data-entry/index.html#/?dataSetId=${cfg().ibsDataSet}&orgUnitId=${sig.orgUnit}&periodId=${ibs.v.ibsPeriod}` }, t('viewData') + ' ↗')) : null,
@@ -90,8 +92,9 @@ const TAB = {
           kv(t('onset'), fmtDate(sig.a.onset)), kv(t('detection'), fmtDate(v.sourceDetection)), kv(t('cases'), sig.a.cases), kv(t('deaths'), sig.a.deaths),
           kv(t('peopleAffected'), v.peopleAffected), kv(t('animalsAffected'), v.animals), kv(t('animalDeaths'), v.animalDeaths),
           kv(t('sectors'), (sig.a.sectors || '').split(',').filter(Boolean).map(s => optLabel('sector', s)).join(', ')), kv(t('source') + ' #', sig.a.sourceCount || 1),
-          showConf ? kv(t('reporterName'), v.reporterName) : null, showConf ? kv(t('reporterPhone'), v.reporterPhone) : null, showConf ? kv(t('reporterOrg'), v.reporterOrg) : null)),
-        srcs.length ? section(`${t('source')} (${srcs.length})`, srcs.map(e => h('div', { class: 'src' }, h('div', { class: 'sub' }, `${fmtDateTime(e.createdAt)} · ${optLabel('source', e.v.srcChannel)} ${e.v.srcFromSignal ? '· ⧉ ' + e.v.srcFromSignal : ''}`), h('pre', { class: 'report small' }, e.v.srcText || ''), showConf && e.v.srcReporter ? h('div', { class: 'sub' }, e.v.srcReporter) : null))) : null),
+          rv.reporterName || rv.reporterPhone ? kv(t('reporterName'), rv.reporterName) : null, rv.reporterPhone ? kv(t('reporterPhone'), rv.reporterPhone) : null, kv(t('reporterOrg'), v.reporterOrg))),
+        srcs.length ? section(`${t('source')} (${srcs.length})`, srcs.map(e => h('div', { class: 'src' }, h('div', { class: 'sub' }, `${fmtDateTime(e.createdAt)} · ${optLabel('source', e.v.srcChannel)} ${e.v.srcFromSignal ? '· ⧉ ' + e.v.srcFromSignal : ''}`), h('pre', { class: 'report small' }, e.v.srcText || ''), null))) : null),
+        rv.sources.length ? section(t('restrictedSources') + ' 🔒', rv.sources.map(e => h('div', { class: 'src' }, h('div', { class: 'sub' }, fmtDateTime(e.createdAt) + (e.v.srcReporter ? ' · ' + e.v.srcReporter : '')), e.v.rdTitle ? h('pre', { class: 'report small' }, `${e.v.rdTitle}\n\n${e.v.rdReport || ''}`) : null))) : null,
       h('div', null,
         section(t('stageClock'), clock.status === 'none' ? h('p', { class: 'muted' }, t('noClock')) : h('div', { class: 'kv-grid' }, kv(t('target'), clock.targetH ? fmtDuration(clock.targetH) : fmtDate(sig.a.nextReview)), kv(t('elapsed'), clock.elapsedH !== null && clock.elapsedH !== undefined ? fmtDuration(clock.elapsedH) : '—'), kv(t('remaining'), slaBadge(sig)))),
         (() => { const k = k717(sig); const cell = (lab, x) => h('tr', null, h('td', null, lab), h('td', null, x.days !== null && x.days !== undefined ? `${x.days} ${t('days')}` : '—'), h('td', null, `≤ ${x.target}`), h('td', null, mark717(x.status)));
@@ -219,7 +222,9 @@ async function triageForm(root) {
         await transition(sig, { to, stageEvent: { stage: 'triage', values }, attrs, action: 'TRIAGE_' + out, reason: v.notes, relationships: rels });
         const intake = lastOf(sig, 'intake') || { v: {} };
         const full = await loadSignal(orig.id);
-        await addEvents(full, [{ stage: 'sourceReport', values: { srcChannel: sig.a.source, srcText: `${sig.a.title}\n\n${intake.v.report || ''}`, srcReporter: [intake.v.reporterName, intake.v.reporterPhone].filter(Boolean).join(' / '), srcFromSignal: sig.a.key } }], { sourceCount: (Number(full.a.sourceCount) || 1) + (Number(sig.a.sourceCount) || 1) }, 'DUPLICATE_MERGED', sig.a.key);
+        const rv = restrictedView(sig); const who = [rv.reporterName, rv.reporterPhone, intake.v.reporterOrg].filter(Boolean).join(' / ');
+        await addEvents(full, [{ stage: 'sourceReport', values: { srcChannel: sig.a.source, srcText: rv.restrictedSig ? MASKED_REPORT : `${sig.a.title}\n\n${intake.v.report || ''}`, srcFromSignal: sig.a.key } },
+          ...(who || rv.title ? [{ stage: 'restricted', values: { rdKind: 'SOURCE', srcReporter: who, ...(rv.title ? { rdTitle: rv.title, rdReport: rv.report } : {}) } }] : [])], { sourceCount: (Number(full.a.sourceCount) || 1) + (Number(sig.a.sourceCount) || 1) }, 'DUPLICATE_MERGED', sig.a.key);
         toast(t('transitionDone', { stage: optLabel('stage', to) })); refresh(root); return true;
       }
       const fullT = await transition(sig, { to, stageEvent: { stage: 'triage', values }, attrs, action: 'TRIAGE_' + out, reason: v.notes || optLabel('discardReason', values.triageDiscard) });

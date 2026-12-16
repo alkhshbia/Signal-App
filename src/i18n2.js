@@ -1,5 +1,13 @@
 // Labels for 7-1-7, dashboards, reports, enrichment, AI, contacts and rich text (added in v1.1).
 export const EN = {
+  restrictedHidden: "This signal is restricted. Its title, report and reporter details are visible only to the triage, risk assessment and manager groups.",
+  restrictedSources: "Restricted source details",
+  noWriteConfig: "You cannot change the configuration: only members of \"SIG - Configuration admins\" can save it.",
+  checkAccessDs: "Configuration and app state protected by DHIS2 sharing",
+  checkRestricted: "Reporter details and restricted signals in the \"Restricted details\" stage",
+  applyAccess: "Apply access rules",
+  accessApplied: "Access rules applied.",
+  restrictedHint: "Restricted and confidential signals: the title, report and reporter details are stored so that only the triage, risk assessment and manager groups can read them.",
   tabEios: "EIOS",
   byOrigin: "Signals by origin system",
   originSystem: "Origin system",
@@ -113,6 +121,14 @@ export const EN = {
   tab717: '7-1-7', tabAi: 'AI', tabSources: 'Sources', open: 'Open', closed: 'Closed', key: 'Key', stage: 'Stage', title: 'Title', reason: 'Reason', from: 'From', to: 'To', status: 'Status', description: 'Description', interval: 'Interval', target: 'Target', actual: 'Actual', created: 'Created', responsible: 'Responsible', completed: 'Completed', overdue: 'Overdue', atRisk: 'At risk', onTrack: 'On track', cases: 'Cases', deaths: 'Deaths', hazard: 'Hazard', hazardGroup: 'Hazard group', location: 'Location', source: 'Source', owner: 'Owner', risk: 'Risk', emergence: 'Emergence', detected: 'Detected', notified: 'Notified', responseDone: 'Early response completed'
 };
 export const FR = {
+  restrictedHidden: "Ce signal est restreint. Son titre, son rapport et les coordonnées du rapporteur ne sont visibles que par les groupes tri, évaluation du risque et gestionnaires.",
+  restrictedSources: "Détails restreints des sources",
+  noWriteConfig: "Vous ne pouvez pas modifier la configuration : seuls les membres de « SIG - Configuration admins » peuvent l’enregistrer.",
+  checkAccessDs: "Configuration et état de l’application protégés par le partage DHIS2",
+  checkRestricted: "Coordonnées des rapporteurs et signaux restreints dans l’étape « Détails restreints »",
+  applyAccess: "Appliquer les règles d’accès",
+  accessApplied: "Règles d’accès appliquées.",
+  restrictedHint: "Signaux restreints et confidentiels : le titre, le rapport et les coordonnées du rapporteur ne sont lisibles que par les groupes tri, évaluation du risque et gestionnaires.",
   tabEios: "EIOS",
   byOrigin: "Signaux par système d’origine",
   originSystem: "Système d’origine",

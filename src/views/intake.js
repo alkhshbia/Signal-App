@@ -1,3 +1,4 @@
+import { MASKED_REPORT } from '../restricted.js';
 import { h, mount, field, select, input, textarea, formValues, missingRequired, toast, modal, utcStamp, fmtDate } from '../ui.js';
 import { t, optLabel, getLang } from '../i18n.js';
 import { S, can, findDuplicates, ouLabel, ouName } from '../store.js';
@@ -44,7 +45,7 @@ export function renderIntake(root) {
     field(t('animalsAffected'), input('animals', '', 'number', { min: 0 })), field(t('animalDeaths'), input('animalDeaths', '', 'number', { min: 0 })),
     h('div', { class: 'span2' }, h('div', { class: 'field' }, h('label', null, t('sectors')), sectorBoxes)),
     field(t('leadSector'), leadSel),
-    field(t('confidentiality'), select('confidentiality', opts('confidentiality'), 'OPEN')),
+    field(t('confidentiality'), select('confidentiality', opts('confidentiality'), 'OPEN'), { hint: t('restrictedHint') }),
     h('fieldset', { class: 'span2 confidential' }, h('legend', null, '🔒 ' + t('confidential')),
       h('div', { class: 'form-grid' }, field(t('reporterName'), input('reporterName')), field(t('reporterPhone'), input('reporterPhone', '', 'tel')), field(t('reporterOrg'), input('reporterOrg')))),
     h('div', { class: 'span2 form-actions' }, h('div', { class: 'form-error', role: 'alert' }), h('a', { class: 'btn', href: '#/queues' }, t('cancel')), h('button', { type: 'submit', class: 'btn btn-primary' }, t('createSignal'))));
@@ -76,7 +77,10 @@ export function renderIntake(root) {
       if (choice === 'new') { await doCreate(); return true; }
       const target = S.signals.find(s => s.id === choice);
       const full = await import('../store.js').then(m => m.loadSignal(target.id));
-      await addEvents(full, [{ stage: 'sourceReport', values: { srcChannel: data.source, srcText: `${data.title}\n\n${data.report}`, srcReporter: [data.reporterName, data.reporterPhone, data.reporterOrg].filter(Boolean).join(' / ') } }], { sourceCount: (Number(full.a.sourceCount) || 1) + 1 }, 'SOURCE_ADDED', `${optLabel('source', data.source)}: ${data.title}`);
+      const who = [data.reporterName, data.reporterPhone, data.reporterOrg].filter(Boolean).join(' / ');
+      const restrictedNew = ['RESTRICTED', 'CONFIDENTIAL'].includes(data.confidentiality);
+      await addEvents(full, [{ stage: 'sourceReport', values: { srcChannel: data.source, srcText: restrictedNew ? MASKED_REPORT : `${data.title}\n\n${data.report}` } },
+        ...(who || restrictedNew ? [{ stage: 'restricted', values: { rdKind: 'SOURCE', srcReporter: who, ...(restrictedNew ? { rdTitle: data.title, rdReport: data.report } : {}) } }] : [])], { sourceCount: (Number(full.a.sourceCount) || 1) + 1 }, 'SOURCE_ADDED', `${optLabel('source', data.source)}: ${data.title}`);
       toast(t('attached', { key: target.a.key })); location.hash = '#/signal/' + target.id; return true;
     } });
   });

@@ -52,6 +52,8 @@ Decide these before configuring:
    - saves the default configuration and seeds IBS rules from the data set.
 
    It is safe to run again after an upgrade: it updates in place and keeps data.
+
+   It also applies the access rules: data store and route sharing. When upgrading from 1.2.x, it first moves reporter details and the content of restricted signals into the **Restricted details** stage.
 4. **Check the Readiness check.** Every line should show **OK**:
    - program installed;
    - configuration saved;
@@ -64,6 +66,7 @@ Decide these before configuring:
 
 **Other Setup buttons:**
 - **Assign program to all org units:** use it after adding new org units.
+- **Apply access rules:** re-applies the data store and route sharing, for example after the EIOS connector user has run for the first time.
 - **Add me to the managers and admins groups.**
 
 ![Setup and readiness](screenshots/setup.jpg)
@@ -74,9 +77,9 @@ Decide these before configuring:
 |---|---|---|
 | Tracked entity type | 1 | *Signal* |
 | Tracker program | 1 | *Signal management (all-hazard)*, UID `mmrtjwGq9pg` |
-| Program stages | 14 | Intake, Source report, IBS trigger, Triage, Verification, Risk assessment, Early action, Closure, Workflow log, 7-1-7 record, 7-1-7 bottleneck / enabler, 7-1-7 corrective action, Open-source enrichment, Notification log |
+| Program stages | 15 | Intake, Source report, **Restricted details**, IBS trigger, Triage, Verification, Risk assessment, Early action, Closure, Workflow log, 7-1-7 record, 7-1-7 bottleneck / enabler, 7-1-7 corrective action, Open-source enrichment, Notification log |
 | Tracked entity attributes | 37 | Key, title, stage, hazard, risk, owner, dates, origin system, external ID (unique)… |
-| Data elements | 135 | Stage data |
+| Data elements | 138 | Stage data |
 | Option sets / options | 26 / 177 | Hazards, stages, outcomes, 7-1-7 statuses… |
 | Relationship types | 2 | *is duplicate of*, *is related to* |
 | User groups | 6 | See [Users and roles](#3-users-and-roles) |
@@ -89,7 +92,10 @@ The app also uses the data store namespace **`signal-mgmt`**:
 | `config` | All settings on the Configuration page |
 | `config-history` | Previous versions of `config`, which can be restored |
 | `notify-state` | Which overdue reminders were already sent |
+| `ibs-state` | Result of the last threshold scan |
 | `eios-state` | EIOS connector status and run history |
+
+Each key has its own DHIS2 sharing: only **SIG - Configuration admins** can change the configuration. The full access model, which DHIS2 enforces, is in [SECURITY.md](../SECURITY.md).
 
 ## 3. Users and roles
 
@@ -107,6 +113,10 @@ Roles come from membership of the six DHIS2 user groups. Each user's geography c
 **Where to manage members:**
 - in **Configuration → Users**: type a username and click **Add user to group**, or **Remove**;
 - or in the DHIS2 **Users** app.
+
+These roles are enforced by DHIS2 sharing on the program stages, data store entries and routes, not only by the app; see [SECURITY.md](../SECURITY.md). In particular:
+- reporter details, and the title and report of restricted or confidential signals, are readable only by the triage, risk assessor and manager groups;
+- only configuration admins can save the configuration or change user group membership.
 
 Each user also needs:
 - an email address in their DHIS2 profile to receive email (the Users tab shows *no email* when it is missing);
