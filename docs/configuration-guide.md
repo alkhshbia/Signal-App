@@ -43,7 +43,7 @@ Decide these before configuring:
 
 1. **Install the app.**
    - From the DHIS2 App Hub: **App Management → App Hub → Signal management**.
-   - Or install the zip manually: **App Management → Manual install**. Build the zip with `npm run zip`, or download it from the repository releases.
+   - Or install the zip manually: **App Management → Manual install**. Build the zip with `npm run build`, or download it from the repository releases.
 2. **Open the app and go to Setup.**
 3. **Click Install / update metadata.** This imports `src/metadata.json`; the same file is in [`metadata/`](../metadata/). The import:
    - uses the fixed UIDs in the file;

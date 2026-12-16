@@ -48,7 +48,7 @@ export async function renderSetup(root) {
       h('button', { class: 'btn btn-primary', disabled: !(S.superuser || can('configure')), onclick: async (e) => {
         e.target.disabled = true; log.hidden = false; log.textContent = t('loading');
         try {
-          const md = await fetch('./src/metadata.json', { cache: 'no-store' }).then(r => r.json());
+          const md = JSON.parse(JSON.stringify((await import('../metadata.json')).default));
           const importMd = (m) => post('/metadata?importStrategy=CREATE_AND_UPDATE&atomicMode=ALL&identifier=UID', m).catch(err => err.body || { status: 'ERROR', message: err.message });
           const say = (x) => { log.textContent += '\n' + x; };
           // Signals recorded before 1.3.0 keep reporter details in shared stages: move them to "Restricted details" first.

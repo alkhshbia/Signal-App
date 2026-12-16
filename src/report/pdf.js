@@ -1,12 +1,11 @@
 // PDF export: rasterises each block of a report or dashboard with html2canvas and lays the blocks out on A4 pages with
 // jsPDF, breaking pages between blocks (tall blocks are sliced). Libraries are vendored and loaded on first use.
+import { loadScript } from '../appBase.js';
 let libs = null;
-function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Cannot load ' + src)); document.head.appendChild(s); }); }
 export async function pdfLibs() {
   if (libs) return libs;
-  const base = new URL('../../vendor/', import.meta.url).href;
-  if (!window.html2canvas) await loadScript(base + 'html2canvas.min.js');
-  if (!window.jspdf) await loadScript(base + 'jspdf.umd.min.js');
+  if (!window.html2canvas) await loadScript('vendor/html2canvas.min.js');
+  if (!window.jspdf) await loadScript('vendor/jspdf.umd.min.js');
   libs = { html2canvas: window.html2canvas, jsPDF: window.jspdf.jsPDF };
   return libs;
 }

@@ -1,6 +1,9 @@
 node_modules/
+build/
+.d2/
 *.zip
 .env
 connector/.env
 connector/lib/
 .DS_Store
+src/locales/

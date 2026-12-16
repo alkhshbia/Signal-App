@@ -1,22 +1,24 @@
 {
   "name": "signal-management",
   "version": "1.3.0",
-  "description": "All-hazard signal management app for DHIS2 (event-based surveillance, 7-1-7, EIOS connector)",
-  "main": "src/main.js",
+  "description": "All-hazard signal management for DHIS2: event-based surveillance, risk assessment, 7-1-7, EIOS connector",
+  "license": "BSD-3-Clause",
+  "private": true,
   "scripts": {
-    "check": "esbuild src/main.js --bundle --format=esm --outfile=/tmp/signal-check.js --log-level=warning",
+    "build": "npm run connector && d2-app-scripts build",
+    "start": "d2-app-scripts start",
+    "deploy": "d2-app-scripts deploy",
     "metadata": "node tools/gen-metadata.mjs",
     "connector": "sh tools/build-connector.sh",
-    "zip": "sh tools/build-connector.sh && rm -f signal-management.zip && zip -qr signal-management.zip manifest.webapp index.html styles.css icon.svg vendor src connector/eios-connector.zip"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "BSD-3-Clause",
-  "dependencies": {
-    "leaflet": "^1.9.4"
+    "check": "esbuild src/main.js --bundle --format=esm --outfile=/tmp/signal-check.js --log-level=warning"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2"
+    "@dhis2/cli-app-scripts": "^12.12.1",
+    "esbuild": "^0.25.0"
   },
-  "private": true
+  "dependencies": {
+    "@dhis2/app-runtime": "^3.14.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
 }

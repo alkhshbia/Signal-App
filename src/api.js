@@ -7,7 +7,7 @@ export const CONTEXT = (() => {
   return j > -1 ? href.slice(0, j) : window.location.origin;
 })();
 export const API = CONTEXT + '/api';
-export const APP_URL = window.location.href.split('#')[0];
+export const APP_URL = window.location.href.split('#')[0]; // links to signals: <APP_URL>#/signal/<id>
 
 export class ApiError extends Error {
   constructor(message, status, body) { super(message); this.status = status; this.body = body; }

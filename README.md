@@ -59,7 +59,7 @@ This is an all-hazard, multisectoral **event-based surveillance signal managemen
 
 ## Install
 
-1. Build the zip with `npm run zip`, or download it from the DHIS2 App Hub.
+1. Build the zip with `npm run build` (it is written to `build/bundle/`), or download it from the DHIS2 App Hub.
 2. Install it in **App Management → Manual install**.
 3. Open the app, go to **Setup → Install / update metadata**, then **Configuration**.
 
@@ -69,23 +69,27 @@ See the [Configuration guide](docs/configuration-guide.md) for the full setup.
 
 | Path | Contents |
 |---|---|
-| `manifest.webapp`, `index.html`, `styles.css`, `icon.svg` | App shell |
-| `src/` | App code (plain ES modules, no build step), and the generated `metadata.json` |
+| `d2.config.js`, `package.json` | DHIS2 App Platform configuration (`@dhis2/cli-app-scripts`) |
+| `src/App.jsx` | App Platform entry point: mounts the app's screens |
+| `src/` | App code (plain ES modules), `styles.css`, and the generated `metadata.json` |
 | `src/views/` | Screens (signals, dashboards, reports, configuration, setup) |
 | `tools/model.mjs`, `tools/gen-metadata.mjs` | Metadata model and generator (`npm run metadata`) |
 | `connector/` | EIOS → DHIS2 connector (Node.js 18+, runs on a server every minute) |
-| `vendor/` | jsPDF, html2canvas and Leaflet, with their licences |
+| `public/` | Static files served with the app: `vendor/` (jsPDF, html2canvas and Leaflet, with their licences), the app icon, and the connector package built into `public/connector/` |
 | `metadata/` | DHIS2 metadata package (same as `src/metadata.json`) |
 | `docs/` | User manual, configuration guide, presentation and screenshots |
 
 ## Development
 
 ```bash
-npm install          # esbuild (bundle check only) and leaflet
-npm run check        # bundle check: catches import and syntax errors
+npm install          # DHIS2 App Platform tooling (@dhis2/cli-app-scripts), React for the entry point
+npm start            # development server against a DHIS2 instance (App Platform)
+npm run build        # build/bundle/Signal-management-<version>.zip, with the connector package
+npm run check        # quick bundle check: catches import and syntax errors
 npm run metadata     # regenerate src/metadata.json and src/ids.js from tools/model.mjs
-npm run zip          # build the connector package and signal-management.zip
 ```
+
+The app is built with the DHIS2 App Platform. Its screens are plain DOM modules; it does not use the DHIS2 UI library.
 
 ## Licence
 

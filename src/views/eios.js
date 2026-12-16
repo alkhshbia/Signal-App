@@ -6,7 +6,7 @@ import { OPTION_CODES } from '../ids.js';
 import { dsGet, dsSet } from '../api.js';
 import { DEFAULT_EIOS, nextDue } from '../eios-core.js';
 
-const APP_BASE = new URL('.', location.href).href.replace(/#.*$/, '');
+import { APP_BASE } from '../appBase.js';
 const INTERVALS = [0, 5, 10, 15, 30, 60, 120, 360];
 
 export async function eiosState() { return (await dsGet('eios-state', {})) || {}; }

@@ -22,6 +22,7 @@ Changes requested by the DHIS2 App Hub review.
   - a new **Apply access rules** button re-applies only the sharing;
   - two new readiness checks report whether the protections are in place.
 - **Saving without permission:** the app now shows a clear message when DHIS2 refuses a configuration save.
+- **DHIS2 App Platform:** the app is now built with `@dhis2/cli-app-scripts` (`npm run build`), as the review recommended. The screens are unchanged and still don't use the DHIS2 UI library. Static files moved to `public/`.
 - **EIOS connector:** unchanged. Version 1.2.x keeps working with this release.
 
 See `SECURITY.md` for the full access model and its known limitations.
