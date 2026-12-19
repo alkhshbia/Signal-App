@@ -35,10 +35,10 @@ importers:
         version: 3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@dhis2/d2-i18n':
         specifier: ^1.1.3
-        version: 1.2.0(typescript@5.9.3)
+        version: 1.2.0(typescript@6.0.3)
       '@dhis2/ui':
         specifier: ^10.11.0
-        version: 10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@5.9.3)
+        version: 10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@6.0.3)
       dhis2-app-kit:
         specifier: workspace:1.1.2
         version: link:packages/dhis2-app-kit
@@ -84,7 +84,7 @@ importers:
     devDependencies:
       '@dhis2/cli-app-scripts':
         specifier: 12.12.1
-        version: 12.12.1(@types/babel__core@7.20.5)(@types/node@26.6.12)(bare-buffer@3.7.4)(postcss@8.5.35)(react@18.3.1)(terser@5.51.4)(type-fest@4.41.0)(typescript@5.9.3)
+        version: 12.12.1(@types/babel__core@7.20.5)(@types/node@26.6.12)(bare-buffer@3.7.4)(postcss@8.5.35)(react@18.3.1)(terser@5.51.4)(type-fest@4.41.0)(typescript@6.0.3)
       '@dhis2/config-eslint':
         specifier: ^0.4.0
         version: 0.4.0(eslint@9.39.5)
@@ -101,8 +101,8 @@ importers:
         specifier: ^3.7.4
         version: 3.10.3
       typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+        specifier: ^6.0.3
+        version: 6.0.3
       vite:
         specifier: 7.3.8
         version: 7.3.8(@types/node@26.6.12)(terser@5.51.4)
@@ -114,10 +114,10 @@ importers:
         version: 3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@dhis2/d2-i18n':
         specifier: ^1.1.0
-        version: 1.2.0(typescript@5.9.3)
+        version: 1.2.0(typescript@6.0.3)
       '@dhis2/ui':
         specifier: ^9.0.0 || ^10.0.0
-        version: 10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@5.9.3)
+        version: 10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@6.0.3)
       dhis2-data:
         specifier: workspace:1.0.1
         version: link:../dhis2-data
@@ -162,13 +162,13 @@ importers:
         version: 3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@dhis2/d2-i18n':
         specifier: ^1.1.0
-        version: 1.2.0(typescript@5.9.3)
+        version: 1.2.0(typescript@6.0.3)
 
   packages/dhis2-i18n-kit:
     dependencies:
       '@dhis2/d2-i18n':
         specifier: ^1.1.0
-        version: 1.2.0(typescript@5.9.3)
+        version: 1.2.0(typescript@6.0.3)
 
   packages/dhis2-notify:
     dependencies:
@@ -197,10 +197,10 @@ importers:
         version: 3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@dhis2/d2-i18n':
         specifier: ^1.1.0
-        version: 1.2.0(typescript@5.9.3)
+        version: 1.2.0(typescript@6.0.3)
       '@dhis2/ui':
         specifier: ^9.0.0 || ^10.0.0
-        version: 10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@5.9.3)
+        version: 10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@6.0.3)
       prop-types:
         specifier: ^15.8.0
         version: 15.8.1
@@ -5280,6 +5280,11 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
+  typescript@6.0.3:
+    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
   uglify-js@3.19.3:
     resolution: {integrity: sha512-v3Xu+yuwBXisp6QYTcH4UbH+xYJXqnq2m/LtQVWKWzYc1iehYnLixoQDN9FH6/j9/oybfd6W9Ghwkl8+UMKTKQ==}
     engines: {node: '>=0.8.0'}
@@ -6493,10 +6498,10 @@ snapshots:
 
   '@bcoe/v8-coverage@0.2.3': {}
 
-  '@dhis2-ui/alert@10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
+  '@dhis2-ui/alert@10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
     dependencies:
       '@dhis2-ui/portal': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2/d2-i18n': 1.2.0(typescript@5.9.3)
+      '@dhis2/d2-i18n': 1.2.0(typescript@6.0.3)
       '@dhis2/prop-types': 3.1.2(prop-types@15.8.1)
       '@dhis2/ui-constants': 10.23.0
       '@dhis2/ui-icons': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -6530,15 +6535,15 @@ snapshots:
       react-dom: 18.3.1(react@18.3.1)
       styled-jsx: 4.0.1(@babel/core@7.29.19)(react@18.3.1)
 
-  '@dhis2-ui/calendar@10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@5.9.3)':
+  '@dhis2-ui/calendar@10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@6.0.3)':
     dependencies:
       '@dhis2-ui/button': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/card': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/input': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/layer': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/popper': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2/d2-i18n': 1.2.0(typescript@5.9.3)
-      '@dhis2/multi-calendar-dates': 3.2.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)
+      '@dhis2/d2-i18n': 1.2.0(typescript@6.0.3)
+      '@dhis2/multi-calendar-dates': 3.2.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@6.0.3)
       '@dhis2/prop-types': 3.1.2(prop-types@15.8.1)
       '@dhis2/ui-constants': 10.23.0
       '@dhis2/ui-icons': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -6635,14 +6640,14 @@ snapshots:
       react-dom: 18.3.1(react@18.3.1)
       styled-jsx: 4.0.1(@babel/core@7.29.19)(react@18.3.1)
 
-  '@dhis2-ui/file-input@10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
+  '@dhis2-ui/file-input@10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
     dependencies:
       '@dhis2-ui/button': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/field': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/label': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/loader': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/status-icon': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2/d2-i18n': 1.2.0(typescript@5.9.3)
+      '@dhis2/d2-i18n': 1.2.0(typescript@6.0.3)
       '@dhis2/prop-types': 3.1.2(prop-types@15.8.1)
       '@dhis2/ui-constants': 10.23.0
       '@dhis2/ui-icons': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -6652,7 +6657,7 @@ snapshots:
       react-dom: 18.3.1(react@18.3.1)
       styled-jsx: 4.0.1(@babel/core@7.29.19)(react@18.3.1)
 
-  '@dhis2-ui/header-bar@10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
+  '@dhis2-ui/header-bar@10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
     dependencies:
       '@dhis2-ui/box': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/button': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
@@ -6667,7 +6672,7 @@ snapshots:
       '@dhis2-ui/modal': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/user-avatar': 10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2/app-runtime': 3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@dhis2/d2-i18n': 1.2.0(typescript@5.9.3)
+      '@dhis2/d2-i18n': 1.2.0(typescript@6.0.3)
       '@dhis2/prop-types': 3.1.2(prop-types@15.8.1)
       '@dhis2/ui-constants': 10.23.0
       '@dhis2/ui-icons': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -6819,14 +6824,14 @@ snapshots:
       react-dom: 18.3.1(react@18.3.1)
       styled-jsx: 4.0.1(@babel/core@7.29.19)(react@18.3.1)
 
-  '@dhis2-ui/organisation-unit-tree@10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
+  '@dhis2-ui/organisation-unit-tree@10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
     dependencies:
       '@dhis2-ui/button': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/checkbox': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/loader': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/node': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2/app-runtime': 3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@dhis2/d2-i18n': 1.2.0(typescript@5.9.3)
+      '@dhis2/d2-i18n': 1.2.0(typescript@6.0.3)
       '@dhis2/prop-types': 3.1.2(prop-types@15.8.1)
       '@dhis2/ui-constants': 10.23.0
       classnames: 2.5.1
@@ -6835,11 +6840,11 @@ snapshots:
       react-dom: 18.3.1(react@18.3.1)
       styled-jsx: 4.0.1(@babel/core@7.29.19)(react@18.3.1)
 
-  '@dhis2-ui/pagination@10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
+  '@dhis2-ui/pagination@10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
     dependencies:
       '@dhis2-ui/button': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2-ui/select': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2/d2-i18n': 1.2.0(typescript@5.9.3)
+      '@dhis2-ui/select': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
+      '@dhis2/d2-i18n': 1.2.0(typescript@6.0.3)
       '@dhis2/prop-types': 3.1.2(prop-types@15.8.1)
       '@dhis2/ui-constants': 10.23.0
       '@dhis2/ui-icons': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -6912,7 +6917,7 @@ snapshots:
       react-dom: 18.3.1(react@18.3.1)
       styled-jsx: 4.0.1(@babel/core@7.29.19)(react@18.3.1)
 
-  '@dhis2-ui/select@10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
+  '@dhis2-ui/select@10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
     dependencies:
       '@dhis2-ui/box': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/button': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
@@ -6926,7 +6931,7 @@ snapshots:
       '@dhis2-ui/popper': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/status-icon': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/tooltip': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2/d2-i18n': 1.2.0(typescript@5.9.3)
+      '@dhis2/d2-i18n': 1.2.0(typescript@6.0.3)
       '@dhis2/prop-types': 3.1.2(prop-types@15.8.1)
       '@dhis2/ui-constants': 10.23.0
       '@dhis2/ui-icons': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -6936,13 +6941,13 @@ snapshots:
       react-dom: 18.3.1(react@18.3.1)
       styled-jsx: 4.0.1(@babel/core@7.29.19)(react@18.3.1)
 
-  '@dhis2-ui/selector-bar@10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
+  '@dhis2-ui/selector-bar@10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
     dependencies:
       '@dhis2-ui/button': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/card': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/layer': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/popper': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2/d2-i18n': 1.2.0(typescript@5.9.3)
+      '@dhis2/d2-i18n': 1.2.0(typescript@6.0.3)
       '@dhis2/ui-constants': 10.23.0
       '@dhis2/ui-icons': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       classnames: 2.5.1
@@ -6951,7 +6956,7 @@ snapshots:
       react-dom: 18.3.1(react@18.3.1)
       styled-jsx: 4.0.1(@babel/core@7.29.19)(react@18.3.1)
 
-  '@dhis2-ui/sharing-dialog@10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
+  '@dhis2-ui/sharing-dialog@10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
     dependencies:
       '@dhis2-ui/box': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/button': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
@@ -6963,12 +6968,12 @@ snapshots:
       '@dhis2-ui/modal': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/notice-box': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/popper': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2-ui/select': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
+      '@dhis2-ui/select': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/tab': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/tooltip': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/user-avatar': 10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2/app-runtime': 3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@dhis2/d2-i18n': 1.2.0(typescript@5.9.3)
+      '@dhis2/d2-i18n': 1.2.0(typescript@6.0.3)
       '@dhis2/prop-types': 3.1.2(prop-types@15.8.1)
       '@dhis2/ui-constants': 10.23.0
       '@dhis2/ui-icons': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -7015,9 +7020,9 @@ snapshots:
       react-dom: 18.3.1(react@18.3.1)
       styled-jsx: 4.0.1(@babel/core@7.29.19)(react@18.3.1)
 
-  '@dhis2-ui/table@10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
+  '@dhis2-ui/table@10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
     dependencies:
-      '@dhis2/d2-i18n': 1.2.0(typescript@5.9.3)
+      '@dhis2/d2-i18n': 1.2.0(typescript@6.0.3)
       '@dhis2/prop-types': 3.1.2(prop-types@15.8.1)
       '@dhis2/ui-constants': 10.23.0
       '@dhis2/ui-icons': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -7064,7 +7069,7 @@ snapshots:
       react-dom: 18.3.1(react@18.3.1)
       styled-jsx: 4.0.1(@babel/core@7.29.19)(react@18.3.1)
 
-  '@dhis2-ui/transfer@10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
+  '@dhis2-ui/transfer@10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
     dependencies:
       '@dhis2-ui/button': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/field': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
@@ -7072,7 +7077,7 @@ snapshots:
       '@dhis2-ui/intersection-detector': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/loader': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/tooltip': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2/d2-i18n': 1.2.0(typescript@5.9.3)
+      '@dhis2/d2-i18n': 1.2.0(typescript@6.0.3)
       '@dhis2/prop-types': 3.1.2(prop-types@15.8.1)
       '@dhis2/ui-constants': 10.23.0
       '@dnd-kit/core': 6.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -7093,12 +7098,12 @@ snapshots:
       react-dom: 18.3.1(react@18.3.1)
       styled-jsx: 4.0.1(@babel/core@7.29.19)(react@18.3.1)
 
-  '@dhis2/app-adapter@12.12.1(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(@dhis2/ui@10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@5.9.3))(classnames@2.5.1)(moment@2.31.0)(prop-types@15.8.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
+  '@dhis2/app-adapter@12.12.1(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(@dhis2/ui@10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@6.0.3))(classnames@2.5.1)(moment@2.31.0)(prop-types@15.8.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
     dependencies:
       '@dhis2/app-runtime': 3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@dhis2/d2-i18n': 1.2.0(typescript@5.9.3)
+      '@dhis2/d2-i18n': 1.2.0(typescript@6.0.3)
       '@dhis2/pwa': 12.12.1
-      '@dhis2/ui': 10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@5.9.3)
+      '@dhis2/ui': 10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@6.0.3)
       classnames: 2.5.1
       moment: 2.31.0
       prop-types: 15.8.1
@@ -7166,13 +7171,13 @@ snapshots:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
 
-  '@dhis2/app-shell@12.12.1(@babel/core@7.29.19)(typescript@5.9.3)':
+  '@dhis2/app-shell@12.12.1(@babel/core@7.29.19)(typescript@6.0.3)':
     dependencies:
-      '@dhis2/app-adapter': 12.12.1(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(@dhis2/ui@10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@5.9.3))(classnames@2.5.1)(moment@2.31.0)(prop-types@15.8.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
+      '@dhis2/app-adapter': 12.12.1(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(@dhis2/ui@10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@6.0.3))(classnames@2.5.1)(moment@2.31.0)(prop-types@15.8.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2/app-runtime': 3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@dhis2/d2-i18n': 1.2.0(typescript@5.9.3)
+      '@dhis2/d2-i18n': 1.2.0(typescript@6.0.3)
       '@dhis2/pwa': 12.12.1
-      '@dhis2/ui': 10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@5.9.3)
+      '@dhis2/ui': 10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@6.0.3)
       classnames: 2.5.1
       moment: 2.31.0
       post-robot: 10.0.46
@@ -7186,7 +7191,7 @@ snapshots:
       - react-native
       - typescript
 
-  '@dhis2/cli-app-scripts@12.12.1(@types/babel__core@7.20.5)(@types/node@26.6.12)(bare-buffer@3.7.4)(postcss@8.5.35)(react@18.3.1)(terser@5.51.4)(type-fest@4.41.0)(typescript@5.9.3)':
+  '@dhis2/cli-app-scripts@12.12.1(@types/babel__core@7.20.5)(@types/node@26.6.12)(bare-buffer@3.7.4)(postcss@8.5.35)(react@18.3.1)(terser@5.51.4)(type-fest@4.41.0)(typescript@6.0.3)':
     dependencies:
       '@babel/core': 7.29.19
       '@babel/plugin-syntax-dynamic-import': 7.8.3(@babel/core@7.29.19)
@@ -7199,7 +7204,7 @@ snapshots:
       '@babel/preset-env': 7.29.17(@babel/core@7.29.19)
       '@babel/preset-react': 7.29.17(@babel/core@7.29.19)
       '@babel/preset-typescript': 7.29.17(@babel/core@7.29.19)
-      '@dhis2/app-shell': 12.12.1(@babel/core@7.29.19)(typescript@5.9.3)
+      '@dhis2/app-shell': 12.12.1(@babel/core@7.29.19)(typescript@6.0.3)
       '@dhis2/cli-helpers-engine': 3.2.2(patch_hash=2abf2c61a50b29aa2a48abc6b7248ca3968c22e8d289a66b602c015bac88e85c)
       '@jest/core': 27.5.1
       '@pmmmwh/react-refresh-webpack-plugin': 0.5.17(react-refresh@0.11.0)(type-fest@4.41.0)(webpack@5.113.0(postcss@8.5.35))
@@ -7223,7 +7228,7 @@ snapshots:
       html-webpack-plugin: 5.6.8(webpack@5.113.0(postcss@8.5.35))
       http-proxy: 1.18.1
       i18next-conv: 17.0.0
-      i18next-scanner: 3.3.0(typescript@5.9.3)
+      i18next-scanner: 3.3.0(typescript@6.0.3)
       inquirer: 7.3.3
       lodash: 4.18.1
       mini-css-extract-plugin: 2.10.2(webpack@5.113.0(postcss@8.5.35))
@@ -7311,7 +7316,7 @@ snapshots:
       '@typescript-eslint/parser': 8.76.0(eslint@9.39.5)(typescript@5.9.3)
       eslint: 9.39.5
       eslint-config-prettier: 10.2.0(eslint@9.39.5)
-      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.76.0(eslint@9.39.5)(typescript@5.9.3))(eslint@9.39.5)
+      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.76.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5)
       eslint-plugin-react: 7.37.5(eslint@9.39.5)
       eslint-plugin-react-hooks: 7.1.1(eslint@9.39.5)
       globals: 16.5.0
@@ -7328,19 +7333,19 @@ snapshots:
     dependencies:
       prettier: 3.10.3
 
-  '@dhis2/d2-i18n@1.2.0(typescript@5.9.3)':
+  '@dhis2/d2-i18n@1.2.0(typescript@6.0.3)':
     dependencies:
       '@types/i18next': 11.9.3
-      i18next: 26.3.4(typescript@5.9.3)
+      i18next: 26.3.4(typescript@6.0.3)
       moment: 2.31.0
     transitivePeerDependencies:
       - typescript
 
   '@dhis2/data-engine@3.18.0': {}
 
-  '@dhis2/multi-calendar-dates@3.2.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)':
+  '@dhis2/multi-calendar-dates@3.2.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@6.0.3)':
     dependencies:
-      '@dhis2/d2-i18n': 1.2.0(typescript@5.9.3)
+      '@dhis2/d2-i18n': 1.2.0(typescript@6.0.3)
       '@js-temporal/polyfill': 0.5.1
       classnames: 2.5.1
       react: 18.3.1
@@ -7363,15 +7368,15 @@ snapshots:
     dependencies:
       prop-types: 15.8.1
 
-  '@dhis2/ui-forms@10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
+  '@dhis2/ui-forms@10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))':
     dependencies:
       '@dhis2-ui/button': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/checkbox': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/field': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2-ui/file-input': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
+      '@dhis2-ui/file-input': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/input': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/radio': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2-ui/select': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
+      '@dhis2-ui/select': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/switch': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/text-area': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2/prop-types': 3.1.2(prop-types@15.8.1)
@@ -7390,12 +7395,12 @@ snapshots:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
 
-  '@dhis2/ui@10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@5.9.3)':
+  '@dhis2/ui@10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@6.0.3)':
     dependencies:
-      '@dhis2-ui/alert': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
+      '@dhis2-ui/alert': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/box': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/button': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2-ui/calendar': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@5.9.3)
+      '@dhis2-ui/calendar': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))(typescript@6.0.3)
       '@dhis2-ui/card': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/center': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/checkbox': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
@@ -7404,8 +7409,8 @@ snapshots:
       '@dhis2-ui/css': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/divider': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/field': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2-ui/file-input': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2-ui/header-bar': 10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
+      '@dhis2-ui/file-input': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
+      '@dhis2-ui/header-bar': 10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/help': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/input': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/intersection-detector': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
@@ -7418,29 +7423,29 @@ snapshots:
       '@dhis2-ui/modal': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/node': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/notice-box': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2-ui/organisation-unit-tree': 10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2-ui/pagination': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
+      '@dhis2-ui/organisation-unit-tree': 10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
+      '@dhis2-ui/pagination': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/popover': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/popper': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/portal': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/radio': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/required': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/segmented-control': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2-ui/select': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2-ui/selector-bar': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2-ui/sharing-dialog': 10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
+      '@dhis2-ui/select': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
+      '@dhis2-ui/selector-bar': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
+      '@dhis2-ui/sharing-dialog': 10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/switch': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/tab': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2-ui/table': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
+      '@dhis2-ui/table': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/tag': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/text-area': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/tooltip': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
-      '@dhis2-ui/transfer': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
+      '@dhis2-ui/transfer': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2-ui/user-avatar': 10.23.0(@dhis2/app-runtime@3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2/app-runtime': 3.18.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@dhis2/d2-i18n': 1.2.0(typescript@5.9.3)
+      '@dhis2/d2-i18n': 1.2.0(typescript@6.0.3)
       '@dhis2/ui-constants': 10.23.0
-      '@dhis2/ui-forms': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
+      '@dhis2/ui-forms': 10.23.0(@dhis2/d2-i18n@1.2.0(typescript@6.0.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@4.0.1(@babel/core@7.29.19)(react@18.3.1))
       '@dhis2/ui-icons': 10.23.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       prop-types: 15.8.1
       react: 18.3.1
@@ -9321,7 +9326,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-module-utils@2.14.0(@typescript-eslint/parser@8.76.0(eslint@9.39.5)(typescript@5.9.3))(eslint-import-resolver-node@0.3.10)(eslint@9.39.5):
+  eslint-module-utils@2.14.0(@typescript-eslint/parser@8.76.0(eslint@9.39.5)(typescript@6.0.3))(eslint-import-resolver-node@0.3.10)(eslint@9.39.5):
     dependencies:
       debug: 3.2.7
     optionalDependencies:
@@ -9331,7 +9336,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.76.0(eslint@9.39.5)(typescript@5.9.3))(eslint@9.39.5):
+  eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.76.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5):
     dependencies:
       '@rtsao/scc': 1.1.0
       array-includes: 3.2.1
@@ -9342,7 +9347,7 @@ snapshots:
       doctrine: 2.1.0
       eslint: 9.39.5
       eslint-import-resolver-node: 0.3.10
-      eslint-module-utils: 2.14.0(@typescript-eslint/parser@8.76.0(eslint@9.39.5)(typescript@5.9.3))(eslint-import-resolver-node@0.3.10)(eslint@9.39.5)
+      eslint-module-utils: 2.14.0(@typescript-eslint/parser@8.76.0(eslint@9.39.5)(typescript@6.0.3))(eslint-import-resolver-node@0.3.10)(eslint@9.39.5)
       hasown: 2.0.4
       is-core-module: 2.18.0
       is-glob: 4.0.3
@@ -9874,7 +9879,7 @@ snapshots:
       gettext-parser: 9.1.1
       p-from-callback: 3.0.0
 
-  i18next-scanner@3.3.0(typescript@5.9.3):
+  i18next-scanner@3.3.0(typescript@6.0.3):
     dependencies:
       acorn: 8.19.2
       acorn-dynamic-import: 4.0.0(acorn@8.19.2)
@@ -9889,7 +9894,7 @@ snapshots:
       eol: 0.9.1
       esprima-next: 5.8.4
       gulp-sort: 2.0.0
-      i18next: 27.2.12(typescript@5.9.3)
+      i18next: 27.2.12(typescript@6.0.3)
       lodash: 4.18.1
       parse5: 6.0.1
       sortobject: 4.17.0
@@ -9899,13 +9904,13 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  i18next@26.3.4(typescript@5.9.3):
+  i18next@26.3.4(typescript@6.0.3):
     optionalDependencies:
-      typescript: 5.9.3
+      typescript: 6.0.3
 
-  i18next@27.2.12(typescript@5.9.3):
+  i18next@27.2.12(typescript@6.0.3):
     optionalDependencies:
-      typescript: 5.9.3
+      typescript: 6.0.3
 
   iconv-lite@0.4.24:
     dependencies:
@@ -11837,6 +11842,8 @@ snapshots:
       - tsrs
 
   typescript@5.9.3: {}
+
+  typescript@6.0.3: {}
 
   uglify-js@3.19.3:
     optional: true
