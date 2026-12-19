@@ -1,0 +1,8 @@
+.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacers-dp12, 12px);
+    padding: var(--spacers-dp48, 48px) var(--spacers-dp16, 16px);
+    color: var(--colors-grey700, #4a5768);
+}

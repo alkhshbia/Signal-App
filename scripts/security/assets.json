@@ -1,0 +1,22 @@
+{
+  "vendor/leaflet.js": {
+    "name": "leaflet",
+    "version": "1.9.4",
+    "sha256": "dc71f8a6880bc3ca1bd9fa8dc5f1af48c702dc510b0a78240a07c5feed7ce935"
+  },
+  "vendor/jspdf.umd.min.js": {
+    "name": "jspdf",
+    "version": "4.2.1",
+    "sha256": "97cff153c9765f25b5bafb6938f33239fb98f3211759e1aa56ff9a5186c81649"
+  },
+  "vendor/html2canvas.min.js": {
+    "name": "html2canvas",
+    "version": "1.4.1",
+    "sha256": "e87e550794322e574a1fda0c1549a3c70dae5a93d9113417a429016838eab8cb"
+  },
+  "connector/eios-connector.zip": {
+    "name": "eios-connector",
+    "version": "1.2.0",
+    "sha256": "41f51abef6de41eb16da19b1fa38fad2ba6241149c929448d47bbf3da10d893c"
+  }
+}

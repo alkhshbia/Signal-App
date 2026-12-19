@@ -1,0 +1,200 @@
+diff --git a/lib/cache/fetchAndExtract.js b/lib/cache/fetchAndExtract.js
+index 197a2da2575931d05a4ef4693b840846efa94691..bd2b8501bd150946f78ea3e83baad96219ee61d8 100644
+--- a/lib/cache/fetchAndExtract.js
++++ b/lib/cache/fetchAndExtract.js
+@@ -1,107 +1,71 @@
+ const path = require('path')
++const { promisify } = require('util')
++const { pipeline } = require('stream')
++const axios = require('axios')
+ const chalk = require('chalk')
+ const fs = require('fs-extra')
+-const request = require('request')
+ const tar = require('tar')
+ const reporter = require('../reporter') // TODO: generalize
+ 
++const pipelineAsync = promisify(pipeline)
++
+ module.exports = async ({ url, name, tmpLoc, outLoc, raw, requestOpts }) => {
+-    const p = new Promise((resolve, reject) => {
+-        const downloadStream = request
+-            .get(url, requestOpts)
+-            .on('error', (e) => {
+-                reporter.dumpErr(e)
+-                reporter.error(`[CACHE] Failed to fetch ${name} from ${url}`)
+-                reject()
+-            })
+-            .on('warn', reporter.warn)
++    let response
++    try {
++        response = await axios.get(url, {
++            ...(requestOpts || {}),
++            responseType: 'stream',
++            validateStatus: (status) => status >= 200 && status <= 399,
++        })
++    } catch (error) {
++        reporter.dumpErr(error)
++        reporter.error(`[CACHE] Failed to fetch ${name} from ${url}`)
++        throw error
++    }
+ 
+-        fs.ensureDirSync(path.dirname(outLoc))
++    fs.ensureDirSync(path.dirname(outLoc))
++    const downloadStream = response.data
+ 
+-        if (
+-            !raw &&
+-            (url.substr(-7) === '.tar.gz' || url.substr(-4) === '.tar')
+-        ) {
+-            reporter.debug(
+-                `[CACHE] Fetching and extracting ${chalk.bold(name)}`
+-            )
+-            reporter.debug(`[CACHE]   from ${chalk.bold(url)}`)
+-            reporter.debug(`[CACHE]   to ${chalk.bold(outLoc)}`)
+-            reporter.debug(`[CACHE]   tmpLoc ${chalk.bold(tmpLoc)}`)
+-            fs.ensureDirSync(tmpLoc)
+-            downloadStream
+-                .on('response', (response) => {
+-                    //Simple check here, assume all 2xx and 3xx codes is ok
+-                    if (
+-                        response.statusCode >= 200 &&
+-                        response.statusCode <= 399
+-                    ) {
+-                        downloadStream.resume()
+-                    } else {
+-                        reject(
+-                            `Failed to download ${chalk.bold(
+-                                url
+-                            )}, got statusCode ${response.statusCode}`
+-                        )
+-                    }
+-                })
+-                .pipe(
+-                    tar.extract({
+-                        strip: 1,
+-                        cwd: tmpLoc,
+-                    })
+-                )
+-                .on('end', async () => {
+-                    try {
+-                        await fs.move(tmpLoc, outLoc)
+-                        resolve(outLoc)
+-                    } catch (e) {
+-                        reject(
+-                            `Failed to rename ${chalk.bold(
+-                                tmpLoc
+-                            )} to ${chalk.bold(outLoc)}`
+-                        )
+-                    }
+-                })
+-                .on('error', function (err) {
+-                    reporter.debug('[CACHE] Extraction error')
+-                    reporter.dumpErr(err)
+-                    reject(err)
+-                })
+-        } else {
+-            reporter.debug(`[CACHE] Fetching ${chalk.bold(name)}`)
+-            reporter.debug(`[CACHE]   from ${chalk.bold(url)}`)
+-            reporter.debug(`[CACHE]   to ${chalk.bold(outLoc)}`)
+-            const writeStream = fs.createWriteStream(outLoc)
+-            downloadStream
+-                .on('response', (response) => {
+-                    //Simple check here, assume all 2xx and 3xx codes is ok
+-                    if (
+-                        response.statusCode >= 200 &&
+-                        response.statusCode <= 399
+-                    ) {
+-                        downloadStream.resume()
+-                    } else {
+-                        reject(
+-                            `Failed to download ${chalk.bold(
+-                                url
+-                            )}, got statusCode ${response.statusCode}`
+-                        )
+-                    }
+-                })
+-                .pipe(writeStream)
+-                // WriteStream uses `close`, not `end`
+-                .on('close', function () {
+-                    reporter.debug('[CACHE] Fetch complete')
+-                    resolve(outLoc)
+-                })
+-                .on('error', function (err) {
+-                    reporter.debug('[CACHE] Save file error')
+-                    reporter.dumpErr(err)
+-                    reject(err)
+-                })
++    if (
++        !raw &&
++        (url.endsWith('.tar.gz') || url.endsWith('.tar'))
++    ) {
++        reporter.debug(`[CACHE] Fetching and extracting ${chalk.bold(name)}`)
++        reporter.debug(`[CACHE]   from ${chalk.bold(url)}`)
++        reporter.debug(`[CACHE]   to ${chalk.bold(outLoc)}`)
++        reporter.debug(`[CACHE]   tmpLoc ${chalk.bold(tmpLoc)}`)
++        fs.ensureDirSync(tmpLoc)
++        const archiveLoc = `${tmpLoc}.archive`
++
++        try {
++            await pipelineAsync(downloadStream, fs.createWriteStream(archiveLoc))
++            await tar.extract({
++                file: archiveLoc,
++                strip: 1,
++                cwd: tmpLoc,
++                gzip: url.endsWith('.tar.gz'),
++            })
++            await fs.remove(archiveLoc)
++            await fs.move(tmpLoc, outLoc)
++            return outLoc
++        } catch (error) {
++            await fs.remove(archiveLoc)
++            reporter.debug('[CACHE] Download or extraction error')
++            reporter.dumpErr(error)
++            throw error
+         }
+-    })
++    }
+ 
+-    return p
++    reporter.debug(`[CACHE] Fetching ${chalk.bold(name)}`)
++    reporter.debug(`[CACHE]   from ${chalk.bold(url)}`)
++    reporter.debug(`[CACHE]   to ${chalk.bold(outLoc)}`)
++    try {
++        await pipelineAsync(downloadStream, fs.createWriteStream(outLoc))
++        reporter.debug('[CACHE] Fetch complete')
++        return outLoc
++    } catch (error) {
++        reporter.debug('[CACHE] Save file error')
++        reporter.dumpErr(error)
++        throw error
++    }
+ }
+diff --git a/lib/notifyOfUpdates.js b/lib/notifyOfUpdates.js
+index 478c3ea1654ad23fae32e808b5c29b7c010338ac..959bdec42d6d5dfae1ed4c0cfb5536fb4193b8d1 100644
+--- a/lib/notifyOfUpdates.js
++++ b/lib/notifyOfUpdates.js
+@@ -1,4 +1,5 @@
+-const updateNotifier = require('update-notifier')
++const updateNotifierModule = require('update-notifier')
++const updateNotifier = updateNotifierModule.default || updateNotifierModule
+ 
+ module.exports = (pkg, opts = {}) => {
+     updateNotifier(
+diff --git a/package.json b/package.json
+index 3ba673e461b0504c78f8f90bea01cbeb25ef4d65..a8ebc50d658622e298240539608c4b9078f15a65 100644
+--- a/package.json
++++ b/package.json
+@@ -10,12 +10,12 @@
+         "node": ">=12"
+     },
+     "dependencies": {
++        "axios": "^1.20.0",
+         "chalk": "^3.0.0",
+         "cross-spawn": "^7.0.3",
+         "find-up": "^5.0.0",
+         "fs-extra": "^8.0.1",
+         "inquirer": "^7.3.3",
+-        "request": "^2.88.0",
+         "tar": "^4.4.8",
+         "update-notifier": "^3.0.0",
+         "yargs": "^13.1.0"

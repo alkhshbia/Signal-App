@@ -1,0 +1,214 @@
+.strip {
+    margin: 0 0 var(--spacers-dp16, 16px);
+    padding: var(--spacers-dp12, 12px) var(--spacers-dp16, 16px);
+    background: var(--colors-white, #fff);
+    border: 1px solid var(--colors-grey300, #e8edf2);
+    border-radius: 3px;
+    overflow-x: auto;
+}
+
+.whoHint {
+    display: none; /* strip is self-explanatory; avoids Timeline clutter */
+}
+
+.stripCompact .whoHint {
+    display: none;
+}
+
+.stepBtn {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: default;
+    font: inherit;
+    color: inherit;
+    text-align: center;
+}
+
+.stepBtn:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.stepClickable .stepBtn {
+    cursor: pointer;
+}
+
+.stepClickable .stepBtn:hover .dot {
+    transform: scale(1.08);
+}
+
+.stepClickable .stepBtn:focus-visible .dot {
+    outline: 2px solid #2c6bed;
+    outline-offset: 2px;
+}
+
+.phaseRail {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 10px;
+    min-width: 780px;
+}
+
+.phaseBracket {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-top: 2px solid var(--colors-grey400, #a0adba);
+    padding-top: 4px;
+    min-width: 0;
+}
+
+.phaseLabel {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--colors-grey600, #6c7787);
+}
+
+.phase_signal.phaseDone,
+.phase_signal.phaseActive {
+    border-top-color: #2f7d4a;
+}
+.phase_signal.phaseDone .phaseLabel,
+.phase_signal.phaseActive .phaseLabel {
+    color: #2f7d4a;
+}
+
+.phase_event.phaseActive,
+.phase_event.phaseDone {
+    border-top-color: #2c6bed;
+}
+.phase_event.phaseActive .phaseLabel,
+.phase_event.phaseDone .phaseLabel {
+    color: #2c6bed;
+}
+
+.phase_alert.phaseActive,
+.phase_alert.phaseDone {
+    border-top-color: #6c7787;
+    border-top-style: solid;
+}
+.phase_alert:not(.phaseActive):not(.phaseDone) {
+    border-top-style: dashed;
+}
+
+.steps {
+    display: flex;
+    min-width: 780px;
+    gap: 0;
+}
+
+.step {
+    flex: 1 1 0;
+    min-width: 72px;
+    max-width: 110px;
+    text-align: center;
+    padding: 0 2px;
+    box-sizing: border-box;
+}
+
+.track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    margin-bottom: 8px;
+}
+
+.dot {
+    z-index: 2;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--colors-grey200, #f3f5f7);
+    color: var(--colors-grey600, #6c7787);
+    border: 2px solid var(--colors-grey400, #a0adba);
+}
+
+.line {
+    position: absolute;
+    left: 50%;
+    right: -50%;
+    top: 50%;
+    height: 2px;
+    margin-top: -1px;
+    z-index: 1;
+    background: var(--colors-grey300, #e8edf2);
+}
+
+.lineDone {
+    background: #2f7d4a;
+}
+
+.stepDone .dot {
+    background: #e8f5ec;
+    border-color: #2f7d4a;
+    color: #2f7d4a;
+}
+
+.stepActive .dot {
+    background: #fff4e5;
+    border-color: #e17b16;
+    color: #c45c00;
+}
+
+.stepPhase_event.stepActive .dot {
+    background: #eef3ff;
+    border-color: #2c6bed;
+    color: #2c6bed;
+}
+
+.stepPhase_alert.stepActive .dot {
+    background: #eef3ff;
+    border-color: #2c6bed;
+    color: #2c6bed;
+}
+
+.stepLabel {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--colors-grey800, #404b5a);
+    line-height: 1.25;
+    padding: 0 1px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    hyphens: auto;
+    max-width: 100%;
+}
+
+.stepActive .stepLabel {
+    color: #c45c00;
+    font-weight: 600;
+}
+
+.stepPhase_event.stepActive .stepLabel,
+.stepPhase_alert.stepActive .stepLabel {
+    color: #2c6bed;
+}
+
+.stepDone .stepLabel {
+    color: #2f7d4a;
+}
+
+.stepDate {
+    font-size: 11px;
+    color: var(--colors-grey600, #6c7787);
+    margin-top: 2px;
+}
+
+.stepDone .stepDate {
+    color: #2f7d4a;
+}
+
+.stepActive .stepDate {
+    color: #c45c00;
+}

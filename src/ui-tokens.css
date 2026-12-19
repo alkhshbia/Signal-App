@@ -1,0 +1,36 @@
+/**
+ * Signal management v1.8.0 — WHO institutional chrome.
+ * WHO blue header + left sidebar accents; white surfaces; dark slate text.
+ * Semantic red/amber/green for risk & SLA only. No purple AI gradients.
+ */
+:root {
+    --sig-bg: #f8fafc;
+    --sig-surface: #ffffff;
+    --sig-surface-2: #f1f5f9;
+    --sig-text: #1e293b;
+    --sig-text-muted: #64748b;
+    --sig-border: #e2e8f0;
+    --sig-border-strong: #cbd5e1;
+    /* WHO blue family */
+    --sig-header: #0093d5;
+    --sig-accent: #0077b6;
+    --sig-accent-soft: #e8f6fc;
+    --sig-accent-ink: #0077b6;
+    --sig-radius: 4px;
+    --sig-radius-chip: 4px;
+    --sig-space: 20px;
+
+    --sig-stage-raw: #64748b;
+    --sig-stage-triage: #0284c7;
+    --sig-stage-verif: #0369a1;
+    --sig-stage-risk: #b45309;
+    --sig-stage-action: #b91c1c;
+    --sig-stage-monitor: #0f766e;
+    --sig-risk-vh: #b91c1c;
+    --sig-risk-high: #c2410c;
+    --sig-risk-mod: #b45309;
+    --sig-risk-low: #15803d;
+    --sig-sla-overdue: #b91c1c;
+    --sig-sla-warn: #b45309;
+    --sig-sla-ok: #15803d;
+}

@@ -1,0 +1,29 @@
+{
+  "name": "dhis2-i18n-kit",
+  "version": "1.0.0",
+  "description": "Locale helpers for DHIS2 apps: en/fr/ar, RTL document direction.",
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "dhis2",
+    "i18n",
+    "rtl",
+    "locale"
+  ],
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@dhis2/d2-i18n": "^1.1.0"
+  },
+  "scripts": {
+    "test": "node --test src/*.test.js"
+  },
+  "type": "module"
+}

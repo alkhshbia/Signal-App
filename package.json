@@ -1,24 +1,78 @@
 {
-  "name": "signal-management",
-  "version": "1.3.0",
-  "description": "All-hazard signal management for DHIS2: event-based surveillance, risk assessment, 7-1-7, EIOS connector",
-  "license": "BSD-3-Clause",
-  "private": true,
-  "scripts": {
-    "build": "npm run connector && d2-app-scripts build",
-    "start": "d2-app-scripts start",
-    "deploy": "d2-app-scripts deploy",
-    "metadata": "node tools/gen-metadata.mjs",
-    "connector": "sh tools/build-connector.sh",
-    "check": "esbuild src/main.js --bundle --format=esm --outfile=/tmp/signal-check.js --log-level=warning"
-  },
-  "devDependencies": {
-    "@dhis2/cli-app-scripts": "^12.12.1",
-    "esbuild": "^0.25.0"
-  },
-  "dependencies": {
-    "@dhis2/app-runtime": "^3.14.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
-  }
+    "name": "signal-management",
+    "version": "2.2.1",
+    "description": "All-hazard, multisectoral signal management for DHIS2 (tracker + dataStore)",
+    "license": "BSD-3-Clause",
+    "private": true,
+    "author": "WHO EMRO \u2013 Information Systems and Digital Health",
+    "packageManager": "pnpm@10.32.1",
+    "scripts": {
+        "start": "node scripts/start.mjs",
+        "test": "d2-app-scripts test",
+        "test:packages": "python3 scripts/ci/check.py packages && node scripts/ci/test-cli-tar-compat.cjs && node --test scripts/glob-compat/index.test.cjs",
+        "deploy": "d2-app-scripts deploy",
+        "lint": "eslint src packages scripts/glob-compat --max-warnings 0 --ignore-pattern 'packages/**/docx.js' --ignore-pattern 'packages/**/pdf.js' --ignore-pattern 'packages/**/richtext.js' --ignore-pattern 'packages/**/time.js'",
+        "format": "prettier . -w",
+        "i18n:catalogs": "d2-app-scripts i18n generate --output src/catalogs",
+        "i18n:extract": "d2-app-scripts i18n extract",
+        "i18n:generate": "d2-app-scripts i18n generate",
+        "build": "node scripts/build.mjs",
+        "pretest": "pnpm run i18n:catalogs"
+    },
+    "dependencies": {
+        "@dhis2/app-runtime": "^3.15.1",
+        "@dhis2/d2-i18n": "^1.1.3",
+        "@dhis2/ui": "^10.11.0",
+        "dhis2-app-kit": "workspace:1.1.2",
+        "dhis2-data": "workspace:1.0.1",
+        "dhis2-i18n-kit": "workspace:1.0.0",
+        "dhis2-notify": "workspace:1.0.0",
+        "dhis2-permissions": "workspace:1.0.0",
+        "dhis2-report": "workspace:1.0.0",
+        "dhis2-rules": "workspace:1.0.0",
+        "dhis2-scoring": "workspace:1.0.0",
+        "dhis2-tracker": "workspace:1.0.1",
+        "dhis2-ui-kit": "workspace:1.0.0",
+        "prop-types": "^15.8.1",
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1",
+        "react-router-dom": "^7.18.7"
+    },
+    "devDependencies": {
+        "@dhis2/cli-app-scripts": "12.12.1",
+        "@dhis2/config-eslint": "^0.4.0",
+        "@dhis2/config-prettier": "^0.4.0",
+        "@eslint/compat": "^2.0.0",
+        "eslint": "^9.39.2",
+        "prettier": "^3.7.4",
+        "typescript": "^5.9.3",
+        "vite": "7.3.8"
+    },
+    "pnpm": {
+        "overrides": {
+            "@dhis2/d2-i18n>i18next": "26.3.4",
+            "@dhis2/cli-app-scripts>i18next-conv": "17.0.0",
+            "@dhis2/cli-app-scripts>axios": "1.20.0",
+            "loader-utils@<1.4.2": "1.4.2",
+            "@dhis2/cli-app-scripts>vite": "7.3.8",
+            "@dhis2/cli-helpers-engine>tar": "8.0.2",
+            "@dhis2/cli-helpers-engine>update-notifier": "7.3.1",
+            "@tootallnate/once@<2.0.1": "2.0.1",
+            "tmp@<0.2.7": "0.2.7",
+            "glob@<8": "file:scripts/glob-compat",
+            "glob@>=10 <12": "14.0.6",
+            "css-what@6": "8.1.0",
+            "@dhis2/cli-helpers-engine>request": "-"
+        },
+        "patchedDependencies": {
+            "@dhis2/cli-helpers-engine@3.2.2": "patches/@dhis2__cli-helpers-engine@3.2.2.patch"
+        },
+        "packageExtensions": {
+            "@dhis2/cli-helpers-engine@3.2.2": {
+                "dependencies": {
+                    "axios": "1.20.0"
+                }
+            }
+        }
+    }
 }

@@ -1,0 +1,30 @@
+{
+  "name": "dhis2-notify",
+  "version": "1.0.0",
+  "description": "DHIS2 email / inbox notification helpers and rich-text sanitization.",
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "dhis2",
+    "email",
+    "notification",
+    "inbox"
+  ],
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./richtext": "./src/richtext.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "dependencies": {
+    "dhis2-data": "workspace:1.0.1"
+  },
+  "scripts": {
+    "test": "node --test src/*.test.js"
+  },
+  "type": "module"
+}

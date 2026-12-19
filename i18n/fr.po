@@ -1,0 +1,6061 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: signal-management\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16T02:57:27.331Z\n"
+"PO-Revision-Date: 2026-12-16T02:57:27.331Z\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1)\n"
+
+msgid "[Narrative] Gaps / support needs — fill before sharing."
+msgstr "[Narrative] Gaps / support needs — fill before sharing."
+
+msgid "[Narrative] Public health actions this week — fill before sharing."
+msgstr "[Narrative] Public health actions this week — fill before sharing."
+
+msgid "[Narrative] Situation overview — fill before sharing."
+msgstr "[Narrative] Situation overview — fill before sharing."
+
+msgid "{{a}} of {{b}} signals with both dates"
+msgstr "{{a}} sur {{b}} signaux avec les deux dates"
+
+msgid "{{c}} new signal(s) would be created ({{h}} historical, closed automatically if selected); {{s}} already exist."
+msgstr "{{c}} nouveau(x) signal(aux) seraient créés ({{h}} historiques, clôturés automatiquement si coché) ; {{s}} existent déjà."
+
+msgid "{{n}} day(s) apart"
+msgstr "{{n}} jour(s) d’écart"
+
+msgid "{{n}} open event(s) are assessed as high or very high risk."
+msgstr "{{n}} événement(s) ouvert(s) évalué(s) à risque élevé ou très élevé."
+
+msgid "{{n}} signals were received; {{v}} were verified as true events and {{o}} are still open."
+msgstr "{{n}} signaux reçus ; {{v}} vérifiés comme événements réels et {{o}} encore ouverts."
+
+msgid "{{p}}% of corrective actions are completed; {{o}} immediate action(s) are overdue."
+msgstr "{{p}} % des actions correctives réalisées ; {{o}} action(s) immédiate(s) en retard."
+
+msgid "{{p}}% of events with complete dates met the full 7-1-7 target ({{m}} of {{n}})."
+msgstr "{{p}} % des événements avec dates complètes ont atteint la cible 7-1-7 ({{m}} sur {{n}})."
+
+msgid "% detection ≤ 7 d"
+msgstr "% détection ≤ 7 j"
+
+msgid "% increase vs previous weeks average"
+msgstr "% d’augmentation vs moyenne"
+
+msgid "% meeting 7-1-7"
+msgstr "% atteignant 7-1-7"
+
+msgid "% notification ≤ 1 d"
+msgstr "% notification ≤ 1 j"
+
+msgid "% of events meeting each target (met / with dates)"
+msgstr "% d’événements atteignant chaque cible (atteints / avec dates)"
+
+msgid "% of events meeting the full 7-1-7 target by region"
+msgstr "% d’événements atteignant la cible 7-1-7 complète par région"
+
+msgid "% response ≤ 7 d"
+msgstr "% riposte ≤ 7 j"
+
+msgid "7-1-7"
+msgstr "7-1-7"
+
+msgid "7-1-7 interval"
+msgstr "Intervalle 7-1-7"
+
+msgid "7-1-7 key performance indicators"
+msgstr "Indicateurs clés de performance 7-1-7"
+
+msgid "7-1-7 milestones"
+msgstr "Jalons 7-1-7"
+
+msgid "7-1-7 performance"
+msgstr "Performance 7-1-7"
+
+msgid "7-1-7 performance summary"
+msgstr "Synthèse de la performance 7-1-7"
+
+msgid "7-1-7 results"
+msgstr "Résultats 7-1-7"
+
+msgid "7-1-7 synthesis report"
+msgstr "Rapport de synthèse 7-1-7"
+
+msgid "7-1-7 timeline"
+msgstr "Chronologie 7-1-7"
+
+msgid "7-1-7 timeliness"
+msgstr "Délais 7-1-7"
+
+msgid "absolute"
+msgstr "Nombre absolu (≥ valeur)"
+
+msgid "Absolute count (≥ value)"
+msgstr "Nombre absolu (≥ valeur)"
+
+msgid "action"
+msgstr "Action"
+
+msgid "Action"
+msgstr "Action"
+
+msgid "Action type"
+msgstr "Type d’action"
+
+msgid "actions"
+msgstr "Actions précoces"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Actions are taken from the workflow log. Median time = time from the previous stage change to the user's action."
+msgstr "Les actions proviennent du journal du flux. Délai médian = temps entre le changement d’étape précédent et l’action de l’utilisateur."
+
+msgid "Actions for immediate implementation"
+msgstr "Actions à mettre en œuvre immédiatement"
+
+msgid "Actions for longer-term planning and funding"
+msgstr "Actions de planification et de financement à long terme"
+
+msgid "actionsN"
+msgstr "Actions"
+
+msgid "actionType"
+msgstr "Type d’action"
+
+msgid "activity"
+msgstr "Activité"
+
+msgid "Activity"
+msgstr "Activité"
+
+msgid "actual"
+msgstr "Réel"
+
+msgid "Actual"
+msgstr "Réel"
+
+msgid "Acute flaccid paralysis"
+msgstr "Paralysie flasque aiguë"
+
+msgid "Acute jaundice syndrome"
+msgstr "Syndrome d’ictère aigu"
+
+msgid "Acute respiratory illness cluster"
+msgstr "Groupe de cas d’infection respiratoire aiguë"
+
+msgid "Acute watery diarrhoea / suspected cholera"
+msgstr "Diarrhée aqueuse aiguë / choléra suspect"
+
+msgid "add"
+msgstr "Ajouter"
+
+msgid "Add"
+msgstr "Ajouter"
+
+msgid "Add as source"
+msgstr "Ajouter comme source"
+
+msgid "Add as source report to {{key}}"
+msgstr "Ajouter comme source au signal {{key}}"
+
+msgid "Add bottleneck"
+msgstr "Ajouter un goulot"
+
+msgid "Add contact"
+msgstr "Ajouter un contact"
+
+msgid "Add corrective action"
+msgstr "Ajouter une action corrective"
+
+msgid "Add early action"
+msgstr "Ajouter une action"
+
+msgid "Add enabler"
+msgstr "Ajouter un facilitateur"
+
+msgid "Add hazard"
+msgstr "Ajouter un danger"
+
+msgid "Add me to the managers and admins groups"
+msgstr "M’ajouter aux groupes gestionnaires et administrateurs"
+
+msgid "Add national category"
+msgstr "Ajouter une catégorie nationale"
+
+msgid "Add notification rule"
+msgstr "Ajouter une règle"
+
+msgid "Add rule"
+msgstr "Ajouter une règle"
+
+msgid "Add source"
+msgstr "Ajouter une source"
+
+msgid "Add template"
+msgstr "Ajouter un modèle"
+
+msgid "Add this article to the signal as an additional source report"
+msgstr "Ajouter cet article comme source supplémentaire du signal"
+
+msgid "Add user to group"
+msgstr "Ajouter un utilisateur"
+
+msgid "addAsSource"
+msgstr "Ajouter comme source"
+
+msgid "addAsSourceHelp"
+msgstr "Ajouter cet article comme source supplémentaire du signal"
+
+msgid "addBottleneck"
+msgstr "Ajouter un goulot"
+
+msgid "addCategory"
+msgstr "Ajouter une catégorie nationale"
+
+msgid "addContact"
+msgstr "Ajouter un contact"
+
+msgid "addCorrective"
+msgstr "Ajouter une action corrective"
+
+msgid "addEnabler"
+msgstr "Ajouter un facilitateur"
+
+msgid "addHazard"
+msgstr "Ajouter un danger"
+
+msgid "addMember"
+msgstr "Ajouter un utilisateur"
+
+msgid "addMeToGroups"
+msgstr "M’ajouter aux groupes gestionnaires et administrateurs"
+
+msgid "Address the most frequent bottleneck: \"{{b}}\"."
+msgstr "Traiter le goulot le plus fréquent : « {{b}} »."
+
+msgid "addRule"
+msgstr "Ajouter une règle"
+
+msgid "addRuleN"
+msgstr "Ajouter une règle"
+
+msgid "addSource"
+msgstr "Ajouter une source"
+
+msgid "addTemplate"
+msgstr "Ajouter un modèle"
+
+msgid "Administrative closure"
+msgstr "Fermeture administrative"
+
+msgid "adminTitle"
+msgstr "Configuration"
+
+msgid "Advance to verification"
+msgstr "Passer à la vérification"
+
+msgid "Aggregate data for threshold rules"
+msgstr "Données agrégées pour les seuils"
+
+msgid "AI"
+msgstr "IA"
+
+msgid "AI connection saved."
+msgstr "Connexion IA enregistrée."
+
+msgid "AI draft – review and edit before sharing"
+msgstr "Brouillon IA – à relire avant diffusion"
+
+msgid "AI is not configured yet; searches still work."
+msgstr "L’IA n’est pas encore configurée ; la recherche fonctionne."
+
+msgid "AI is used to summarise open-source results for a signal and to draft report narratives. Calls go through a DHIS2 route, so the browser never sees the API key."
+msgstr "L’IA résume les résultats en sources ouvertes pour un signal et rédige des textes de rapport. Les appels passent par une route DHIS2 : le navigateur ne voit jamais la clé."
+
+msgid "AI-generated summary – verify before use"
+msgstr "Résumé généré par IA – à vérifier"
+
+msgid "aiAdvancedRoute"
+msgstr "Code de route (avancé)"
+
+msgid "aiAdvancedRouteHint"
+msgstr "Utiliser une autre route DHIS2 existante. Par défaut : sig-ai."
+
+msgid "aiAllowConfidential"
+msgstr "Autoriser l’enrichissement des signaux restreints / confidentiels"
+
+msgid "aiAutoTriage"
+msgstr "Lancer l’enrichissement automatiquement quand un signal passe le tri"
+
+msgid "aiDraft"
+msgstr "Rédiger avec l’IA"
+
+msgid "aiDraftHelp"
+msgstr "Demander à l’IA de rédiger un texte à partir des chiffres du rapport"
+
+msgid "aiDraftLabel"
+msgstr "Brouillon IA – à relire avant diffusion"
+
+msgid "aiEnable"
+msgstr "Activer les fonctions IA"
+
+msgid "aiEndpoint"
+msgstr "URL du service"
+
+msgid "aiGenerated"
+msgstr "Résumé généré par IA – à vérifier"
+
+msgid "aiIntro"
+msgstr "L’IA résume les résultats en sources ouvertes pour un signal et rédige des textes de rapport. Les appels passent par une route DHIS2 : le navigateur ne voit jamais la clé."
+
+msgid "aiKey"
+msgstr "Clé API"
+
+msgid "aiKeyHint"
+msgstr "La clé est envoyée une seule fois à DHIS2 et stockée dans l’authentification de la route. Elle n’est jamais réaffichée ni enregistrée dans la configuration. Laissez vide pour conserver la clé actuelle."
+
+msgid "aiKeyPlaceholder"
+msgstr "Collez la clé API (stockée uniquement dans la route DHIS2)"
+
+msgid "aiLocalHint"
+msgstr "Les modèles locaux tournent sur votre serveur (Ollama, LM Studio, vLLM). Pas de clé ; le serveur DHIS2 doit être autorisé à joindre l’adresse (dhis.conf : route.remote_servers_allowed)."
+
+msgid "aiModel"
+msgstr "Modèle"
+
+msgid "aiNotConfigured"
+msgstr "L’IA n’est pas encore configurée ; la recherche fonctionne."
+
+msgid "aiPrivacy"
+msgstr "Confidentialité"
+
+msgid "aiProvider"
+msgstr "Fournisseur"
+
+msgid "Air pollution / toxic smoke"
+msgstr "Pollution de l’air / fumée toxique"
+
+msgid "aiReportAsk"
+msgstr "Rédigez 5 à 8 puces courtes (constats clés et actions recommandées) pour un « {{kind}} » en {{lang}}, uniquement à partir de ces chiffres :"
+
+msgid "aiReportSystem"
+msgstr "Vous êtes un analyste de santé publique qui écrit pour la direction du ministère. Rédigez un texte concis et factuel à partir des chiffres fournis. N’inventez aucun chiffre."
+
+msgid "aiRouteMissing"
+msgstr "Pas encore de connexion IA : choisissez un fournisseur, collez la clé puis « Enregistrer la connexion »."
+
+msgid "aiRouteOk"
+msgstr "Connexion"
+
+msgid "aiRouteSaved"
+msgstr "Connexion IA enregistrée."
+
+msgid "aiSaveRoute"
+msgstr "Enregistrer la connexion"
+
+msgid "aiShareTitle"
+msgstr "Partager aussi le titre du signal (texte libre pouvant contenir des noms)"
+
+msgid "aiTest"
+msgstr "Tester"
+
+msgid "Algorithm path"
+msgstr "Parcours de l’algorithme"
+
+msgid "algorithmPath"
+msgstr "Parcours de l’algorithme"
+
+msgid "all"
+msgstr "Tous"
+
+msgid "All"
+msgstr "Tous"
+
+msgid "All applicable early response actions are completed."
+msgstr "Toutes les actions de riposte précoce applicables sont réalisées."
+
+msgid "All data"
+msgstr "Toutes les données"
+
+msgid "All mandatory actions are complete. Reassess to decide Monitor or Close."
+msgstr "Toutes les actions obligatoires sont terminées. Réévaluez pour décider Suivi ou Fermeture."
+
+msgid "All open"
+msgstr "Tous ouverts"
+
+msgid "All pinned boards"
+msgstr "Tous les tableaux"
+
+msgid "All signals"
+msgstr "Tous les signaux"
+
+msgid "All targets"
+msgstr "Toutes les cibles"
+
+msgid "All targets met"
+msgstr "Toutes cibles atteintes"
+
+msgid "All-hazard, multisectoral signals: intake, triage, verification, risk assessment and response"
+msgstr "Signaux tous risques et multisectoriels : saisie, tri, vérification, évaluation des risques et riposte"
+
+msgid "allActionsDone"
+msgstr "Toutes les actions obligatoires sont terminées. Réévaluez pour décider Suivi ou Fermeture."
+
+msgid "allData"
+msgstr "Toutes les données"
+
+msgid "Allow enrichment of restricted / confidential signals"
+msgstr "Autoriser l’enrichissement des signaux restreints / confidentiels"
+
+msgid "allTargets"
+msgstr "Toutes les cibles"
+
+msgid "allTargetsMet"
+msgstr "Toutes cibles atteintes"
+
+msgid "Already imported"
+msgstr "Déjà importés"
+
+msgid "Already linked."
+msgstr "Déjà lié."
+
+msgid "alreadyLinked"
+msgstr "Déjà lié."
+
+msgid "Also compare description text"
+msgstr "Comparer aussi le texte"
+
+msgid "Also send to DHIS2 inbox"
+msgstr "Envoyer aussi dans la messagerie DHIS2"
+
+msgid "Also share the signal title (free text may contain names)"
+msgstr "Partager aussi le titre du signal (texte libre pouvant contenir des noms)"
+
+msgid "alsoInbox"
+msgstr "Envoyer aussi dans la messagerie DHIS2"
+
+msgid "Animal control"
+msgstr "Contrôle animal"
+
+msgid "Animal deaths"
+msgstr "Animaux morts"
+
+msgid "Animal health"
+msgstr "Santé animale"
+
+msgid "Animal health services"
+msgstr "Services vétérinaires"
+
+msgid "animalDeaths"
+msgstr "Animaux morts"
+
+msgid "Animals affected"
+msgstr "Animaux touchés"
+
+msgid "animalsAffected"
+msgstr "Animaux touchés"
+
+msgid "Annex A categories are loaded by default. Add national categories and map each to an Annex A category so results stay comparable."
+msgstr "Les catégories de l’annexe A sont chargées par défaut. Ajoutez des catégories nationales et rattachez-les à une catégorie de l’annexe A."
+
+msgid "answer"
+msgstr "Réponse"
+
+msgid "Answer"
+msgstr "Réponse"
+
+msgid "API key"
+msgstr "Clé API"
+
+msgid "appSubtitle"
+msgstr "Signaux tous risques et multisectoriels : saisie, tri, vérification, évaluation des risques et riposte"
+
+msgid "appTitle"
+msgstr "Gestion des signaux"
+
+msgid "area"
+msgstr "Zone"
+
+msgid "Area"
+msgstr "Zone"
+
+msgid "Ask the AI model to draft narrative text from the figures in this report"
+msgstr "Demander à l’IA de rédiger un texte à partir des chiffres du rapport"
+
+msgid "Assess risk"
+msgstr "Évaluer le risque"
+
+msgid "assessed"
+msgstr "Évalués"
+
+msgid "Assessed"
+msgstr "Évalués"
+
+msgid "assessment"
+msgstr "Évaluation"
+
+msgid "Assessment"
+msgstr "Évaluation"
+
+msgid "Assessments by level"
+msgstr "Évaluations par niveau de risque"
+
+msgid "Assessments by risk level"
+msgstr "Évaluations par niveau de risque"
+
+msgid "assessmentsByLevel"
+msgstr "Évaluations par niveau de risque"
+
+msgid "assessor"
+msgstr "Évaluateur"
+
+msgid "Assessor"
+msgstr "Évaluateur"
+
+msgid "Assign program to all org units"
+msgstr "Affecter le programme à toutes les unités"
+
+msgid "Assigned to me"
+msgstr "Assignés à moi"
+
+msgid "assignOus"
+msgstr "Affecter le programme à toutes les unités"
+
+msgid "At risk"
+msgstr "À risque"
+
+msgid "atRisk"
+msgstr "À risque"
+
+msgid "attached"
+msgstr "Rapport ajouté au signal {{key}} comme nouvelle source."
+
+msgid "Attack rate / 100,000"
+msgstr "Attack rate / 100,000"
+
+msgid "Attack rates use reported cases per 100,000 population. Areas without a population denominator are omitted."
+msgstr "Les taux d’attaque utilisent les cas signalés pour 100 000 habitants. Les zones sans dénominateur de population sont omises."
+
+msgid "Attack rate choropleth"
+msgstr "Attack rate choropleth"
+
+msgid "attackRate100k"
+msgstr "Attack rate / 100,000"
+
+msgid "attackRateChoropleth"
+msgstr "Attack rate choropleth"
+
+msgid "Automatically found: same hazard or hazard group, same area, detected within {{d}} days of this signal, any stage. Link them or mark as duplicate."
+msgstr "Trouvés automatiquement : même danger ou groupe, même zone, détectés à {{d}} jours près, toutes étapes. Liez-les ou marquez-les comme doublon."
+
+msgid "autoNotify"
+msgstr "Notifications automatiques"
+
+msgid "Awaiting risk assessment"
+msgstr "À évaluer"
+
+msgid "Awaiting triage"
+msgstr "À trier"
+
+msgid "Awaiting verification"
+msgstr "À vérifier"
+
+msgid "back"
+msgstr "Retour"
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "Baseline weeks"
+msgstr "Semaines de référence"
+
+msgid "Basic 3-question"
+msgstr "Outil simple à 3 questions"
+
+msgid "beforeNotification"
+msgstr "datée(s) avant la notification"
+
+msgid "Biological"
+msgstr "Biologique"
+
+msgid "Blank = national level."
+msgstr "Vide = niveau national."
+
+msgid "Bloody diarrhoea / shigellosis"
+msgstr "Diarrhée sanglante / shigellose"
+
+msgid "Board"
+msgstr "Tableau"
+
+msgid "Board IDs (optional)"
+msgstr "ID des tableaux (optionnel)"
+
+msgid "body"
+msgstr "Message"
+
+msgid "bold"
+msgstr "Gras"
+
+msgid "Bold"
+msgstr "Gras"
+
+msgid "booklet"
+msgstr "Livret"
+
+msgid "Booklet"
+msgstr "Livret"
+
+msgid "Booklet ready: export it with PDF or Word."
+msgstr "Livret prêt : exportez-le en PDF ou Word."
+
+msgid "bookletReady"
+msgstr "Livret prêt : exportez-le en PDF ou Word."
+
+msgid "bottleneck"
+msgstr "Goulot d’étranglement"
+
+msgid "Bottleneck"
+msgstr "Goulot d’étranglement"
+
+msgid "Bottleneck and enabler taxonomy (7-1-7 Alliance, Annex A)"
+msgstr "Taxonomie des goulots et facilitateurs (Alliance 7-1-7, annexe A)"
+
+msgid "Bottleneck categories"
+msgstr "Catégories de goulots"
+
+msgid "Bottleneck description"
+msgstr "Description du goulot"
+
+msgid "Bottleneck report table"
+msgstr "Tableau des goulots"
+
+msgid "Bottleneck themes"
+msgstr "Thèmes des goulots"
+
+msgid "bottleneckCategories"
+msgstr "Catégories de goulots"
+
+msgid "bottleneckDescription"
+msgstr "Description du goulot"
+
+msgid "bottlenecks"
+msgstr "Goulots d’étranglement"
+
+msgid "Bottlenecks"
+msgstr "Goulots d’étranglement"
+
+msgid "Bottlenecks & enablers"
+msgstr "Goulots et facilitateurs"
+
+msgid "Bottlenecks and corrective actions"
+msgstr "Goulots et actions correctives"
+
+msgid "bottlenecksAndCorrective"
+msgstr "Goulots et actions correctives"
+
+msgid "bottleneckTable"
+msgstr "Tableau des goulots"
+
+msgid "bottleneckThemes"
+msgstr "Thèmes des goulots"
+
+msgid "built-in"
+msgstr "intégré"
+
+msgid "builtIn"
+msgstr "intégré"
+
+msgid "Bulk import"
+msgstr "Import en masse"
+
+msgid "Bullet list"
+msgstr "Liste à puces"
+
+msgid "bulletinIntro"
+msgstr "Narratif EWAR hebdomadaire (brouillon — vérifier avant diffusion)."
+
+msgid "bulletinNarrativeActions"
+msgstr "[Narrative] Public health actions this week — fill before sharing."
+
+msgid "bulletinNarrativeNeeds"
+msgstr "[Narrative] Gaps / support needs — fill before sharing."
+
+msgid "bulletinNarrativeSitrep"
+msgstr "[Narrative] Situation overview — fill before sharing."
+
+msgid "bulletinNote"
+msgstr "Brouillon narratif pour le personnel. Pas un bulletin public. Confirmer les chiffres avant partage."
+
+msgid "bulletList"
+msgstr "Liste à puces"
+
+msgid "by {{user}}"
+msgstr "par {{user}}"
+
+msgid "By hazard"
+msgstr "Par danger"
+
+msgid "By location"
+msgstr "Par zone"
+
+msgid "By people"
+msgstr "Par personne"
+
+msgid "byHazard"
+msgstr "Signaux par groupe de danger"
+
+msgid "byOrigin"
+msgstr "Signaux par système d’origine"
+
+msgid "byRegion"
+msgstr "Signaux par région"
+
+msgid "bySource"
+msgstr "Signaux par source"
+
+msgid "byStage"
+msgstr "Signaux ouverts par étape"
+
+msgid "cancel"
+msgstr "Annuler"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Cancelled"
+msgstr "Annulée"
+
+msgid "cap717"
+msgstr "% d’événements atteignant chaque cible (atteints / avec dates)"
+
+msgid "Capacity"
+msgstr "Capacités"
+
+msgid "capHazards"
+msgstr "Signaux par danger"
+
+msgid "capMap"
+msgstr "Signaux par région ; points : événements ouverts à risque élevé / très élevé"
+
+msgid "capMapDistrict"
+msgstr "Signaux par district"
+
+msgid "capMapFull"
+msgstr "% d’événements atteignant la cible 7-1-7 complète par région"
+
+msgid "Case management"
+msgstr "Prise en charge"
+
+msgid "cases"
+msgstr "Cas"
+
+msgid "Cases"
+msgstr "Cas"
+
+msgid "Cases (population unavailable)"
+msgstr "Cases (population unavailable)"
+
+msgid "Cases by region (population unavailable)"
+msgstr "Cases by region (population unavailable)"
+
+msgid "casesByRegionNoPop"
+msgstr "Cases by region (population unavailable)"
+
+msgid "casesConfirmed"
+msgstr "Cas confirmés"
+
+msgid "casesNoPop"
+msgstr "Cases (population unavailable)"
+
+msgid "category"
+msgstr "Catégorie"
+
+msgid "Category"
+msgstr "Catégorie"
+
+msgid "caTerm"
+msgstr "Horizon"
+
+msgid "Change history (audit)"
+msgstr "Historique des modifications (audit)"
+
+msgid "Change in 1-day notification target met"
+msgstr "Évolution notification"
+
+msgid "Change in 7-day detection target met"
+msgstr "Évolution détection"
+
+msgid "Change in 7-day early response target met"
+msgstr "Évolution riposte précoce"
+
+msgid "checkConfig"
+msgstr "Configuration enregistrée"
+
+msgid "checkData"
+msgstr "Données agrégées pour les seuils"
+
+msgid "checkGroups"
+msgstr "Vous êtes membre d’un groupe signal"
+
+msgid "checkOus"
+msgstr "Programme affecté aux unités d’organisation"
+
+msgid "checkProgram"
+msgstr "Programme installé"
+
+msgid "checkSmtp"
+msgstr "Serveur e-mail configuré"
+
+msgid "Chemical"
+msgstr "Chimique"
+
+msgid "Chemical spill or release"
+msgstr "Déversement ou rejet chimique"
+
+msgid "Choose a location"
+msgstr "Choisir un lieu"
+
+msgid "Choose at least one recipient."
+msgstr "Choisissez au moins un destinataire."
+
+msgid "Civil protection"
+msgstr "Protection civile"
+
+msgid "Clear filters"
+msgstr "Effacer les filtres"
+
+msgid "Clear formatting"
+msgstr "Effacer la mise en forme"
+
+msgid "clearFilters"
+msgstr "Effacer les filtres"
+
+msgid "clearFormat"
+msgstr "Effacer la mise en forme"
+
+msgid "close"
+msgstr "Fermer"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Close - no further action"
+msgstr "Fermer - aucune action"
+
+msgid "Close historical periods automatically"
+msgstr "Clôturer automatiquement les périodes historiques"
+
+msgid "Close needs a Close decision or all mandatory actions completed."
+msgstr "La fermeture exige une décision « Fermer » ou toutes les actions obligatoires terminées."
+
+msgid "Close signal"
+msgstr "Fermer le signal"
+
+msgid "closed"
+msgstr "Fermé"
+
+msgid "Closed"
+msgstr "Fermé"
+
+msgid "closeDisabled"
+msgstr "La fermeture exige une décision « Fermer » ou toutes les actions obligatoires terminées."
+
+msgid "closedN"
+msgstr "Fermés"
+
+msgid "closedOnly"
+msgstr "Fermés"
+
+msgid "closeHistorical"
+msgstr "Clôturer automatiquement les périodes historiques"
+
+msgid "closeReason"
+msgstr "Motif de fermeture"
+
+msgid "Closure reason"
+msgstr "Motif de fermeture"
+
+msgid "code"
+msgstr "Code"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Columns: {{cols}}. Existing contacts are matched by email. Sector uses codes (HUMAN, ANIMAL…) or labels."
+msgstr "Colonnes : {{cols}}. Les contacts existants sont reconnus par leur e-mail. Le secteur accepte les codes (HUMAN, ANIMAL…) ou les libellés."
+
+msgid "Comma-separated. Leave blank for every board of the community."
+msgstr "Séparés par des virgules. Vide = tous les tableaux de la communauté."
+
+msgid "Community (CBS)"
+msgstr "Communauté (SBC)"
+
+msgid "Complete the seven early response actions within 7 days: pre-position RRT, sampling kits and rapid funds."
+msgstr "Réaliser les sept actions de riposte précoce en 7 jours : prépositionner ERR, kits de prélèvement et fonds rapides."
+
+msgid "completed"
+msgstr "Terminé le"
+
+msgid "Completed"
+msgstr "Terminé le"
+
+msgid "Computed risk"
+msgstr "Risque calculé"
+
+msgid "computedRisk"
+msgstr "Risque calculé"
+
+msgid "conclusions"
+msgstr "Conclusions"
+
+msgid "Conclusions"
+msgstr "Conclusions"
+
+msgid "conclusionsPlaceholder"
+msgstr "À compléter par le point focal 7-1-7 après la réunion de revue."
+
+msgid "confidence"
+msgstr "Confiance"
+
+msgid "Confidence"
+msgstr "Confiance"
+
+msgid "confidential"
+msgstr "Champs confidentiels (visibles des utilisateurs habilités)"
+
+msgid "Confidential"
+msgstr "Confidentiel"
+
+msgid "Confidential fields (visible to cleared users only)"
+msgstr "Champs confidentiels (visibles des utilisateurs habilités)"
+
+msgid "confidentiality"
+msgstr "Niveau de confidentialité"
+
+msgid "Confidentiality level"
+msgstr "Niveau de confidentialité"
+
+msgid "configSaved"
+msgstr "Configuration enregistrée."
+
+msgid "Configuration"
+msgstr "Configuration"
+
+msgid "Configuration saved"
+msgstr "Configuration enregistrée"
+
+msgid "Configuration saved."
+msgstr "Configuration enregistrée."
+
+msgid "Configure AI"
+msgstr "Configurer l’IA"
+
+msgid "configureAi"
+msgstr "Configurer l’IA"
+
+msgid "Confirmed cases"
+msgstr "Cas confirmés"
+
+msgid "confirmRemove"
+msgstr "Supprimer « {{what}} » ? Action irréversible."
+
+msgid "Conflict / violence"
+msgstr "Conflit / violence"
+
+msgid "Connection"
+msgstr "Connexion"
+
+msgid "Connector"
+msgstr "Connecteur"
+
+msgid "Connector setup (HISP server)"
+msgstr "Installation du connecteur (serveur HISP)"
+
+msgid "Consider IHR notification"
+msgstr "Envisager une notification RSI"
+
+msgid "Considerations for the risk assessment"
+msgstr "Éléments pour l’évaluation des risques"
+
+msgid "contactName"
+msgstr "Nom"
+
+msgid "Contacts"
+msgstr "Contacts"
+
+msgid "contactsIntro"
+msgstr "Destinataires manuels qui ne sont pas utilisateurs DHIS2 (autres ministères, partenaires, points focaux)."
+
+msgid "contactsL"
+msgstr "Contacts manuels"
+
+msgid "context"
+msgstr "Contexte"
+
+msgid "Context"
+msgstr "Contexte"
+
+msgid "Coordination"
+msgstr "Coordination"
+
+msgid "Copy env.example to .env, fill in DHIS2_URL, DHIS2_PAT and the EIOS client ID, secret and scope, then restrict it: chmod 600 .env."
+msgstr "Copiez env.example en .env, renseignez DHIS2_URL, DHIS2_PAT et l’ID client, le secret et le scope EIOS, puis restreignez-le : chmod 600 .env."
+
+msgid "Corrective action"
+msgstr "Action corrective"
+
+msgid "Corrective actions"
+msgstr "Actions correctives"
+
+msgid "Corrective actions completed"
+msgstr "Actions correctives réalisées"
+
+msgid "correctiveAction"
+msgstr "Action corrective"
+
+msgid "correctiveActions"
+msgstr "Actions correctives"
+
+msgid "count"
+msgstr "Nombre"
+
+msgid "Count"
+msgstr "Nombre"
+
+msgid "Country code (for signal keys)"
+msgstr "Code pays (pour les clés)"
+
+msgid "countryCode"
+msgstr "Code pays (pour les clés)"
+
+msgid "Create / update connections"
+msgstr "Créer / mettre à jour les connexions"
+
+msgid "Create a DHIS2 user for the connector (e.g. \"eios-connector\") with access to the Signal management program and data store, and generate a Personal Access Token for it."
+msgstr "Créez un utilisateur DHIS2 pour le connecteur (ex. « eios-connector ») avec accès au programme Gestion des signaux et au data store, et générez un jeton d’accès personnel."
+
+msgid "Create a new signal anyway"
+msgstr "Créer quand même un nouveau signal"
+
+msgid "Create signal"
+msgstr "Créer le signal"
+
+msgid "createConnections"
+msgstr "Créer / mettre à jour les connexions"
+
+msgid "createConnectionsAfter"
+msgstr "Ajouté. Cliquez sur « Créer / mettre à jour les connexions » après avoir enregistré."
+
+msgid "created"
+msgstr "Signal {{key}} créé."
+
+msgid "Created"
+msgstr "Créé"
+
+msgid "createdOn"
+msgstr "Créé"
+
+msgid "createSignal"
+msgstr "Créer le signal"
+
+msgid "credential"
+msgstr "Identifiant"
+
+msgid "Credential"
+msgstr "Identifiant"
+
+msgid "credentialHelp"
+msgstr "L’identifiant est stocké uniquement dans la route DHIS2 et envoyé comme en-tête HTTP à la source."
+
+msgid "Cross-border"
+msgstr "Transfrontalier"
+
+msgid "Cross-sector confirmation"
+msgstr "Confirmation intersectorielle"
+
+msgid "crossBorder"
+msgstr "Transfrontalier"
+
+msgid "csvEmpty"
+msgstr "Le fichier ne contient aucune ligne."
+
+msgid "csvHelp"
+msgstr "Colonnes : {{cols}}. Les contacts existants sont reconnus par leur e-mail. Le secteur accepte les codes (HUMAN, ANIMAL…) ou les libellés."
+
+msgid "csvImported"
+msgstr "Importé : {{a}} ajoutés, {{u}} mis à jour, {{s}} ignorés (e-mail invalide). Cliquez sur Enregistrer."
+
+msgid "csvNeedCols"
+msgstr "Le CSV doit contenir au moins les colonnes « name » et « email »."
+
+msgid "csvTemplate"
+msgstr "Télécharger un modèle CSV"
+
+msgid "Current stage clock"
+msgstr "Délai de l’étape en cours"
+
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+msgid "dashTitle"
+msgstr "Tableau de bord des signaux"
+
+msgid "Data check (IBS)"
+msgstr "Contrôle des données (IBS)"
+
+msgid "Data complete"
+msgstr "Données complètes"
+
+msgid "Data element"
+msgstr "Élément de donnée"
+
+msgid "Data entry error"
+msgstr "Erreur de saisie"
+
+msgid "data error"
+msgstr "erreur de données"
+
+msgid "Data error"
+msgstr "Erreur de données"
+
+msgid "Data error (IBS)"
+msgstr "Erreur de données (IBS)"
+
+msgid "Data refreshed."
+msgstr "Données actualisées."
+
+msgid "dataComplete"
+msgstr "Données complètes"
+
+msgid "dataElement"
+msgstr "Élément de donnée"
+
+msgid "dataIncomplete"
+msgstr "Données 7-1-7 incomplètes"
+
+msgid "date"
+msgstr "Date"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Date detected by source"
+msgstr "Date de détection par la source"
+
+msgid "Date done"
+msgstr "Date"
+
+msgid "Date in the future ({{n}})"
+msgstr "Date dans le futur ({{n}})"
+
+msgid "Date of last onset"
+msgstr "Date du dernier début de maladie"
+
+msgid "Date of onset"
+msgstr "Date de début"
+
+msgid "Date received"
+msgstr "Date de réception"
+
+msgid "Date source"
+msgstr "Source de la date"
+
+msgid "Date the event was first recorded by any source or system."
+msgstr "Date de la première trace de l’événement dans une source ou un système."
+
+msgid "dated before notification"
+msgstr "datée(s) avant la notification"
+
+msgid "dateDone"
+msgstr "Date"
+
+msgid "dateRange"
+msgstr "Date de réception"
+
+msgid "dateSource"
+msgstr "Source de la date"
+
+msgid "dateSourceHint"
+msgstr "ex. fiche d’investigation, liste linéaire, alerte communautaire"
+
+msgid "day"
+msgstr "jour"
+
+msgid "days"
+msgstr "jours"
+
+msgid "Days from notification"
+msgstr "Jours depuis la notification"
+
+msgid "Days open"
+msgstr "Jours ouverts"
+
+msgid "Days since notification"
+msgstr "Jours depuis la notification"
+
+msgid "daysApart"
+msgstr "{{n}} jour(s) d’écart"
+
+msgid "daysFromNotif"
+msgstr "Jours depuis la notification"
+
+msgid "daysOpen"
+msgstr "Jours ouverts"
+
+msgid "daysSinceNotif"
+msgstr "Jours depuis la notification"
+
+msgid "deaths"
+msgstr "Décès"
+
+msgid "Deaths"
+msgstr "Décès"
+
+msgid "Decided risk"
+msgstr "Risque retenu"
+
+msgid "decidedRisk"
+msgstr "Risque retenu"
+
+msgid "decision"
+msgstr "Décision"
+
+msgid "Decision"
+msgstr "Décision"
+
+msgid "Decontamination"
+msgstr "Décontamination"
+
+msgid "Default language"
+msgstr "Langue par défaut"
+
+msgid "Default lead sector per hazard group"
+msgstr "Secteur chef de file par groupe de danger"
+
+msgid "Default monitoring review (days) by risk"
+msgstr "Revue de suivi par défaut (jours) selon le risque"
+
+msgid "defaultLang"
+msgstr "Langue par défaut"
+
+msgid "defaultLeadSector"
+msgstr "Secteur chef de file par groupe de danger"
+
+msgid "Defaults from dataset"
+msgstr "Valeurs par défaut du formulaire"
+
+msgid "Deferred"
+msgstr "Deferred"
+
+msgid "Dengue / arboviral fever"
+msgstr "Dengue / arbovirose"
+
+msgid "description"
+msgstr "Description"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Detect 7 d"
+msgstr "Détection 7 j"
+
+msgid "detect7"
+msgstr "Détection 7 j"
+
+msgid "detected"
+msgstr "Détecté"
+
+msgid "Detected"
+msgstr "Détecté"
+
+msgid "Detected from"
+msgstr "Détecté du"
+
+msgid "Detected to"
+msgstr "Détecté au"
+
+msgid "detectedFrom"
+msgstr "Détecté du"
+
+msgid "detectedTo"
+msgstr "Détecté au"
+
+msgid "detection"
+msgstr "Date de détection par la source"
+
+msgid "Detection"
+msgstr "Détection"
+
+msgid "Detection → notification (hours)"
+msgstr "Détection → notification (heures)"
+
+msgid "Detection ≤ 7 days"
+msgstr "Détection ≤ 7 jours"
+
+msgid "Detection ≤ 7 days: {{d}}% · notification ≤ 1 day: {{no}}% · early response ≤ 7 days: {{r}}%."
+msgstr "Détection ≤ 7 jours : {{d}} % · notification ≤ 1 jour : {{no}} % · riposte ≤ 7 jours : {{r}} %."
+
+msgid "Detection date is before emergence"
+msgstr "Date de détection antérieure à l’émergence"
+
+msgid "Detection met"
+msgstr "Détection atteinte"
+
+msgid "Detection method"
+msgstr "Méthode de détection"
+
+msgid "Detection narrative"
+msgstr "Description de la détection"
+
+msgid "detection7"
+msgstr "Détection ≤ 7 jours"
+
+msgid "detectionHint"
+msgstr "Date de la première trace de l’événement dans une source ou un système."
+
+msgid "detectionMet"
+msgstr "Détection atteinte"
+
+msgid "detectionNarr"
+msgstr "Description de la détection"
+
+msgid "direct"
+msgstr "direct"
+
+msgid "disabledWhy"
+msgstr "Indisponible : {{why}}"
+
+msgid "disc1"
+msgstr "Quels jalons ont été atteints ou manqués, et pourquoi ?"
+
+msgid "disc2"
+msgstr "Quels goulots ont retardé l’action, quels facilitateurs ont aidé ?"
+
+msgid "disc3"
+msgstr "Quelles actions correctives, sous quelle responsabilité et pour quand ?"
+
+msgid "disc4"
+msgstr "Quelles actions à long terme demandent planification ou financement ?"
+
+msgid "Discard reason"
+msgstr "Motif de rejet"
+
+msgid "Discard the changes you typed?"
+msgstr "Abandonner les modifications saisies ?"
+
+msgid "discardChanges"
+msgstr "Abandonner les modifications saisies ?"
+
+msgid "Discarded"
+msgstr "Rejeté"
+
+msgid "Discarded / duplicate"
+msgstr "Rejetés / doublons"
+
+msgid "discardReason"
+msgstr "Motif de rejet"
+
+msgid "discussion"
+msgstr "Points de discussion"
+
+msgid "Discussion points"
+msgstr "Points de discussion"
+
+msgid "Display time zone"
+msgstr "Fuseau horaire d’affichage"
+
+msgid "displayTz"
+msgstr "Fuseau horaire d’affichage"
+
+msgid "district"
+msgstr "District"
+
+msgid "District"
+msgstr "District"
+
+msgid "doAddAction"
+msgstr "Ajouter une action"
+
+msgid "doAssess"
+msgstr "Évaluer le risque"
+
+msgid "doAssign"
+msgstr "Réassigner"
+
+msgid "doClose"
+msgstr "Fermer le signal"
+
+msgid "doLink"
+msgstr "Lier un signal"
+
+msgid "domain"
+msgstr "Domaine"
+
+msgid "Domain"
+msgstr "Domaine"
+
+msgid "doNotify"
+msgstr "Envoyer une notification"
+
+msgid "doQuickQira"
+msgstr "QIRA rapide (avant vérification)"
+
+msgid "doReassess"
+msgstr "Réévaluer le risque"
+
+msgid "doReopen"
+msgstr "Rouvrir"
+
+msgid "doTriage"
+msgstr "Trier le signal"
+
+msgid "doVerify"
+msgstr "Vérifier le signal"
+
+msgid "Download a CSV template"
+msgstr "Télécharger un modèle CSV"
+
+msgid "Download the connector and unpack it on the HISP server (needs Node.js 18 or later):"
+msgstr "Téléchargez le connecteur et décompressez-le sur le serveur HISP (Node.js 18 ou plus) :"
+
+msgid "Draft with AI"
+msgstr "Rédiger avec l’IA"
+
+msgid "Driven by: {{d}}"
+msgstr "Déterminé par : {{d}}"
+
+msgid "drivenBy"
+msgstr "Déterminé par : {{d}}"
+
+msgid "Drought / food insecurity"
+msgstr "Sécheresse / insécurité alimentaire"
+
+msgid "due"
+msgstr "Échéance"
+
+msgid "Due"
+msgstr "Échéance"
+
+msgid "dueDate"
+msgstr "Date de suivi"
+
+msgid "dupAttach"
+msgstr "Ajouter comme source au signal {{key}}"
+
+msgid "dupCreate"
+msgstr "Créer quand même un nouveau signal"
+
+msgid "dupDays"
+msgstr "Fenêtre de doublon (jours)"
+
+msgid "dupIntro"
+msgstr "Ces signaux ouverts semblent similaires (même danger, zone et dates). Que voulez-vous faire ?"
+
+msgid "dupLevel"
+msgstr "Zone de doublon : même unité au niveau"
+
+msgid "Duplicate"
+msgstr "Doublon"
+
+msgid "Duplicate area: same org unit at level"
+msgstr "Zone de doublon : même unité au niveau"
+
+msgid "Duplicate of"
+msgstr "Doublon de"
+
+msgid "Duplicate of (signal key)"
+msgstr "Doublon de (clé du signal)"
+
+msgid "Duplicate signal"
+msgstr "Doublon"
+
+msgid "Duplicate window (days)"
+msgstr "Fenêtre de doublon (jours)"
+
+msgid "duplicateOf"
+msgstr "Doublon de (clé du signal)"
+
+msgid "dupNone"
+msgstr "Aucun signal similaire."
+
+msgid "dupText"
+msgstr "Comparer aussi le texte"
+
+msgid "dupTitle"
+msgstr "Doublons possibles trouvés"
+
+msgid "e.g. case investigation form, line list, community report"
+msgstr "ex. fiche d’investigation, liste linéaire, alerte communautaire"
+
+msgid "Each run re-reads this period before the last run to catch late pins; duplicates are skipped."
+msgstr "Chaque exécution relit cette période avant la précédente pour les épinglages tardifs ; les doublons sont ignorés."
+
+msgid "earBottlenecks"
+msgstr "Revue : goulots d’étranglement"
+
+msgid "Early action"
+msgstr "Action précoce"
+
+msgid "Early action review"
+msgstr "Revue des actions précoces"
+
+msgid "Early action review and event status"
+msgstr "Revue des actions précoces et statut"
+
+msgid "Early action review held"
+msgstr "Revue des actions précoces tenue"
+
+msgid "Early action review: bottlenecks"
+msgstr "Revue : goulots d’étranglement"
+
+msgid "Early action review: what went well"
+msgstr "Revue : ce qui a bien fonctionné"
+
+msgid "Early actions"
+msgstr "Actions précoces"
+
+msgid "Early response"
+msgstr "Early response"
+
+msgid "Early response ≤ 7 days"
+msgstr "Riposte précoce ≤ 7 jours"
+
+msgid "Early response action {{n}} dated before notification"
+msgstr "Action de riposte {{n}} datée avant la notification"
+
+msgid "Early response actions not yet done: {{list}}. Record them as they happen (or Not applicable with a reason)."
+msgstr "Actions de riposte précoce non faites : {{list}}. Enregistrez-les au fur et à mesure (ou « non applicable » avec justification)."
+
+msgid "Early response completed"
+msgstr "Riposte précoce terminée"
+
+msgid "Early response narrative: how were the action dates determined?"
+msgstr "Riposte précoce : comment les dates ont-elles été déterminées ?"
+
+msgid "Earthquake"
+msgstr "Séisme"
+
+msgid "earTitle"
+msgstr "Revue des actions précoces"
+
+msgid "earWell"
+msgstr "Revue : ce qui a bien fonctionné"
+
+msgid "edit"
+msgstr "Modifier"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Edit as JSON"
+msgstr "Modifier en JSON"
+
+msgid "Edit milestones"
+msgstr "Modifier les jalons"
+
+msgid "editEras"
+msgstr "Mettre à jour les actions précoces"
+
+msgid "editJson"
+msgstr "Modifier en JSON"
+
+msgid "editMilestones"
+msgstr "Modifier les jalons"
+
+msgid "EIOS"
+msgstr "EIOS"
+
+msgid "EIOS (pinned article)"
+msgstr "EIOS (article épinglé)"
+
+msgid "EIOS boards"
+msgstr "Tableaux EIOS"
+
+msgid "EIOS community"
+msgstr "Communauté EIOS"
+
+msgid "EIOS duplicates"
+msgstr "Doublons EIOS"
+
+msgid "EIOS environment"
+msgstr "Environnement EIOS"
+
+msgid "EIOS import settings"
+msgstr "Paramètres de l’import EIOS"
+
+msgid "EIOS import status"
+msgstr "État de l’import EIOS"
+
+msgid "eiosAllBoards"
+msgstr "Tous les tableaux"
+
+msgid "eiosBoards"
+msgstr "ID des tableaux (optionnel)"
+
+msgid "eiosBoardsHint"
+msgstr "Séparés par des virgules. Vide = tous les tableaux de la communauté."
+
+msgid "eiosBoardsPinned"
+msgstr "Tableaux EIOS"
+
+msgid "eiosCommunity"
+msgstr "Communauté EIOS"
+
+msgid "eiosCommunityHint"
+msgstr "Seuls les articles épinglés sur les tableaux de cette communauté sont importés (ex. egypt_16)."
+
+msgid "eiosConnector"
+msgstr "Connecteur"
+
+msgid "eiosCreated"
+msgstr "Nouveaux signaux"
+
+msgid "eiosDedupNote"
+msgstr "Pas de double enregistrement : chaque signal stocke « EIOS-<ID article> » dans l’attribut Identifiant externe, que DHIS2 garde unique. Un article n’est jamais importé deux fois, même si deux exécutions se chevauchent."
+
+msgid "eiosDefaultHazard"
+msgstr "Danger si non reconnu"
+
+msgid "eiosDisabled"
+msgstr "Import désactivé"
+
+msgid "eiosDupEios"
+msgstr "Doublons EIOS"
+
+msgid "eiosEnable"
+msgstr "Importer les articles EIOS épinglés comme signaux"
+
+msgid "eiosEnv"
+msgstr "Environnement EIOS"
+
+msgid "eiosExisting"
+msgstr "Déjà importés"
+
+msgid "eiosFailed"
+msgstr "Échecs"
+
+msgid "eiosFetched"
+msgstr "Épinglés lus"
+
+msgid "eiosHazardHint"
+msgstr "Le danger est déduit des catégories EIOS et du titre ; le tri peut le corriger."
+
+msgid "eiosImportedTotal"
+msgstr "Signaux importés"
+
+msgid "eiosInstallHint"
+msgstr "Installez le connecteur sur le serveur HISP (étapes ci-dessous)."
+
+msgid "eiosInterval"
+msgstr "Fréquence de mise à jour"
+
+msgid "eiosIntervalHint"
+msgstr "Fréquence d’import des nouveaux articles épinglés."
+
+msgid "eiosLastOk"
+msgstr "Dernière exécution réussie"
+
+msgid "eiosLastRun"
+msgstr "Dernière exécution"
+
+msgid "eiosLastSeen"
+msgstr "Vu pour la dernière fois"
+
+msgid "eiosLookback"
+msgstr "Premier import : jours en arrière"
+
+msgid "eiosLookbackHint"
+msgstr "Uniquement à la toute première exécution."
+
+msgid "eiosManualOnly"
+msgstr "Manuel uniquement (Synchroniser)"
+
+msgid "eiosMaxPerRun"
+msgstr "Nouveaux signaux max. par exécution"
+
+msgid "eiosNeverSeen"
+msgstr "Pas encore installé"
+
+msgid "eiosNextRun"
+msgstr "Prochaine exécution"
+
+msgid "eiosNoRuns"
+msgstr "Aucun import pour l’instant."
+
+msgid "eiosNotSeen"
+msgstr "Pas vu récemment"
+
+msgid "eiosOnline"
+msgstr "En ligne"
+
+msgid "eiosOrgUnit"
+msgstr "Unité d’organisation des signaux importés"
+
+msgid "eiosOrgUnitHint"
+msgstr "Vide = niveau national."
+
+msgid "eiosOtherCommunity"
+msgstr "Autre communauté"
+
+msgid "eiosOverlap"
+msgstr "Fenêtre de revérification (heures)"
+
+msgid "eiosOverlapHint"
+msgstr "Chaque exécution relit cette période avant la précédente pour les épinglages tardifs ; les doublons sont ignorés."
+
+msgid "eiosPause"
+msgstr "Mettre l’import en pause"
+
+msgid "eiosPaused"
+msgstr "En pause"
+
+msgid "eiosPinnedAt"
+msgstr "Épinglé dans EIOS"
+
+msgid "eiosProduction"
+msgstr "Production"
+
+msgid "eiosRunAt"
+msgstr "Exécution"
+
+msgid "eiosRunning"
+msgstr "Import en cours"
+
+msgid "eiosRuns"
+msgstr "exécutions"
+
+msgid "eiosSandbox"
+msgstr "Sandbox (test)"
+
+msgid "eiosSecretNote"
+msgstr "Le secret client EIOS et le jeton DHIS2 restent dans le fichier .env du serveur. Ils ne sont jamais stockés dans DHIS2 ni affichés dans l’application."
+
+msgid "eiosSettings"
+msgstr "Paramètres de l’import EIOS"
+
+msgid "eiosSettingsHelp"
+msgstr "Enregistrés dans DHIS2 et lus par le connecteur à sa prochaine vérification. Cliquez sur Enregistrer en haut après modification."
+
+msgid "eiosSetup"
+msgstr "Installation du connecteur (serveur HISP)"
+
+msgid "eiosSkipDup"
+msgstr "Ignorer les articles marqués par EIOS comme doublons d’un article déjà importé"
+
+msgid "eiosStatus"
+msgstr "État de l’import EIOS"
+
+msgid "eiosStatusHelp"
+msgstr "Les articles épinglés sont importés par le connecteur installé sur le serveur HISP. Il vérifie chaque minute et importe quand l’intervalle ci-dessous est écoulé ou quand quelqu’un clique sur « Synchroniser »."
+
+msgid "eiosStep1"
+msgstr "Créez un utilisateur DHIS2 pour le connecteur (ex. « eios-connector ») avec accès au programme Gestion des signaux et au data store, et générez un jeton d’accès personnel."
+
+msgid "eiosStep2"
+msgstr "Téléchargez le connecteur et décompressez-le sur le serveur HISP (Node.js 18 ou plus) :"
+
+msgid "eiosStep3"
+msgstr "Copiez env.example en .env, renseignez DHIS2_URL, DHIS2_PAT et l’ID client, le secret et le scope EIOS, puis restreignez-le : chmod 600 .env."
+
+msgid "eiosStep4"
+msgstr "Testez les identifiants, puis prévisualisez l’import :"
+
+msgid "eiosStep5"
+msgstr "Planifiez-le chaque minute (cron ou timer systemd). La fréquence ci-dessus décide quand il importe réellement :"
+
+msgid "eiosSyncNow"
+msgstr "Synchroniser"
+
+msgid "eiosSyncQueued"
+msgstr "Synchronisation demandée : le connecteur s’exécutera dans la minute."
+
+msgid "eiosSyncRequested"
+msgstr "Synchronisation demandée"
+
+msgid "eiosTrigger"
+msgstr "Déclencheur"
+
+msgid "eiosViewImported"
+msgstr "Voir les signaux importés"
+
+msgid "eiosWhy_forced"
+msgstr "Manuel (serveur)"
+
+msgid "eiosWhy_requested"
+msgstr "Synchroniser"
+
+msgid "eiosWhy_schedule"
+msgstr "Planifié"
+
+msgid "elapsed"
+msgstr "Écoulé"
+
+msgid "Elapsed"
+msgstr "Écoulé"
+
+msgid "email"
+msgstr "E-mail"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Email footer"
+msgstr "Pied de page des e-mails"
+
+msgid "Email not sent: {{e}}"
+msgstr "E-mail non envoyé : {{e}}"
+
+msgid "Email server (SMTP) is not configured in DHIS2 System Settings, so emails cannot be sent yet."
+msgstr "Le serveur e-mail (SMTP) n’est pas configuré dans les paramètres système DHIS2 ; l’envoi est impossible."
+
+msgid "Email server configured"
+msgstr "Serveur e-mail configuré"
+
+msgid "Email templates"
+msgstr "Modèles d’e-mail"
+
+msgid "emailFooter"
+msgstr "Pied de page des e-mails"
+
+msgid "emailTest"
+msgstr "Envoyer un e-mail de test"
+
+msgid "emailTo"
+msgstr "Envoyer à"
+
+msgid "emergence"
+msgstr "Émergence (début)"
+
+msgid "Emergence (onset)"
+msgstr "Émergence (début)"
+
+msgid "Emergence → detection (days)"
+msgstr "Émergence → détection (jours)"
+
+msgid "Emergence narrative: how was the date determined?"
+msgstr "Émergence : comment la date a-t-elle été déterminée ?"
+
+msgid "emergenceHint"
+msgstr "Non endémique : début des symptômes du cas index. Endémique : date de dépassement du seuil. Autres : date à laquelle la menace a rempli les critères de notification."
+
+msgid "emergenceNarr"
+msgstr "Émergence : comment la date a-t-elle été déterminée ?"
+
+msgid "Enable AI features"
+msgstr "Activer les fonctions IA"
+
+msgid "enabled"
+msgstr "Actif"
+
+msgid "Enabled"
+msgstr "Actif"
+
+msgid "enabler"
+msgstr "Facilitateur"
+
+msgid "Enabler"
+msgstr "Facilitateur"
+
+msgid "Enabler categories"
+msgstr "Catégories de facilitateurs"
+
+msgid "Enabler description"
+msgstr "Description du facilitateur"
+
+msgid "Enabler report table"
+msgstr "Tableau des facilitateurs"
+
+msgid "enablerCategories"
+msgstr "Catégories de facilitateurs"
+
+msgid "enablerDescription"
+msgstr "Description du facilitateur"
+
+msgid "enablers"
+msgstr "Facilitateurs"
+
+msgid "Enablers"
+msgstr "Facilitateurs"
+
+msgid "enablerTable"
+msgstr "Tableau des facilitateurs"
+
+msgid "endBeforeStart"
+msgstr "La date de fin précède la date de début."
+
+msgid "Endpoint URL"
+msgstr "URL du service"
+
+msgid "enrichBlockedConfidential"
+msgstr "Signal restreint ou confidentiel : enrichissement désactivé (autorisable dans Configuration › IA)."
+
+msgid "enrichDone"
+msgstr "Enrichissement enregistré sur le signal."
+
+msgid "enrichIntro"
+msgstr "Recherche dans PubMed, les bulletins OMS (DON), les flux régionaux de l’OMS, l’ECDC, les actualités épidémiques et les médias pour ce danger et cette zone, puis demande (en option) à l’IA ce qui est pertinent. Les résultats sont enregistrés sur le signal. À vérifier avant usage."
+
+msgid "enrichment"
+msgstr "Enrichissement"
+
+msgid "Enrichment"
+msgstr "Enrichissement"
+
+msgid "Enrichment saved on the signal."
+msgstr "Enrichissement enregistré sur le signal."
+
+msgid "enrichNeverShared"
+msgstr "Jamais partagé : nom, téléphone et organisation du notificateur, texte du rapport original, informations confidentielles."
+
+msgid "enrichNone"
+msgstr "Pas encore d’enrichissement."
+
+msgid "enrichNoResults"
+msgstr "Aucun résultat correspondant."
+
+msgid "enrichResults"
+msgstr "Résultats"
+
+msgid "enrichRun"
+msgstr "Rechercher et résumer avec l’IA"
+
+msgid "enrichSearchOnly"
+msgstr "Rechercher seulement"
+
+msgid "enrichShared"
+msgstr "Ce qui est partagé avec les sources externes et l’IA"
+
+msgid "enrichSources"
+msgstr "Sources"
+
+msgid "Ensure notification within 24 hours: clarify reporting lines and use the app as the notification channel."
+msgstr "Notifier dans les 24 heures : clarifier les circuits et utiliser l’application comme canal de notification."
+
+msgid "Enter the date each action was completed. Select Not applicable (with a reason) when the action does not apply to this event."
+msgstr "Saisissez la date de réalisation de chaque action. Choisissez « non applicable » (avec justification) si l’action ne concerne pas l’événement."
+
+msgid "Environment"
+msgstr "Environnement"
+
+msgid "Environment services"
+msgstr "Services de l’environnement"
+
+msgid "eraFormHelp"
+msgstr "Saisissez la date de réalisation de chaque action. Choisissez « non applicable » (avec justification) si l’action ne concerne pas l’événement."
+
+msgid "eraHelp"
+msgstr "La date de fin de la riposte précoce est la plus tardive des actions applicables. Mises à jour automatiques : ERA2 à l’enregistrement de l’évaluation de risque, et l’action correspondante quand une action opérationnelle est réalisée."
+
+msgid "erasAllDone"
+msgstr "Toutes les actions de riposte précoce applicables sont réalisées."
+
+msgid "erasIncomplete"
+msgstr "Actions de riposte précoce non faites : {{list}}. Enregistrez-les au fur et à mesure (ou « non applicable » avec justification)."
+
+msgid "eraTitle"
+msgstr "Sept actions de riposte précoce"
+
+msgid "Escalate the {{n}} overdue corrective action(s) to responsible institutions."
+msgstr "Faire remonter les {{n}} action(s) corrective(s) en retard aux institutions responsables."
+
+msgid "Evacuation / shelter"
+msgstr "Évacuation / abri"
+
+msgid "Event controlled"
+msgstr "Événement maîtrisé"
+
+msgid "Event duration"
+msgstr "Durée de l’événement"
+
+msgid "Event end date"
+msgstr "Date de fin de l’événement"
+
+msgid "Event risk assessment register"
+msgstr "Registre des évaluations de risque"
+
+msgid "Event status"
+msgstr "Statut"
+
+msgid "Event timeliness (days)"
+msgstr "Délais par événement (jours)"
+
+msgid "Event-based"
+msgstr "Surveillance à base d’événements"
+
+msgid "eventDuration"
+msgstr "Durée de l’événement"
+
+msgid "eventEnd"
+msgstr "Date de fin de l’événement"
+
+msgid "Events"
+msgstr "Événements"
+
+msgid "Events included"
+msgstr "Événements inclus"
+
+msgid "Events meeting target"
+msgstr "Événements atteignant la cible"
+
+msgid "Events meeting the full 7-1-7 target"
+msgstr "Événements atteignant la cible 7-1-7 complète"
+
+msgid "Events with an early action review"
+msgstr "Événements avec revue des actions précoces"
+
+msgid "Events with an early action review meeting or presentation"
+msgstr "Événements avec revue des actions précoces"
+
+msgid "Events with complete 7-1-7 data"
+msgstr "Événements avec données 7-1-7 complètes"
+
+msgid "eventsIncluded"
+msgstr "Événements inclus"
+
+msgid "eventsMeeting"
+msgstr "Événements atteignant la cible"
+
+msgid "eventsN"
+msgstr "Événements"
+
+msgid "eventStatus"
+msgstr "Statut"
+
+msgid "eventsWith717"
+msgstr "Événements avec données 7-1-7 complètes"
+
+msgid "eventsWithReview"
+msgstr "Événements avec revue des actions précoces"
+
+msgid "eventTable"
+msgstr "Délais par événement (jours)"
+
+msgid "EWAR weekly bulletin (draft)"
+msgstr "Bulletin EWAR hebdomadaire (brouillon)"
+
+msgid "excludesHistorical"
+msgstr "Signaux historiques exclus."
+
+msgid "execTitle"
+msgstr "Synthèse exécutive de la gestion des signaux"
+
+msgid "Executive report"
+msgstr "Rapport exécutif"
+
+msgid "export"
+msgstr "Exporter CSV"
+
+msgid "Export CSV"
+msgstr "Exporter CSV"
+
+msgid "exportBottlenecks"
+msgstr "Goulots"
+
+msgid "exportCorrective"
+msgstr "Actions correctives"
+
+msgid "exportCsv"
+msgstr "Exporter CSV"
+
+msgid "exportEnablers"
+msgstr "Facilitateurs"
+
+msgid "exportEvents"
+msgstr "Événements"
+
+msgid "Exposure"
+msgstr "Exposition"
+
+msgid "External ID"
+msgstr "Identifiant externe"
+
+msgid "externalId"
+msgstr "Identifiant externe"
+
+msgid "extraEmails"
+msgstr "Autres adresses e-mail (séparées par des virgules)"
+
+msgid "Extreme heat"
+msgstr "Chaleur extrême"
+
+msgid "Failed"
+msgstr "Échecs"
+
+msgid "Fairly reliable"
+msgstr "Assez fiable"
+
+msgid "False alarm (late finding)"
+msgstr "Fausse alerte"
+
+msgid "Field visit"
+msgstr "Visite de terrain"
+
+msgid "filters"
+msgstr "Filtres"
+
+msgid "Filters"
+msgstr "Filtres"
+
+msgid "Filters: {{f}}"
+msgstr "Filtres : {{f}}"
+
+msgid "filtersApplied"
+msgstr "Filtres : {{f}}"
+
+msgid "Final classification"
+msgstr "Classification finale"
+
+msgid "finalClass"
+msgstr "Classification finale"
+
+msgid "Fire / explosion"
+msgstr "Incendie / explosion"
+
+msgid "First import: days back"
+msgstr "Premier import : jours en arrière"
+
+msgid "fix"
+msgstr "Corriger"
+
+msgid "Fix"
+msgstr "Corriger"
+
+msgid "Flood / heavy rain"
+msgstr "Inondation / fortes pluies"
+
+msgid "Follow up the {{n}} open event(s) with early response actions outstanding beyond 7 days."
+msgstr "Suivre les {{n}} événement(s) ouvert(s) avec des actions précoces en attente depuis plus de 7 jours."
+
+msgid "Follow-up due date"
+msgstr "Date de suivi"
+
+msgid "Food recall"
+msgstr "Rappel alimentaire"
+
+msgid "Food safety / agriculture"
+msgstr "Sécurité alimentaire / agriculture"
+
+msgid "Food-borne illness outbreak"
+msgstr "Toxi-infection alimentaire collective"
+
+msgid "For threshold signals, check: is it a data-entry error? Is the reporting site correct? Is the value consistent with previous weeks?"
+msgstr "Pour un signal de seuil, vérifiez : erreur de saisie ? site correct ? valeur cohérente avec les semaines précédentes ?"
+
+msgid "from"
+msgstr "Du"
+
+msgid "From"
+msgstr "Du"
+
+msgid "Full 7-1-7"
+msgstr "7-1-7 complet"
+
+msgid "Full 7-1-7 %"
+msgstr "% atteignant 7-1-7"
+
+msgid "Full 7-1-7 met by hazard group"
+msgstr "7-1-7 complet par groupe de danger"
+
+msgid "full717"
+msgstr "7-1-7 complet"
+
+msgid "fullByHazardGroup"
+msgstr "7-1-7 complet par groupe de danger"
+
+msgid "General"
+msgstr "Général"
+
+msgid "generated"
+msgstr "généré le"
+
+msgid "geoDistribution"
+msgstr "Répartition géographique"
+
+msgid "Geographic distribution"
+msgstr "Répartition géographique"
+
+msgid "Give the onset date or the date the source detected it (at least one)."
+msgstr "Indiquez la date de début ou la date de détection par la source (au moins une)."
+
+msgid "granularity"
+msgstr "Tendance par"
+
+msgid "Green: target met · red: not met · amber: not done · grey: not applicable. ERA cells show days from notification."
+msgstr "Vert : cible atteinte · rouge : non atteinte · orange : non fait · gris : non applicable. Les cellules ERA indiquent les jours depuis la notification."
+
+msgid "gridLegendTxt"
+msgstr "Vert : cible atteinte · rouge : non atteinte · orange : non fait · gris : non applicable. Les cellules ERA indiquent les jours depuis la notification."
+
+msgid "group"
+msgstr "Groupe"
+
+msgid "Group"
+msgstr "Groupe"
+
+msgid "Guiding questions"
+msgstr "Questions d’orientation"
+
+msgid "guidingQuestions"
+msgstr "Questions d’orientation"
+
+msgid "h"
+msgstr "h"
+
+msgid "hazard"
+msgstr "Danger"
+
+msgid "Hazard"
+msgstr "Danger"
+
+msgid "Hazard choropleth"
+msgstr "Hazard choropleth"
+
+msgid "Hazard count"
+msgstr "Hazard count"
+
+msgid "Hazard group"
+msgstr "Groupe de danger"
+
+msgid "Hazard when not recognised"
+msgstr "Danger si non reconnu"
+
+msgid "hazardChoropleth"
+msgstr "Hazard choropleth"
+
+msgid "hazardCount"
+msgstr "Hazard count"
+
+msgid "hazardGroup"
+msgstr "Groupe de danger"
+
+msgid "Hazards"
+msgstr "Dangers"
+
+msgid "Hazards & sectors"
+msgstr "Dangers et secteurs"
+
+msgid "hazardsTitle"
+msgstr "Dangers"
+
+msgid "Header name"
+msgstr "Nom de l’en-tête"
+
+msgid "Header value"
+msgstr "Valeur de l’en-tête"
+
+msgid "headerName"
+msgstr "Nom de l’en-tête"
+
+msgid "headerValue"
+msgstr "Valeur de l’en-tête"
+
+msgid "heading"
+msgstr "Titre"
+
+msgid "Heading"
+msgstr "Titre"
+
+msgid "Health facility"
+msgstr "Formation sanitaire"
+
+msgid "High"
+msgstr "Élevée"
+
+msgid "High risk"
+msgstr "Risque élevé"
+
+msgid "highRisk"
+msgstr "Risque élevé"
+
+msgid "highRiskOpen"
+msgstr "Ouverts à risque élevé / très élevé"
+
+msgid "historical"
+msgstr "Historique"
+
+msgid "Historical"
+msgstr "Historique"
+
+msgid "Historical (back-filled) signals excluded."
+msgstr "Signaux historiques exclus."
+
+msgid "Historical signal"
+msgstr "Signal historique"
+
+msgid "Historical window (weeks): older threshold periods are marked historical"
+msgstr "Fenêtre historique (semaines)"
+
+msgid "historicalWeeks"
+msgstr "Fenêtre historique (semaines)"
+
+msgid "History"
+msgstr "Historique"
+
+msgid "Hold early action reviews for more events to learn from each response."
+msgstr "Organiser davantage de revues des actions précoces."
+
+msgid "Hotline / call centre"
+msgstr "Ligne d’urgence"
+
+msgid "hours"
+msgstr "h"
+
+msgid "How often new pinned articles are imported."
+msgstr "Fréquence d’import des nouveaux articles épinglés."
+
+msgid "HTML source"
+msgstr "Source HTML"
+
+msgid "htmlSource"
+msgstr "Source HTML"
+
+msgid "Human health"
+msgstr "Santé humaine"
+
+msgid "IBS threshold rule"
+msgstr "Règle de seuil (SBI)"
+
+msgid "ibsIntro"
+msgstr "Les règles portent sur les données hebdomadaires agrégées. Un signal par règle, unité et semaine ; relancer le met à jour."
+
+msgid "ibsTrigger"
+msgstr "Déclenchement par seuil"
+
+msgid "ihr"
+msgstr "Envisager une notification RSI"
+
+msgid "Image address (https://…)"
+msgstr "Adresse de l’image (https://…)"
+
+msgid "Image from URL"
+msgstr "Image depuis une URL"
+
+msgid "Image larger than 5 MB."
+msgstr "Image de plus de 5 Mo."
+
+msgid "imageEmbeddedNote"
+msgstr "L’image est intégrée au message. Certains services (ex. Gmail) bloquent les images intégrées : un lien d’image (URL) est plus fiable."
+
+msgid "imageTooLarge"
+msgstr "Image de plus de 5 Mo."
+
+msgid "imageUpload"
+msgstr "Téléverser une image"
+
+msgid "imageUrl"
+msgstr "Image depuis une URL"
+
+msgid "imageUrlPrompt"
+msgstr "Adresse de l’image (https://…)"
+
+msgid "Immediate"
+msgstr "Immediate"
+
+msgid "Immediate action details"
+msgstr "Détails de l’action immédiate"
+
+msgid "Immediate actions"
+msgstr "Actions immédiates"
+
+msgid "Immediate corrective actions"
+msgstr "Actions correctives immédiates"
+
+msgid "Immediate corrective actions by status"
+msgstr "Actions correctives immédiates par statut"
+
+msgid "Immediate or long-term"
+msgstr "Immédiate ou à long terme"
+
+msgid "immediateActions"
+msgstr "Actions immédiates"
+
+msgid "immediateByStatus"
+msgstr "Actions correctives immédiates par statut"
+
+msgid "immediateDetails"
+msgstr "Détails de l’action immédiate"
+
+msgid "immediateList"
+msgstr "Actions correctives immédiates"
+
+msgid "Implementation status"
+msgstr "Statut de mise en œuvre"
+
+msgid "implStatus"
+msgstr "Statut de mise en œuvre"
+
+msgid "Import CSV"
+msgstr "Importer CSV"
+
+msgid "Import disabled"
+msgstr "Import désactivé"
+
+msgid "Import pinned EIOS articles as signals"
+msgstr "Importer les articles EIOS épinglés comme signaux"
+
+msgid "Import running"
+msgstr "Import en cours"
+
+msgid "importCsv"
+msgstr "Importer CSV"
+
+msgid "Imported: {{a}} added, {{u}} updated, {{s}} skipped (invalid email). Press Save to keep."
+msgstr "Importé : {{a}} ajoutés, {{u}} mis à jour, {{s}} ignorés (e-mail invalide). Cliquez sur Enregistrer."
+
+msgid "In progress"
+msgstr "En cours"
+
+msgid "incident"
+msgstr "Événement"
+
+msgid "Incident"
+msgstr "Événement"
+
+msgid "Include signal owner"
+msgstr "Inclure le responsable du signal"
+
+msgid "includeOwner"
+msgstr "Inclure le responsable du signal"
+
+msgid "Incomplete 7-1-7 data"
+msgstr "Données 7-1-7 incomplètes"
+
+msgid "Incomplete early response actions"
+msgstr "Actions de riposte précoce incomplètes"
+
+msgid "incompleteEras"
+msgstr "Actions de riposte précoce incomplètes"
+
+msgid "incompleteErasHelp"
+msgstr "Événements ouverts dont certaines des sept actions de riposte précoce ne sont pas faites. En rouge : plus de 7 jours après la notification."
+
+msgid "indicator"
+msgstr "Indicateur"
+
+msgid "Indicator"
+msgstr "Indicateur"
+
+msgid "Indicator-based"
+msgstr "Surveillance à base d’indicateurs"
+
+msgid "Indicator-based system"
+msgstr "Système à base d’indicateurs"
+
+msgid "Industrial accident"
+msgstr "Accident industriel"
+
+msgid "Infection prevention and control"
+msgstr "PCI"
+
+msgid "Infrastructure failure (power, water)"
+msgstr "Défaillance d’infrastructure (électricité, eau)"
+
+msgid "Insert field…"
+msgstr "Insérer un champ…"
+
+msgid "insertPlaceholder"
+msgstr "Insérer un champ…"
+
+msgid "Install / update metadata"
+msgstr "Installer / mettre à jour les métadonnées"
+
+msgid "Install the connector on the HISP server (steps below)."
+msgstr "Installez le connecteur sur le serveur HISP (étapes ci-dessous)."
+
+msgid "installMeta"
+msgstr "Installer / mettre à jour les métadonnées"
+
+msgid "Insufficient information"
+msgstr "Informations insuffisantes"
+
+msgid "international"
+msgstr "International"
+
+msgid "International"
+msgstr "International"
+
+msgid "interval"
+msgstr "Intervalle"
+
+msgid "Interval"
+msgstr "Intervalle"
+
+msgid "interval717"
+msgstr "Intervalle 7-1-7"
+
+msgid "introduction"
+msgstr "Introduction"
+
+msgid "Introduction"
+msgstr "Introduction"
+
+msgid "Invalid JSON: {{e}}"
+msgstr "JSON invalide : {{e}}"
+
+msgid "invalidData"
+msgstr "erreur de données"
+
+msgid "invalidJson"
+msgstr "JSON invalide : {{e}}"
+
+msgid "Investigation"
+msgstr "Investigation"
+
+msgid "issue_detectionBeforeEmergence"
+msgstr "Date de détection antérieure à l’émergence"
+
+msgid "issue_eraBeforeNotification"
+msgstr "Action de riposte {{n}} datée avant la notification"
+
+msgid "issue_futureDate"
+msgstr "Date dans le futur ({{n}})"
+
+msgid "issue_notificationBeforeDetection"
+msgstr "Date de notification antérieure à la détection"
+
+msgid "italic"
+msgstr "Italique"
+
+msgid "Italic"
+msgstr "Italique"
+
+msgid "JEE technical area"
+msgstr "Domaine technique JEE"
+
+msgid "JEE technical areas (bottlenecks)"
+msgstr "Domaines techniques JEE (goulots)"
+
+msgid "jeeArea"
+msgstr "Domaine technique JEE"
+
+msgid "jeeAreas"
+msgstr "Domaines techniques JEE (goulots)"
+
+msgid "Joint risk assessment"
+msgstr "Évaluation conjointe des risques"
+
+msgid "justification"
+msgstr "Justification"
+
+msgid "Justification"
+msgstr "Justification"
+
+msgid "kDetection"
+msgstr "Détection"
+
+msgid "key"
+msgstr "Clé"
+
+msgid "Key"
+msgstr "Clé"
+
+msgid "Key messages"
+msgstr "Messages clés"
+
+msgid "keyMessages"
+msgstr "Messages clés"
+
+msgid "kNotification"
+msgstr "Notification"
+
+msgid "kpi1"
+msgstr "Événements avec données 7-1-7 complètes"
+
+msgid "kpi2"
+msgstr "Événements atteignant la cible 7-1-7 complète"
+
+msgid "kpi2a"
+msgstr "Cible de détection 7 jours atteinte"
+
+msgid "kpi2b"
+msgstr "Cible de notification 1 jour atteinte"
+
+msgid "kpi2c"
+msgstr "Cible de riposte précoce 7 jours atteinte"
+
+msgid "kpi3"
+msgstr "Événements avec revue des actions précoces"
+
+msgid "kpi4"
+msgstr "Actions correctives réalisées"
+
+msgid "kpi5"
+msgstr "Évolution annuelle des événements atteignant la cible complète"
+
+msgid "kpi5a"
+msgstr "Évolution détection"
+
+msgid "kpi5b"
+msgstr "Évolution notification"
+
+msgid "kpi5c"
+msgstr "Évolution riposte précoce"
+
+msgid "kpiDiscarded"
+msgstr "Rejetés / doublons"
+
+msgid "kpiOpen"
+msgstr "Ouverts"
+
+msgid "kpiOverdue"
+msgstr "En retard"
+
+msgid "kpiReceived"
+msgstr "Signaux reçus"
+
+msgid "kpiTitle"
+msgstr "Indicateurs clés de performance 7-1-7"
+
+msgid "kpiVerified"
+msgstr "Vérifiés vrais"
+
+msgid "kResponse"
+msgstr "Riposte"
+
+msgid "label"
+msgstr "Libellé"
+
+msgid "Label"
+msgstr "Libellé"
+
+msgid "Laboratory"
+msgstr "Laboratoire"
+
+msgid "language"
+msgstr "Langue"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Last run"
+msgstr "Dernière exécution"
+
+msgid "Last scan: {{d}}"
+msgstr "Dernière analyse : {{d}}"
+
+msgid "Last seen"
+msgstr "Vu pour la dernière fois"
+
+msgid "Last successful run"
+msgstr "Dernière exécution réussie"
+
+msgid "lastOnset"
+msgstr "Date du dernier début de maladie"
+
+msgid "lastScan"
+msgstr "Dernière analyse : {{d}}"
+
+msgid "latest"
+msgstr "dernière"
+
+msgid "Latest enrichment"
+msgstr "Dernier enrichissement"
+
+msgid "latestEnrichment"
+msgstr "Dernier enrichissement"
+
+msgid "Lead sector"
+msgstr "Secteur chef de file"
+
+msgid "leadSector"
+msgstr "Secteur chef de file"
+
+msgid "level"
+msgstr "Niveau"
+
+msgid "Level"
+msgstr "Niveau"
+
+msgid "link"
+msgstr "Lien"
+
+msgid "Link"
+msgstr "Lien"
+
+msgid "Link address (https://…)"
+msgstr "Adresse du lien (https://…)"
+
+msgid "Link related signal"
+msgstr "Lier un signal"
+
+msgid "Link type"
+msgstr "Type de lien"
+
+msgid "linkKey"
+msgstr "Clé du signal à lier"
+
+msgid "Links / sources"
+msgstr "Liens / sources"
+
+msgid "linkType"
+msgstr "Type de lien"
+
+msgid "linkUrl"
+msgstr "Adresse du lien (https://…)"
+
+msgid "list"
+msgstr "Liste"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "loading"
+msgstr "Chargement…"
+
+msgid "Loading map…"
+msgstr "Chargement de la carte…"
+
+msgid "Loading signals…"
+msgstr "Chargement des signaux…"
+
+msgid "Loading…"
+msgstr "Chargement…"
+
+msgid "Local models run on your own server (Ollama, LM Studio, vLLM). No key is needed; the DHIS2 server must be allowed to reach the address (dhis.conf: route.remote_servers_allowed)."
+msgstr "Les modèles locaux tournent sur votre serveur (Ollama, LM Studio, vLLM). Pas de clé ; le serveur DHIS2 doit être autorisé à joindre l’adresse (dhis.conf : route.remote_servers_allowed)."
+
+msgid "location"
+msgstr "Lieu"
+
+msgid "Location"
+msgstr "Lieu"
+
+msgid "Long-term"
+msgstr "Long-term"
+
+msgid "Long-term action details"
+msgstr "Détails de l’action à long terme"
+
+msgid "Long-term actions"
+msgstr "Actions à long terme"
+
+msgid "Long-term actions for planning and financing"
+msgstr "Actions à long terme pour la planification et le financement"
+
+msgid "Long-term corrective actions"
+msgstr "Actions correctives à long terme"
+
+msgid "longTermActions"
+msgstr "Actions à long terme"
+
+msgid "longTermDetails"
+msgstr "Détails de l’action à long terme"
+
+msgid "longTermForPlanning"
+msgstr "Actions à long terme pour la planification et le financement"
+
+msgid "longTermList"
+msgstr "Actions correctives à long terme"
+
+msgid "Look-back window (days)"
+msgstr "Fenêtre de recherche (jours)"
+
+msgid "Low"
+msgstr "Faible"
+
+msgid "Malaria increase"
+msgstr "Hausse du paludisme"
+
+msgid "mandatory"
+msgstr "Obligatoire pour la riposte précoce"
+
+msgid "Mandatory for early response"
+msgstr "Obligatoire pour la riposte précoce"
+
+msgid "Manual (server)"
+msgstr "Manuel (serveur)"
+
+msgid "Manual contacts"
+msgstr "Contacts manuels"
+
+msgid "Manual entry"
+msgstr "Saisie manuelle"
+
+msgid "Manual only (Sync now)"
+msgstr "Manuel uniquement (Synchroniser)"
+
+msgid "Manual recipients who are not DHIS2 users (other ministries, partners, focal points)."
+msgstr "Destinataires manuels qui ne sont pas utilisateurs DHIS2 (autres ministères, partenaires, points focaux)."
+
+msgid "Map"
+msgstr "Carte"
+
+msgid "Map level"
+msgstr "Niveau de carte"
+
+msgid "Map metric"
+msgstr "Indicateur"
+
+msgid "mapLevel"
+msgstr "Niveau de carte"
+
+msgid "mapMetric"
+msgstr "Indicateur"
+
+msgid "Maps to (Annex A)"
+msgstr "Correspond à (annexe A)"
+
+msgid "mapsTo"
+msgstr "Correspond à (annexe A)"
+
+msgid "Mass gathering"
+msgstr "Rassemblement de masse"
+
+msgid "match"
+msgstr "Correspondance"
+
+msgid "Match"
+msgstr "Correspondance"
+
+msgid "matchArea"
+msgstr "même zone"
+
+msgid "matched"
+msgstr "Correspondance"
+
+msgid "Matched"
+msgstr "Correspondance"
+
+msgid "matchHazard"
+msgstr "même danger"
+
+msgid "matchHazardGroup"
+msgstr "même groupe de danger"
+
+msgid "matchLocation"
+msgstr "même lieu"
+
+msgid "Max new signals per run"
+msgstr "Nouveaux signaux max. par exécution"
+
+msgid "Mean + n × SD of previous weeks"
+msgstr "Moyenne + n × écart-type"
+
+msgid "meanSd"
+msgstr "Moyenne + n × écart-type"
+
+msgid "medDetDays"
+msgstr "Détection médiane (j)"
+
+msgid "Media / social media"
+msgstr "Médias / réseaux sociaux"
+
+msgid "Median (days)"
+msgstr "Médiane (jours)"
+
+msgid "Median days to detect"
+msgstr "Délai médian de détection (j)"
+
+msgid "Median detect (d)"
+msgstr "Détection médiane (j)"
+
+msgid "Median receipt → triage"
+msgstr "Médiane réception → tri"
+
+msgid "Median time"
+msgstr "Délai médian"
+
+msgid "Median triage → verification"
+msgstr "Médiane tri → vérification"
+
+msgid "medianDays"
+msgstr "Médiane (jours)"
+
+msgid "medianDetection"
+msgstr "Délai médian de détection (j)"
+
+msgid "Medians – detection {{d}} d · notification {{n}} d · response {{r}} d"
+msgstr "Médianes – détection {{d}} j · notification {{n}} j · riposte {{r}} j"
+
+msgid "mediansLine"
+msgstr "Médianes – détection {{d}} j · notification {{n}} j · riposte {{r}} j"
+
+msgid "medianTime"
+msgstr "Délai médian"
+
+msgid "medianTriage"
+msgstr "Médiane réception → tri"
+
+msgid "medianVerif"
+msgstr "Médiane tri → vérification"
+
+msgid "Medium"
+msgstr "Moyenne"
+
+msgid "members"
+msgstr "Membres"
+
+msgid "Members"
+msgstr "Membres"
+
+msgid "Membership of these DHIS2 user groups gives the app roles. Geography comes from each user’s organisation units."
+msgstr "L’appartenance à ces groupes DHIS2 donne les rôles. La zone géographique vient des unités d’organisation de chaque utilisateur."
+
+msgid "Message"
+msgstr "Message"
+
+msgid "Messages"
+msgstr "Messages"
+
+msgid "met"
+msgstr "Atteint"
+
+msgid "Met"
+msgstr "Atteint"
+
+msgid "Met the 1-day notification target"
+msgstr "Cible de notification 1 jour atteinte"
+
+msgid "Met the 7-day detection target"
+msgstr "Cible de détection 7 jours atteinte"
+
+msgid "Met the 7-day early response target"
+msgstr "Cible de riposte précoce 7 jours atteinte"
+
+msgid "Metadata imported: {{s}}"
+msgstr "Métadonnées importées : {{s}}"
+
+msgid "metaInstalled"
+msgstr "Métadonnées importées : {{s}}"
+
+msgid "method"
+msgstr "Méthode de détection"
+
+msgid "Method: 7-1-7 target (7-1-7 Alliance) – emergence to detection ≤ 7 days, detection to notification ≤ 1 day, notification to completion of all applicable early response actions ≤ 7 days; intervals in calendar days; historical (back-filled) signals excluded."
+msgstr "Méthode : cible 7-1-7 (Alliance 7-1-7) – émergence à détection ≤ 7 jours, détection à notification ≤ 1 jour, notification à réalisation de toutes les actions de riposte précoce applicables ≤ 7 jours ; jours calendaires ; signaux historiques exclus."
+
+msgid "methodNote"
+msgstr "Méthode : cible 7-1-7 (Alliance 7-1-7) – émergence à détection ≤ 7 jours, détection à notification ≤ 1 jour, notification à réalisation de toutes les actions de riposte précoce applicables ≤ 7 jours ; jours calendaires ; signaux historiques exclus."
+
+msgid "milestone"
+msgstr "Jalon"
+
+msgid "Milestone"
+msgstr "Jalon"
+
+msgid "milestoneHistory"
+msgstr "Historique des modifications (audit)"
+
+msgid "milestones"
+msgstr "Jalons 7-1-7"
+
+msgid "min"
+msgstr "min"
+
+msgid "Minimum cases"
+msgstr "Minimum de cas"
+
+msgid "Minimum risk"
+msgstr "Risque minimum"
+
+msgid "minutes"
+msgstr "min"
+
+msgid "missed"
+msgstr "Manqué"
+
+msgid "Missed"
+msgstr "Manqué"
+
+msgid "Missing actions"
+msgstr "Actions manquantes"
+
+msgid "Missing information"
+msgstr "Informations manquantes"
+
+msgid "missingEras"
+msgstr "Actions manquantes"
+
+msgid "missingInfo"
+msgstr "Informations manquantes"
+
+msgid "Model"
+msgstr "Modèle"
+
+msgid "Moderate"
+msgstr "Modéré"
+
+msgid "Monitor"
+msgstr "Suivi"
+
+msgid "Monitoring"
+msgstr "Suivi"
+
+msgid "month"
+msgstr "Mois"
+
+msgid "Month"
+msgstr "Mois"
+
+msgid "More filters"
+msgstr "Plus de filtres"
+
+msgid "moreFilters"
+msgstr "Plus de filtres"
+
+msgid "Most frequent bottleneck: \"{{b}}\" ({{n}})."
+msgstr "Goulot le plus fréquent : « {{b}} » ({{n}})."
+
+msgid "Most frequent hazards: {{list}}."
+msgstr "Dangers les plus fréquents : {{list}}."
+
+msgid "msgCorrective"
+msgstr "{{p}} % des actions correctives réalisées ; {{o}} action(s) immédiate(s) en retard."
+
+msgid "msgFull"
+msgstr "{{p}} % des événements avec dates complètes ont atteint la cible 7-1-7 ({{m}} sur {{n}})."
+
+msgid "msgHighRisk"
+msgstr "{{n}} événement(s) ouvert(s) évalué(s) à risque élevé ou très élevé."
+
+msgid "msgIntervals"
+msgstr "Détection ≤ 7 jours : {{d}} % · notification ≤ 1 jour : {{no}} % · riposte ≤ 7 jours : {{r}} %."
+
+msgid "msgNoFull"
+msgstr "Aucun événement n’a encore de dates 7-1-7 complètes."
+
+msgid "msgNoHighRisk"
+msgstr "Aucun événement ouvert à risque élevé ou très élevé."
+
+msgid "msgReceived"
+msgstr "{{n}} signaux reçus ; {{v}} vérifiés comme événements réels et {{o}} encore ouverts."
+
+msgid "msgTopBottleneck"
+msgstr "Goulot le plus fréquent : « {{b}} » ({{n}})."
+
+msgid "msgTopHazards"
+msgstr "Dangers les plus fréquents : {{list}}."
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "naRationale"
+msgstr "Justification « non applicable »"
+
+msgid "naRationaleHint"
+msgstr "Pourquoi cette action ne s’applique-t-elle pas ?"
+
+msgid "narrative"
+msgstr "Description"
+
+msgid "Narrative"
+msgstr "Description"
+
+msgid "Narratives updated"
+msgstr "Descriptions mises à jour"
+
+msgid "narrativesUpdated"
+msgstr "Descriptions mises à jour"
+
+msgid "national"
+msgstr "National"
+
+msgid "National"
+msgstr "National"
+
+msgid "Natural"
+msgstr "Naturel"
+
+msgid "navAdmin"
+msgstr "Configuration"
+
+msgid "navDashboard"
+msgstr "Tableau de bord"
+
+msgid "navNew"
+msgstr "Nouveau signal"
+
+msgid "navQueues"
+msgstr "Signaux"
+
+msgid "navReports"
+msgstr "Rapports"
+
+msgid "navSetup"
+msgstr "Installation"
+
+msgid "needBottleneck"
+msgstr "Enregistrez d’abord un goulot : chaque action corrective lui est rattachée."
+
+msgid "needRole"
+msgstr "votre rôle ne le permet pas"
+
+msgid "Needs more information"
+msgstr "Informations supplémentaires"
+
+msgid "Never shared: reporter name, phone, organisation, the original report text and anything marked confidential."
+msgstr "Jamais partagé : nom, téléphone et organisation du notificateur, texte du rapport original, informations confidentielles."
+
+msgid "New signal"
+msgstr "Nouveau signal"
+
+msgid "New signals"
+msgstr "Nouveaux signaux"
+
+msgid "New since {{d}}"
+msgstr "Nouveaux depuis le {{d}}"
+
+msgid "newSignal"
+msgstr "Signaler un nouveau signal"
+
+msgid "newSince"
+msgstr "Nouveaux depuis le {{d}}"
+
+msgid "Next review date"
+msgstr "Prochaine revue"
+
+msgid "Next scheduled run"
+msgstr "Prochaine exécution"
+
+msgid "Next step"
+msgstr "Étape suivante"
+
+msgid "nextReview"
+msgstr "Prochaine revue"
+
+msgid "nextStep"
+msgstr "Étape suivante"
+
+msgid "no"
+msgstr "Non"
+
+msgid "No"
+msgstr "Non"
+
+msgid "no AI"
+msgstr "sans IA"
+
+msgid "No AI connection yet: choose a provider, paste the key and press \"Save connection\"."
+msgstr "Pas encore de connexion IA : choisissez un fournisseur, collez la clé puis « Enregistrer la connexion »."
+
+msgid "No bottlenecks recorded yet."
+msgstr "Aucun goulot enregistré."
+
+msgid "No clock in this stage"
+msgstr "Pas de délai à cette étape"
+
+msgid "No double registration: each signal stores \"EIOS-<article ID>\" in the External ID attribute, which DHIS2 keeps unique. An article is never imported twice, even if two runs overlap."
+msgstr "Pas de double enregistrement : chaque signal stocke « EIOS-<ID article> » dans l’attribut Identifiant externe, que DHIS2 garde unique. Un article n’est jamais importé deux fois, même si deux exécutions se chevauchent."
+
+msgid "No early actions yet."
+msgstr "Aucune action précoce."
+
+msgid "No enrichment yet."
+msgstr "Pas encore d’enrichissement."
+
+msgid "No event has complete 7-1-7 dates yet."
+msgstr "Aucun événement n’a encore de dates 7-1-7 complètes."
+
+msgid "No further risk"
+msgstr "Plus de risque"
+
+msgid "No import has run yet."
+msgstr "Aucun import pour l’instant."
+
+msgid "No linked signals."
+msgstr "Aucun signal lié."
+
+msgid "No matching results."
+msgstr "Aucun résultat correspondant."
+
+msgid "No milestone dates yet."
+msgstr "Pas encore de dates de jalons."
+
+msgid "No open event is assessed as high or very high risk."
+msgstr "Aucun événement ouvert à risque élevé ou très élevé."
+
+msgid "No organisation unit boundaries with geometry were found for this map level. Upload boundaries in DHIS2 Maintenance → Organisation units, or try another map level."
+msgstr "Aucune limite d’unité d’organisation avec géométrie pour ce niveau. Chargez les limites dans DHIS2 (Maintenance → Unités d’organisation) ou changez de niveau."
+
+msgid "No risk assessment recorded for this signal."
+msgstr "Aucune évaluation de risque pour ce signal."
+
+msgid "No signals match these filters."
+msgstr "Aucun signal ne correspond à ces filtres."
+
+msgid "No signals with both dates yet"
+msgstr "Aucun signal avec les deux dates"
+
+msgid "No similar signal found."
+msgstr "Aucun signal similaire."
+
+msgid "No similar signals found."
+msgstr "Aucun signal similaire."
+
+msgid "No specific recommendation from the current data."
+msgstr "Pas de recommandation particulière avec les données actuelles."
+
+msgid "noAccess"
+msgstr "Vous n’avez pas accès à cette page."
+
+msgid "noActions"
+msgstr "Aucune action précoce."
+
+msgid "noAi"
+msgstr "sans IA"
+
+msgid "noAssessment"
+msgstr "Aucune évaluation de risque pour ce signal."
+
+msgid "noBottlenecks"
+msgstr "Aucun goulot enregistré."
+
+msgid "noClock"
+msgstr "Pas de délai à cette étape"
+
+msgid "noDates"
+msgstr "Aucun signal avec les deux dates"
+
+msgid "noMilestones"
+msgstr "Pas encore de dates de jalons."
+
+msgid "Non-endemic: symptom onset of index case. Endemic: date incidence rose above the threshold. Other events: date the threat met reportable-event criteria."
+msgstr "Non endémique : début des symptômes du cas index. Endémique : date de dépassement du seuil. Autres : date à laquelle la menace a rempli les critères de notification."
+
+msgid "none"
+msgstr "Aucun"
+
+msgid "None"
+msgstr "Aucun"
+
+msgid "noRecipients"
+msgstr "Choisissez au moins un destinataire."
+
+msgid "noRecs"
+msgstr "Pas de recommandation particulière avec les données actuelles."
+
+msgid "noSignals"
+msgstr "Aucun signal ne correspond à ces filtres."
+
+msgid "noSuggestions"
+msgstr "Aucun signal similaire."
+
+msgid "Not a true event"
+msgstr "Pas un événement réel"
+
+msgid "Not applicable"
+msgstr "Non applicable"
+
+msgid "Not applicable rationale"
+msgstr "Justification « non applicable »"
+
+msgid "Not assessed"
+msgstr "Non évalué"
+
+msgid "Not available: {{why}}"
+msgstr "Indisponible : {{why}}"
+
+msgid "Not done"
+msgstr "Non fait"
+
+msgid "Not installed yet"
+msgstr "Pas encore installé"
+
+msgid "Not reached"
+msgstr "Non atteint"
+
+msgid "Not relevant"
+msgstr "Non pertinent"
+
+msgid "Not relevant to public health"
+msgstr "Sans intérêt de santé publique"
+
+msgid "Not seen recently"
+msgstr "Pas vu récemment"
+
+msgid "Not started"
+msgstr "Not started"
+
+msgid "Not true / false alarm"
+msgstr "Faux / fausse alerte"
+
+msgid "Not yet done"
+msgstr "Not yet done"
+
+msgid "notApplicable"
+msgstr "Non applicable"
+
+msgid "notAssessed"
+msgstr "Non évalué"
+
+msgid "notDone"
+msgstr "Non fait"
+
+msgid "note"
+msgstr "Remarque"
+
+msgid "Note"
+msgstr "Remarque"
+
+msgid "notes"
+msgstr "Notes"
+
+msgid "Notes"
+msgstr "Notes"
+
+msgid "notifDistrict"
+msgstr "Notification au district"
+
+msgid "notifHint"
+msgstr "La plus précoce de ces dates est la notification. Horodatage système : {{d}}."
+
+msgid "notification"
+msgstr "Notification"
+
+msgid "Notification"
+msgstr "Notification"
+
+msgid "Notification → early response completed (days)"
+msgstr "Notification → riposte terminée (jours)"
+
+msgid "Notification ≤ 1 day"
+msgstr "Notification ≤ 1 jour"
+
+msgid "Notification date is before detection"
+msgstr "Date de notification antérieure à la détection"
+
+msgid "Notification met"
+msgstr "Notification atteinte"
+
+msgid "Notification narrative"
+msgstr "Description de la notification"
+
+msgid "Notification rules"
+msgstr "Règles de notification"
+
+msgid "Notification sent to {{n}} recipient(s)."
+msgstr "Notification envoyée à {{n}} destinataire(s)."
+
+msgid "Notification to district"
+msgstr "Notification au district"
+
+msgid "Notification to national"
+msgstr "Notification au niveau national"
+
+msgid "Notification to region"
+msgstr "Notification à la région"
+
+msgid "notification1"
+msgstr "Notification ≤ 1 jour"
+
+msgid "notificationMet"
+msgstr "Notification atteinte"
+
+msgid "notificationNarr"
+msgstr "Description de la notification"
+
+msgid "notifications"
+msgstr "Notifications"
+
+msgid "Notifications"
+msgstr "Notifications"
+
+msgid "notified"
+msgstr "Notifié"
+
+msgid "Notified"
+msgstr "Notifié"
+
+msgid "notifNational"
+msgstr "Notification au niveau national"
+
+msgid "notifRegion"
+msgstr "Notification à la région"
+
+msgid "Notify 1 d"
+msgstr "Notification 1 j"
+
+msgid "notify1"
+msgstr "Notification 1 j"
+
+msgid "notifyFailed"
+msgstr "E-mail non envoyé : {{e}}"
+
+msgid "notifySent"
+msgstr "Notification envoyée à {{n}} destinataire(s)."
+
+msgid "notInstalled"
+msgstr "Le programme n’est pas encore installé. Un administrateur doit installer les métadonnées depuis Installation."
+
+msgid "notReached"
+msgstr "Non atteint"
+
+msgid "Numbered list"
+msgstr "Liste numérotée"
+
+msgid "numberedList"
+msgstr "Liste numérotée"
+
+msgid "observed"
+msgstr "Observé"
+
+msgid "Observed"
+msgstr "Observé"
+
+msgid "of {{n}} events"
+msgstr "sur {{n}} événements"
+
+msgid "ofEvents"
+msgstr "sur {{n}} événements"
+
+msgid "Official channels (notification = receipt time)"
+msgstr "Canaux officiels (notification = réception)"
+
+msgid "Official confirmation"
+msgstr "Confirmation officielle"
+
+msgid "officialChannels"
+msgstr "Canaux officiels (notification = réception)"
+
+msgid "ofN"
+msgstr "{{a}} sur {{b}} signaux avec les deux dates"
+
+msgid "ok"
+msgstr "OK"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "On track"
+msgstr "Dans les délais"
+
+msgid "Online"
+msgstr "En ligne"
+
+msgid "Only articles pinned to boards of this community are imported (e.g. egypt_16)."
+msgstr "Seuls les articles épinglés sur les tableaux de cette communauté sont importés (ex. egypt_16)."
+
+msgid "Only hazard groups"
+msgstr "Groupes de danger"
+
+msgid "Only on the very first run."
+msgstr "Uniquement à la toute première exécution."
+
+msgid "onset"
+msgstr "Date de début"
+
+msgid "onset of first case"
+msgstr "début du premier cas"
+
+msgid "onsetFirstCase"
+msgstr "début du premier cas"
+
+msgid "onsetHint"
+msgstr "Indiquez la date de début ou la date de détection par la source (au moins une)."
+
+msgid "onTrack"
+msgstr "Dans les délais"
+
+msgid "open"
+msgstr "Ouvrir"
+
+msgid "Open"
+msgstr "Ouvrir"
+
+msgid "Open data values"
+msgstr "Ouvrir les données"
+
+msgid "Open events where some of the seven early response actions are not yet done (REQ-ER-03). Red rows are past 7 days from notification."
+msgstr "Événements ouverts dont certaines des sept actions de riposte précoce ne sont pas faites. En rouge : plus de 7 jours après la notification."
+
+msgid "Open high / very high risk"
+msgstr "Ouverts à risque élevé / très élevé"
+
+msgid "Open now"
+msgstr "Ouverts"
+
+msgid "Open owned"
+msgstr "Ouverts (responsable)"
+
+msgid "Open signals"
+msgstr "Signaux ouverts"
+
+msgid "Open signals by stage"
+msgstr "Signaux ouverts par étape"
+
+msgid "Open signals map"
+msgstr "Carte des signaux ouverts"
+
+msgid "Open the 7-1-7 tab"
+msgstr "Ouvrir l’onglet 7-1-7"
+
+msgid "open717"
+msgstr "Ouvrir l’onglet 7-1-7"
+
+msgid "openOnly"
+msgstr "Ouverts"
+
+msgid "openSignals"
+msgstr "Signaux ouverts"
+
+msgid "openSignalsMap"
+msgstr "Carte des signaux ouverts"
+
+msgid "Operational (PHEOC)"
+msgstr "Opérationnel (COUSP)"
+
+msgid "Operational summary"
+msgstr "Synthèse opérationnelle"
+
+msgid "opportunities"
+msgstr "Opportunités de planification et de financement"
+
+msgid "Opportunities for planning and funding"
+msgstr "Opportunités de planification et de financement"
+
+msgid "opsTitle"
+msgstr "Synthèse opérationnelle"
+
+msgid "Org unit for imported signals"
+msgstr "Unité d’organisation des signaux importés"
+
+msgid "Org unit level"
+msgstr "Niveau d’unité"
+
+msgid "organisation"
+msgstr "Organisation"
+
+msgid "Organisation"
+msgstr "Organisation"
+
+msgid "Organisation name on reports"
+msgstr "Nom de l’organisation sur les rapports"
+
+msgid "Organisation unit"
+msgstr "Unité d’organisation"
+
+msgid "orgUnit"
+msgstr "Unité d’organisation"
+
+msgid "Origin system"
+msgstr "Système d’origine"
+
+msgid "Original report (read-only)"
+msgstr "Rapport original (lecture seule)"
+
+msgid "originalReport"
+msgstr "Rapport original (lecture seule)"
+
+msgid "originSystem"
+msgstr "Système d’origine"
+
+msgid "Other"
+msgstr "Autre"
+
+msgid "Other biological"
+msgstr "Autre biologique"
+
+msgid "Other chemical"
+msgstr "Autre chimique"
+
+msgid "Other community"
+msgstr "Autre communauté"
+
+msgid "Other connector"
+msgstr "Autre connecteur"
+
+msgid "Other email addresses (comma separated)"
+msgstr "Autres adresses e-mail (séparées par des virgules)"
+
+msgid "Other natural"
+msgstr "Autre naturel"
+
+msgid "Other radiological / nuclear"
+msgstr "Autre radiologique / nucléaire"
+
+msgid "Other societal"
+msgstr "Autre sociétal"
+
+msgid "Other technological"
+msgstr "Autre technologique"
+
+msgid "ousAssigned"
+msgstr "Programme affecté à {{n}} unités"
+
+msgid "Outside area of responsibility"
+msgstr "Hors zone"
+
+msgid "overdue"
+msgstr "En retard"
+
+msgid "Overdue"
+msgstr "En retard"
+
+msgid "Overdue corrective actions"
+msgstr "Actions correctives en retard"
+
+msgid "Overdue now"
+msgstr "En retard"
+
+msgid "Overdue owned"
+msgstr "En retard (responsable)"
+
+msgid "Overdue reminders are checked when a coordinator opens the app (DHIS2 apps have no server timer); each signal is reminded once per stage."
+msgstr "Les rappels de retard sont vérifiés à l’ouverture de l’application par un coordinateur (les applications DHIS2 n’ont pas de minuterie serveur) ; un seul rappel par signal et par étape."
+
+msgid "Overdue signals"
+msgstr "Signaux en retard"
+
+msgid "overdueCorrective"
+msgstr "Actions correctives en retard"
+
+msgid "overdueImmediate"
+msgstr "En retard"
+
+msgid "overdueList"
+msgstr "Signaux en retard"
+
+msgid "override"
+msgstr "Justification de la modification"
+
+msgid "Override justification"
+msgstr "Justification de la modification"
+
+msgid "overview"
+msgstr "Aperçu"
+
+msgid "Overview"
+msgstr "Aperçu"
+
+msgid "ownedOpen"
+msgstr "Ouverts (responsable)"
+
+msgid "ownedOverdue"
+msgstr "En retard (responsable)"
+
+msgid "owner"
+msgstr "Responsable"
+
+msgid "Owner"
+msgstr "Responsable"
+
+msgid "paragraph"
+msgstr "Paragraphe"
+
+msgid "Paragraph"
+msgstr "Paragraphe"
+
+msgid "Participating sectors"
+msgstr "Secteurs participants"
+
+msgid "participatingSectors"
+msgstr "Secteurs participants"
+
+msgid "Partner / NGO"
+msgstr "Partenaire / ONG"
+
+msgid "Paste the API key (stored only in the DHIS2 route)"
+msgstr "Collez la clé API (stockée uniquement dans la route DHIS2)"
+
+msgid "Pause import"
+msgstr "Mettre l’import en pause"
+
+msgid "Paused"
+msgstr "En pause"
+
+msgid "pctDetection"
+msgstr "% détection ≤ 7 j"
+
+msgid "pctFull"
+msgstr "% atteignant 7-1-7"
+
+msgid "pctIncrease"
+msgstr "% d’augmentation vs moyenne"
+
+msgid "pctNotification"
+msgstr "% notification ≤ 1 j"
+
+msgid "pctResponse"
+msgstr "% riposte ≤ 7 j"
+
+msgid "People affected"
+msgstr "Personnes touchées"
+
+msgid "peopleAffected"
+msgstr "Personnes touchées"
+
+msgid "peopleHelp"
+msgstr "Les actions proviennent du journal du flux. Délai médian = temps entre le changement d’étape précédent et l’action de l’utilisateur."
+
+msgid "perf717"
+msgstr "Performance 7-1-7"
+
+msgid "perfBottlenecks"
+msgstr "Goulots et facilitateurs"
+
+msgid "perfByHazard"
+msgstr "Performance par danger"
+
+msgid "perfByHazardGroup"
+msgstr "Performance par groupe de danger"
+
+msgid "perfByLocation"
+msgstr "Performance par zone"
+
+msgid "perfByPeople"
+msgstr "Performance par personne"
+
+msgid "perfBySource"
+msgstr "Performance par source"
+
+msgid "perfByUser"
+msgstr "Performance par utilisateur"
+
+msgid "perfCorrective"
+msgstr "Actions correctives"
+
+msgid "perfHazard"
+msgstr "Par danger"
+
+msgid "perfLocation"
+msgstr "Par zone"
+
+msgid "perfMap"
+msgstr "Carte de performance"
+
+msgid "perfOperational"
+msgstr "Opérationnel (COUSP)"
+
+msgid "Performance by hazard"
+msgstr "Performance par danger"
+
+msgid "Performance by hazard group"
+msgstr "Performance par groupe de danger"
+
+msgid "Performance by hazard, location and people"
+msgstr "Performance par danger, zone et personnes"
+
+msgid "Performance by location"
+msgstr "Performance par zone"
+
+msgid "Performance by people"
+msgstr "Performance par personne"
+
+msgid "Performance by source channel"
+msgstr "Performance par source"
+
+msgid "Performance by user"
+msgstr "Performance par utilisateur"
+
+msgid "Performance map"
+msgstr "Carte de performance"
+
+msgid "Performance: hazard, location and people"
+msgstr "Performance : danger, zone et personnes"
+
+msgid "perfOverview"
+msgstr "Vue d’ensemble"
+
+msgid "perfPeople"
+msgstr "Par personne"
+
+msgid "perfReportTitle"
+msgstr "Performance par danger, zone et personnes"
+
+msgid "perfRisk"
+msgstr "Registre des risques"
+
+msgid "perfSummary"
+msgstr "Synthèse de la performance 7-1-7"
+
+msgid "period"
+msgstr "Période"
+
+msgid "Period"
+msgstr "Période"
+
+msgid "phone"
+msgstr "Téléphone"
+
+msgid "Phone"
+msgstr "Téléphone"
+
+msgid "Phone call"
+msgstr "Appel téléphonique"
+
+msgid "pickOrgUnit"
+msgstr "Choisir un lieu"
+
+msgid "pickSignal"
+msgstr "Choisissez un signal ci-dessus."
+
+msgid "Pinned articles are imported by the connector running on the HISP server. It checks every minute and imports when the interval below has passed or when someone presses \"Sync now\"."
+msgstr "Les articles épinglés sont importés par le connecteur installé sur le serveur HISP. Il vérifie chaque minute et importe quand l’intervalle ci-dessous est écoulé ou quand quelqu’un clique sur « Synchroniser »."
+
+msgid "Pinned in EIOS"
+msgstr "Épinglé dans EIOS"
+
+msgid "Pinned read"
+msgstr "Épinglés lus"
+
+msgid "placeDetail"
+msgstr "Village, site ou précision du lieu"
+
+msgid "placeholders"
+msgstr "Variables"
+
+msgid "Placeholders"
+msgstr "Variables"
+
+msgid "Planned"
+msgstr "Planifiée"
+
+msgid "Point of entry"
+msgstr "Point d’entrée"
+
+msgid "Points of entry"
+msgstr "Points d’entrée"
+
+msgid "Poisoning cluster"
+msgstr "Groupe d’intoxications"
+
+msgid "Population displacement"
+msgstr "Déplacement de population"
+
+msgid "Possible duplicate"
+msgstr "Doublon possible"
+
+msgid "Possible duplicates"
+msgstr "Doublons possibles"
+
+msgid "Possible duplicates found"
+msgstr "Doublons possibles trouvés"
+
+msgid "possibleDuplicate"
+msgstr "Doublon possible"
+
+msgid "Pre-verification assessment"
+msgstr "Évaluation avant vérification"
+
+msgid "Predefined immediate actions for this risk level (tick to create)"
+msgstr "Actions immédiates prédéfinies pour ce niveau de risque (cocher pour créer)"
+
+msgid "preVerification"
+msgstr "Évaluation avant vérification"
+
+msgid "preview"
+msgstr "Aperçu"
+
+msgid "Preview"
+msgstr "Aperçu"
+
+msgid "Preview (no changes)"
+msgstr "Aperçu (sans modification)"
+
+msgid "previewScan"
+msgstr "Aperçu (sans modification)"
+
+msgid "print"
+msgstr "Imprimer"
+
+msgid "Print"
+msgstr "Imprimer"
+
+msgid "priority"
+msgstr "Priorité"
+
+msgid "Priority"
+msgstr "Priorité"
+
+msgid "Priority events"
+msgstr "Événements prioritaires"
+
+msgid "priorityEvents"
+msgstr "Événements prioritaires"
+
+msgid "Privacy"
+msgstr "Confidentialité"
+
+msgid "problem"
+msgstr "Problème"
+
+msgid "Problem"
+msgstr "Problème"
+
+msgid "Production"
+msgstr "Production"
+
+msgid "Program assigned to {{n}} org units"
+msgstr "Programme affecté à {{n}} unités"
+
+msgid "Program assigned to org units"
+msgstr "Programme affecté aux unités d’organisation"
+
+msgid "Proposed actions"
+msgstr "Actions proposées"
+
+msgid "proposedActions"
+msgstr "Actions proposées"
+
+msgid "Provider"
+msgstr "Fournisseur"
+
+msgid "q1"
+msgstr "Q1. Le signal est-il vrai ?"
+
+msgid "Q1. Is the signal true?"
+msgstr "Q1. Le signal est-il vrai ?"
+
+msgid "q2"
+msgstr "Q2. Une source crédible l’a-t-elle rapporté (ou deux sources indépendantes) ?"
+
+msgid "Q2. Has a credible source reported it (or two independent sources)?"
+msgstr "Q2. Une source crédible l’a-t-elle rapporté (ou deux sources indépendantes) ?"
+
+msgid "q3"
+msgstr "Q3. Répond-il à au moins une définition de signal ?"
+
+msgid "Q3. Does it meet at least one signal definition?"
+msgstr "Q3. Répond-il à au moins une définition de signal ?"
+
+msgid "qAction"
+msgstr "Action précoce"
+
+msgid "qAll"
+msgstr "Tous ouverts"
+
+msgid "qClosed"
+msgstr "Fermés récemment (30 jours)"
+
+msgid "qDuplicates"
+msgstr "Doublons possibles"
+
+msgid "qEverything"
+msgstr "Tous les signaux"
+
+msgid "QIRA"
+msgstr "QIRA"
+
+msgid "QIRA report"
+msgstr "Rapport QIRA"
+
+msgid "qira_capacity"
+msgstr "Capacités"
+
+msgid "qira_exposure"
+msgstr "Exposition"
+
+msgid "qira_severity"
+msgstr "Gravité"
+
+msgid "qira_spread"
+msgstr "Propagation"
+
+msgid "qiraConsiderations"
+msgstr "Éléments pour l’évaluation des risques"
+
+msgid "qiraNote"
+msgstr "Les questions suivent le parcours QIRA de l’OMS (exposition, gravité, propagation et ampleur, capacités). Les règles de calcul et actions sont configurables : vérifiez-les avec le manuel QIRA de l’OMS (2026) avant usage opérationnel."
+
+msgid "qiraSkipNote"
+msgstr "Ignoré automatiquement si une exposition supplémentaire est improbable (question 1 = Non)."
+
+msgid "qiraTitle"
+msgstr "Évaluation rapide et immédiate des risques"
+
+msgid "qMine"
+msgstr "Assignés à moi"
+
+msgid "qMonitoring"
+msgstr "Suivi"
+
+msgid "qOverdue"
+msgstr "En retard"
+
+msgid "qRisk"
+msgstr "À évaluer"
+
+msgid "qTriage"
+msgstr "À trier"
+
+msgid "quarter"
+msgstr "Trimestre"
+
+msgid "Quarter"
+msgstr "Trimestre"
+
+msgid "query"
+msgstr "Requête"
+
+msgid "Query"
+msgstr "Requête"
+
+msgid "question"
+msgstr "Question"
+
+msgid "Question"
+msgstr "Question"
+
+msgid "Questions follow the WHO QIRA flow (exposure, severity, spread and scale, capacity). The scoring rules and predefined actions are configurable: check them against the WHO QIRA user manual (2026) before operational use."
+msgstr "Les questions suivent le parcours QIRA de l’OMS (exposition, gravité, propagation et ampleur, capacités). Les règles de calcul et actions sont configurables : vérifiez-les avec le manuel QIRA de l’OMS (2026) avant usage opérationnel."
+
+msgid "Quick and immediate risk assessment"
+msgstr "Évaluation rapide et immédiate des risques"
+
+msgid "Quick QIRA (pre-verification)"
+msgstr "QIRA rapide (avant vérification)"
+
+msgid "qUnassigned"
+msgstr "Non assignés"
+
+msgid "qVerification"
+msgstr "À vérifier"
+
+msgid "Rabies / animal bite"
+msgstr "Rage / morsure d’animal"
+
+msgid "Radiological / nuclear"
+msgstr "Radiologique / nucléaire"
+
+msgid "Radiological exposure"
+msgstr "Exposition radiologique"
+
+msgid "Rapid risk assessment"
+msgstr "Évaluation rapide des risques"
+
+msgid "rationale"
+msgstr "Justification"
+
+msgid "Rationale"
+msgstr "Justification"
+
+msgid "raTool"
+msgstr "Outil"
+
+msgid "Raw"
+msgstr "Brut"
+
+msgid "Re-check window (hours)"
+msgstr "Fenêtre de revérification (heures)"
+
+msgid "readiness"
+msgstr "Contrôle de l’état"
+
+msgid "Readiness check"
+msgstr "Contrôle de l’état"
+
+msgid "reason"
+msgstr "Motif"
+
+msgid "Reason"
+msgstr "Motif"
+
+msgid "Reassess risk"
+msgstr "Réévaluer le risque"
+
+msgid "Reassign"
+msgstr "Réassigner"
+
+msgid "recBottleneck"
+msgstr "Traiter le goulot le plus fréquent : « {{b}} »."
+
+msgid "recCorrectiveOverdue"
+msgstr "Faire remonter les {{n}} action(s) corrective(s) en retard aux institutions responsables."
+
+msgid "recDetection"
+msgstr "Renforcer la détection précoce : sensibilisation communautaire et des formations sanitaires aux définitions, et notification SBI à temps."
+
+msgid "Receipt → triage (hours)"
+msgstr "Réception → tri (heures)"
+
+msgid "received"
+msgstr "Reçu"
+
+msgid "Received"
+msgstr "Reçu"
+
+msgid "Recently closed (30 days)"
+msgstr "Fermés récemment (30 jours)"
+
+msgid "recIncompleteEras"
+msgstr "Suivre les {{n}} événement(s) ouvert(s) avec des actions précoces en attente depuis plus de 7 jours."
+
+msgid "recipients"
+msgstr "Destinataires"
+
+msgid "Recipients"
+msgstr "Destinataires"
+
+msgid "recNotification"
+msgstr "Notifier dans les 24 heures : clarifier les circuits et utiliser l’application comme canal de notification."
+
+msgid "Recognised surveillance sources searched during enrichment. Sources marked \"via route\" are reached through DHIS2 routes (server-side). Press \"Create connections\" after adding or changing sources. Restricted sources (GPHIN, EIOS, ProMED) need an account: set the API URL, then the credential."
+msgstr "Sources de surveillance reconnues interrogées lors de l’enrichissement. Les sources « via route » passent par les routes DHIS2 (côté serveur). Cliquez sur « Créer les connexions » après modification. Les sources restreintes (GPHIN, EIOS, ProMED) nécessitent un compte."
+
+msgid "recommendations"
+msgstr "Recommandations"
+
+msgid "Recommendations"
+msgstr "Recommandations"
+
+msgid "Record a bottleneck first: each corrective action is linked to a bottleneck."
+msgstr "Enregistrez d’abord un goulot : chaque action corrective lui est rattachée."
+
+msgid "records"
+msgstr "Enregistrements"
+
+msgid "Records"
+msgstr "Enregistrements"
+
+msgid "recResponse"
+msgstr "Réaliser les sept actions de riposte précoce en 7 jours : prépositionner ERR, kits de prélèvement et fonds rapides."
+
+msgid "recReview"
+msgstr "Organiser davantage de revues des actions précoces."
+
+msgid "refresh"
+msgstr "Actualiser"
+
+msgid "Refresh"
+msgstr "Actualiser"
+
+msgid "Refresh frequency"
+msgstr "Fréquence de mise à jour"
+
+msgid "refreshed"
+msgstr "Données actualisées."
+
+msgid "region"
+msgstr "Région"
+
+msgid "Region"
+msgstr "Région"
+
+msgid "register"
+msgstr "Registre"
+
+msgid "Register"
+msgstr "Registre"
+
+msgid "Registered users"
+msgstr "Utilisateurs enregistrés"
+
+msgid "related"
+msgstr "Liés"
+
+msgid "Related"
+msgstr "Liés"
+
+msgid "Related signals"
+msgstr "Signaux liés"
+
+msgid "Related to"
+msgstr "Lié à"
+
+msgid "relatedDays"
+msgstr "Fenêtre de recherche (jours)"
+
+msgid "relatedLevel"
+msgstr "Même zone au niveau"
+
+msgid "relatedNone"
+msgstr "Aucun signal lié."
+
+msgid "relatedSettings"
+msgstr "Signaux liés"
+
+msgid "relatedSuggest"
+msgstr "Signaux similaires (même danger et zone, ±{{d}} jours)"
+
+msgid "relatedSuggestHelp"
+msgstr "Trouvés automatiquement : même danger ou groupe, même zone, détectés à {{d}} jours près, toutes étapes. Liez-les ou marquez-les comme doublon."
+
+msgid "relDuplicate"
+msgstr "Doublon de"
+
+msgid "reliability"
+msgstr "Fiabilité de la source"
+
+msgid "Reliable"
+msgstr "Fiable"
+
+msgid "relRelated"
+msgstr "Lié à"
+
+msgid "remaining"
+msgstr "Restant"
+
+msgid "Remaining"
+msgstr "Restant"
+
+msgid "remove"
+msgstr "Retirer"
+
+msgid "Remove"
+msgstr "Retirer"
+
+msgid "Remove \"{{what}}\"? This cannot be undone."
+msgstr "Supprimer « {{what}} » ? Action irréversible."
+
+msgid "Reopen"
+msgstr "Rouvrir"
+
+msgid "reopenReason"
+msgstr "Pourquoi rouvrir ?"
+
+msgid "report"
+msgstr "Rapport"
+
+msgid "Report"
+msgstr "Rapport"
+
+msgid "Report a new signal"
+msgstr "Signaler un nouveau signal"
+
+msgid "Report added to {{key}} as a new source."
+msgstr "Rapport ajouté au signal {{key}} comme nouvelle source."
+
+msgid "reported"
+msgstr "Signalés"
+
+msgid "Reported"
+msgstr "Signalés"
+
+msgid "reporter"
+msgstr "Notificateur"
+
+msgid "Reporter"
+msgstr "Notificateur"
+
+msgid "Reporter name"
+msgstr "Nom du notificateur"
+
+msgid "Reporter organisation"
+msgstr "Organisation du notificateur"
+
+msgid "Reporter phone"
+msgstr "Téléphone du notificateur"
+
+msgid "reporterName"
+msgstr "Nom du notificateur"
+
+msgid "reporterOrg"
+msgstr "Organisation du notificateur"
+
+msgid "reporterPhone"
+msgstr "Téléphone du notificateur"
+
+msgid "reportOrg"
+msgstr "Nom de l’organisation sur les rapports"
+
+msgid "Reports"
+msgstr "Rapports"
+
+msgid "Reports and emails"
+msgstr "Rapports et e-mails"
+
+msgid "reportSettings"
+msgstr "Rapports et e-mails"
+
+msgid "reportText"
+msgstr "Que s’est-il passé ? (tel que rapporté)"
+
+msgid "Request confirmation from another sector (notify)"
+msgstr "Demander la confirmation d’un autre secteur (notifier)"
+
+msgid "requestSector"
+msgstr "Demander la confirmation d’un autre secteur (notifier)"
+
+msgid "reset"
+msgstr "Réinitialiser"
+
+msgid "Reset"
+msgstr "Réinitialiser"
+
+msgid "Reset Annex A categories"
+msgstr "Réinitialiser l’annexe A"
+
+msgid "resetAnnexA"
+msgstr "Réinitialiser l’annexe A"
+
+msgid "Respond 7 d"
+msgstr "Riposte 7 j"
+
+msgid "respond7"
+msgstr "Riposte 7 j"
+
+msgid "response"
+msgstr "Riposte"
+
+msgid "Response"
+msgstr "Riposte"
+
+msgid "Response ≤ 7 days"
+msgstr "Riposte ≤ 7 jours"
+
+msgid "Response met"
+msgstr "Riposte atteinte"
+
+msgid "Response started"
+msgstr "Riposte commencée"
+
+msgid "response7"
+msgstr "Riposte ≤ 7 jours"
+
+msgid "responseDone"
+msgstr "Riposte précoce terminée"
+
+msgid "responseMet"
+msgstr "Riposte atteinte"
+
+msgid "responseNarr"
+msgstr "Riposte précoce : comment les dates ont-elles été déterminées ?"
+
+msgid "responseStart"
+msgstr "Riposte commencée"
+
+msgid "responsible"
+msgstr "Équipe / personne responsable"
+
+msgid "Responsible institution"
+msgstr "Institution responsable"
+
+msgid "Responsible person"
+msgstr "Personne responsable"
+
+msgid "Responsible team / person"
+msgstr "Équipe / personne responsable"
+
+msgid "responsibleInstitution"
+msgstr "Institution responsable"
+
+msgid "responsiblePerson"
+msgstr "Personne responsable"
+
+msgid "Restricted"
+msgstr "Restreint"
+
+msgid "result"
+msgstr "Résultat"
+
+msgid "Result"
+msgstr "Résultat"
+
+msgid "results"
+msgstr "résultats"
+
+msgid "Results"
+msgstr "Résultats"
+
+msgid "results717"
+msgstr "Résultats 7-1-7"
+
+msgid "Review"
+msgstr "Revue"
+
+msgid "Review date"
+msgstr "Date de la revue"
+
+msgid "reviewAndStatus"
+msgstr "Revue des actions précoces et statut"
+
+msgid "reviewDate"
+msgstr "Date de la revue"
+
+msgid "reviewDefaults"
+msgstr "Revue de suivi par défaut (jours) selon le risque"
+
+msgid "reviewHeld"
+msgstr "Revue des actions précoces tenue"
+
+msgid "risk"
+msgstr "Risque"
+
+msgid "Risk"
+msgstr "Risque"
+
+msgid "Risk assessment"
+msgstr "Évaluation des risques"
+
+msgid "Risk communication"
+msgstr "Communication sur les risques"
+
+msgid "Risk decision taken"
+msgstr "Décision prise"
+
+msgid "Risk is high or very high"
+msgstr "Risque élevé ou très élevé"
+
+msgid "Risk level"
+msgstr "Niveau de risque"
+
+msgid "Risk register"
+msgstr "Registre des risques"
+
+msgid "Risk tools"
+msgstr "Outils de risque"
+
+msgid "riskAssessment"
+msgstr "Évaluation des risques"
+
+msgid "riskLevel"
+msgstr "Niveau de risque"
+
+msgid "riskRegister"
+msgstr "Registre des évaluations de risque"
+
+msgid "role"
+msgstr "Fonction"
+
+msgid "Role"
+msgstr "Fonction"
+
+msgid "Route code (advanced)"
+msgstr "Code de route (avancé)"
+
+msgid "RRT deployment"
+msgstr "Déploiement EIR"
+
+msgid "rule"
+msgstr "Règle"
+
+msgid "Rule"
+msgstr "Règle"
+
+msgid "Rule name"
+msgstr "Nom de la règle"
+
+msgid "ruleFilterHazard"
+msgstr "Groupes de danger"
+
+msgid "ruleFilterRisk"
+msgstr "Risque minimum"
+
+msgid "ruleLevel"
+msgstr "Niveau d’unité"
+
+msgid "ruleMin"
+msgstr "Minimum de cas"
+
+msgid "ruleName"
+msgstr "Nom de la règle"
+
+msgid "Rules run on the aggregate weekly data. A signal is created once per rule, organisation unit and week; running again updates it."
+msgstr "Les règles portent sur les données hebdomadaires agrégées. Un signal par règle, unité et semaine ; relancer le met à jour."
+
+msgid "rulesIntro"
+msgstr "Les rappels de retard sont vérifiés à l’ouverture de l’application par un coordinateur (les applications DHIS2 n’ont pas de minuterie serveur) ; un seul rappel par signal et par étape."
+
+msgid "ruleTrigger"
+msgstr "Quand"
+
+msgid "ruleType"
+msgstr "Type de seuil"
+
+msgid "ruleValue"
+msgstr "Valeur"
+
+msgid "ruleWeeks"
+msgstr "Semaines de référence"
+
+msgid "Run"
+msgstr "Exécution"
+
+msgid "Run enrichment automatically when a signal is advanced at triage"
+msgstr "Lancer l’enrichissement automatiquement quand un signal passe le tri"
+
+msgid "Run threshold scan now"
+msgstr "Lancer l’analyse des seuils"
+
+msgid "runs"
+msgstr "exécutions"
+
+msgid "runScan"
+msgstr "Lancer l’analyse des seuils"
+
+msgid "s717"
+msgstr "Délais 7-1-7"
+
+msgid "s717Detection"
+msgstr "Détection ≤ 7 jours"
+
+msgid "s717Notification"
+msgstr "Notification ≤ 1 jour"
+
+msgid "s717Response"
+msgstr "Riposte précoce ≤ 7 jours"
+
+msgid "same area"
+msgstr "même zone"
+
+msgid "Same area at org unit level"
+msgstr "Même zone au niveau"
+
+msgid "same day"
+msgstr "même jour"
+
+msgid "same hazard"
+msgstr "même danger"
+
+msgid "same hazard group"
+msgstr "même groupe de danger"
+
+msgid "same location"
+msgstr "même lieu"
+
+msgid "sameDay"
+msgstr "même jour"
+
+msgid "Sample collection"
+msgstr "Prélèvement"
+
+msgid "Sandbox (testing)"
+msgstr "Sandbox (test)"
+
+msgid "save"
+msgstr "Enregistrer"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Save connection"
+msgstr "Enregistrer la connexion"
+
+msgid "saved"
+msgstr "Enregistré."
+
+msgid "Saved in DHIS2 and read by the connector at its next check. Press Save at the top after changing."
+msgstr "Enregistrés dans DHIS2 et lus par le connecteur à sa prochaine vérification. Cliquez sur Enregistrer en haut après modification."
+
+msgid "Saved."
+msgstr "Enregistré."
+
+msgid "Saved. Press \"Create / update connections\" after saving the configuration."
+msgstr "Ajouté. Cliquez sur « Créer / mettre à jour les connexions » après avoir enregistré."
+
+msgid "Saved. Signal moved to {{stage}}."
+msgstr "Enregistré. Le signal passe à l’étape {{stage}}."
+
+msgid "Scan finished: {{c}} new, {{u}} updated, {{s}} skipped."
+msgstr "Analyse terminée : {{c}} nouveaux, {{u}} mis à jour, {{s}} ignorés."
+
+msgid "scanDone"
+msgstr "Analyse terminée : {{c}} nouveaux, {{u}} mis à jour, {{s}} ignorés."
+
+msgid "scanning"
+msgstr "Analyse {{i}}/{{n}}…"
+
+msgid "Scanning {{i}}/{{n}}…"
+msgstr "Analyse {{i}}/{{n}}…"
+
+msgid "scanPreview"
+msgstr "Aperçu de l’analyse des seuils"
+
+msgid "scanPreviewSummary"
+msgstr "{{c}} nouveau(x) signal(aux) seraient créés ({{h}} historiques, clôturés automatiquement si coché) ; {{s}} existent déjà."
+
+msgid "Schedule"
+msgstr "Planifié"
+
+msgid "Schedule it every minute (cron or systemd timer). The frequency set above decides when it actually imports:"
+msgstr "Planifiez-le chaque minute (cron ou timer systemd). La fréquence ci-dessus décide quand il importe réellement :"
+
+msgid "search"
+msgstr "Rechercher"
+
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "Search sources and summarise with AI"
+msgstr "Rechercher et résumer avec l’IA"
+
+msgid "Search sources only"
+msgstr "Rechercher seulement"
+
+msgid "Searches PubMed, WHO Disease Outbreak News, WHO regional feeds, ECDC, outbreak news and media for this hazard and area, then (optionally) asks the AI model what is relevant. Results are stored on the signal. AI output must be verified before use."
+msgstr "Recherche dans PubMed, les bulletins OMS (DON), les flux régionaux de l’OMS, l’ECDC, les actualités épidémiques et les médias pour ce danger et cette zone, puis demande (en option) à l’IA ce qui est pertinent. Les résultats sont enregistrés sur le signal. À vérifier avant usage."
+
+msgid "sector"
+msgstr "Secteur"
+
+msgid "Sector"
+msgstr "Secteur"
+
+msgid "sectors"
+msgstr "Secteurs concernés"
+
+msgid "Sectors involved"
+msgstr "Secteurs concernés"
+
+msgid "seedDefaults"
+msgstr "Valeurs par défaut du formulaire"
+
+msgid "Select a signal above."
+msgstr "Choisissez un signal ci-dessus."
+
+msgid "Select incidents to include"
+msgstr "Choisir les événements à inclure"
+
+msgid "selectBottleneck"
+msgstr "Goulot"
+
+msgid "selectIncidents"
+msgstr "Choisir les événements à inclure"
+
+msgid "send"
+msgstr "Envoyer"
+
+msgid "Send"
+msgstr "Envoyer"
+
+msgid "Send a test email"
+msgstr "Envoyer un e-mail de test"
+
+msgid "Send automatic notifications"
+msgstr "Notifications automatiques"
+
+msgid "Send notification"
+msgstr "Envoyer une notification"
+
+msgid "Send test to"
+msgstr "Envoyer à"
+
+msgid "sentBy"
+msgstr "par {{user}}"
+
+msgid "Setup"
+msgstr "Installation"
+
+msgid "Setup and readiness"
+msgstr "Installation et état"
+
+msgid "setupTitle"
+msgstr "Installation et état"
+
+msgid "Seven early response actions"
+msgstr "Sept actions de riposte précoce"
+
+msgid "Severe acute respiratory infection"
+msgstr "Infection respiratoire aiguë sévère (IRAS)"
+
+msgid "Severity"
+msgstr "Gravité"
+
+msgid "Shaded bars show the target windows: 7 days from emergence to detect, 1 day to notify, 7 days to complete the early response. Hover the dots for details."
+msgstr "Les bandes indiquent les fenêtres cibles : 7 jours pour détecter, 1 jour pour notifier, 7 jours pour la riposte précoce. Survolez les points."
+
+msgid "Short summary, e.g. \"5 cases of watery diarrhoea in a village\""
+msgstr "Résumé court, ex. « 5 cas de diarrhée aqueuse dans un village »"
+
+msgid "showing"
+msgstr "{{n}} sur {{total}}"
+
+msgid "Showing {{n}} of {{total}}"
+msgstr "{{n}} sur {{total}}"
+
+msgid "signal"
+msgstr "Signal"
+
+msgid "Signal"
+msgstr "Signal"
+
+msgid "Signal {{key}} created."
+msgstr "Signal {{key}} créé."
+
+msgid "Signal / event"
+msgstr "Signal / événement"
+
+msgid "Signal becomes overdue"
+msgstr "Le signal devient en retard"
+
+msgid "Signal created"
+msgstr "Signal créé"
+
+msgid "Signal dashboard"
+msgstr "Tableau de bord des signaux"
+
+msgid "Signal definition"
+msgstr "Définition de signal"
+
+msgid "Signal definitions"
+msgstr "Définitions de signal"
+
+msgid "Signal enters stage"
+msgstr "Le signal entre à l’étape"
+
+msgid "Signal key to link"
+msgstr "Clé du signal à lier"
+
+msgid "Signal management"
+msgstr "Gestion des signaux"
+
+msgid "Signal management executive summary"
+msgstr "Synthèse exécutive de la gestion des signaux"
+
+msgid "Signal program installed"
+msgstr "Programme installé"
+
+msgid "Signal report"
+msgstr "Rapport de signal"
+
+msgid "signalDefinition"
+msgstr "Définition de signal"
+
+msgid "signalEvent"
+msgstr "Signal / événement"
+
+msgid "Signals"
+msgstr "Signaux"
+
+msgid "Signals assessed"
+msgstr "Signaux évalués"
+
+msgid "Signals by district"
+msgstr "Signaux par district"
+
+msgid "Signals by hazard"
+msgstr "Signaux par danger"
+
+msgid "Signals by hazard group"
+msgstr "Signaux par groupe de danger"
+
+msgid "Signals by origin system"
+msgstr "Signaux par système d’origine"
+
+msgid "Signals by region"
+msgstr "Signaux par région"
+
+msgid "Signals by region; dots: open high and very high risk events"
+msgstr "Signaux par région ; points : événements ouverts à risque élevé / très élevé"
+
+msgid "Signals by source channel"
+msgstr "Signaux par source"
+
+msgid "Signals imported"
+msgstr "Signaux importés"
+
+msgid "Signals received"
+msgstr "Signaux reçus"
+
+msgid "Signals received over time"
+msgstr "Signaux reçus dans le temps"
+
+msgid "Signals received per week"
+msgstr "Signaux reçus par semaine"
+
+msgid "signalsAssessed"
+msgstr "Signaux évalués"
+
+msgid "signalsByHazard"
+msgstr "Signaux par danger"
+
+msgid "signalsPerPeriod"
+msgstr "Signaux reçus dans le temps"
+
+msgid "Similar signals (same hazard and area, ±{{d}} days)"
+msgstr "Signaux similaires (même danger et zone, ±{{d}} jours)"
+
+msgid "Skip articles EIOS marks as duplicates of one already imported"
+msgstr "Ignorer les articles marqués par EIOS comme doublons d’un article déjà importé"
+
+msgid "skipped"
+msgstr "Ignoré"
+
+msgid "Skipped"
+msgstr "Ignoré"
+
+msgid "Skipped automatically when further exposure is unlikely (question 1 = No)."
+msgstr "Ignoré automatiquement si une exposition supplémentaire est improbable (question 1 = Non)."
+
+msgid "sla"
+msgstr "Délai"
+
+msgid "SLA"
+msgstr "Délai"
+
+msgid "slaDetection"
+msgstr "Émergence → détection (jours)"
+
+msgid "slaNotification"
+msgstr "Détection → notification (heures)"
+
+msgid "slaResponse"
+msgstr "Notification → riposte terminée (jours)"
+
+msgid "slaRisk"
+msgstr "Vérification → évaluation (heures)"
+
+msgid "slaTriage"
+msgstr "Réception → tri (heures)"
+
+msgid "slaVerification"
+msgstr "Tri → vérification (heures)"
+
+msgid "slaWarn"
+msgstr "Alerte à (% de la cible)"
+
+msgid "smtpMissing"
+msgstr "Le serveur e-mail (SMTP) n’est pas configuré dans les paramètres système DHIS2 ; l’envoi est impossible."
+
+msgid "Societal"
+msgstr "Sociétal"
+
+msgid "source"
+msgstr "Source"
+
+msgid "Source"
+msgstr "Source"
+
+msgid "Source article"
+msgstr "Article source"
+
+msgid "Source name"
+msgstr "Nom de la source"
+
+msgid "Source reliability"
+msgstr "Fiabilité de la source"
+
+msgid "sourceArticle"
+msgstr "Article source"
+
+msgid "sourceName"
+msgstr "Nom de la source"
+
+msgid "Sources"
+msgstr "Sources"
+
+msgid "sourcesIntro"
+msgstr "Sources de surveillance reconnues interrogées lors de l’enrichissement. Les sources « via route » passent par les routes DHIS2 (côté serveur). Cliquez sur « Créer les connexions » après modification. Les sources restreintes (GPHIN, EIOS, ProMED) nécessitent un compte."
+
+msgid "Spread"
+msgstr "Propagation"
+
+msgid "Staff EWAR bulletin pack. Not scheduled public dissemination. Confirm figures before sharing."
+msgstr "Brouillon narratif pour le personnel. Pas un bulletin public. Confirmer les chiffres avant partage."
+
+msgid "stage"
+msgstr "Étape"
+
+msgid "Stage"
+msgstr "Étape"
+
+msgid "Stage changed from {{from}} to {{to}}"
+msgstr "Étape changée de {{from}} à {{to}}"
+
+msgid "stageClock"
+msgstr "Délai de l’étape en cours"
+
+msgid "stageWas"
+msgstr "Étape changée de {{from}} à {{to}}"
+
+msgid "status"
+msgstr "Statut"
+
+msgid "Status"
+msgstr "Statut"
+
+msgid "statusF"
+msgstr "Statut"
+
+msgid "Storm / cyclone"
+msgstr "Tempête / cyclone"
+
+msgid "Strengthen early detection: community and health-facility sensitisation on signal definitions, and timely IBS reporting."
+msgstr "Renforcer la détection précoce : sensibilisation communautaire et des formations sanitaires aux définitions, et notification SBI à temps."
+
+msgid "Stuck"
+msgstr "Stuck"
+
+msgid "subheading"
+msgstr "Sous-titre"
+
+msgid "Subheading"
+msgstr "Sous-titre"
+
+msgid "subject"
+msgstr "Objet"
+
+msgid "Subject"
+msgstr "Objet"
+
+msgid "Suggested from: {{w}} – check and save"
+msgstr "Proposé d’après : {{w}} – vérifier et enregistrer"
+
+msgid "suggestedActions"
+msgstr "Actions immédiates prédéfinies pour ce niveau de risque (cocher pour créer)"
+
+msgid "suggestedFrom"
+msgstr "Proposé d’après : {{w}} – vérifier et enregistrer"
+
+msgid "Suspected diphtheria"
+msgstr "Diphtérie suspecte"
+
+msgid "Suspected measles / rash illness"
+msgstr "Rougeole suspecte / éruption fébrile"
+
+msgid "Suspected meningitis"
+msgstr "Méningite suspecte"
+
+msgid "Suspected mpox"
+msgstr "Mpox suspect"
+
+msgid "Suspected plague"
+msgstr "Peste suspecte"
+
+msgid "Suspected zoonosis (e.g. RVF, avian influenza)"
+msgstr "Zoonose suspecte (p. ex. FVR, grippe aviaire)"
+
+msgid "Sync now"
+msgstr "Synchroniser"
+
+msgid "Sync requested"
+msgstr "Synchronisation demandée"
+
+msgid "Sync requested: the connector will run within a minute."
+msgstr "Synchronisation demandée : le connecteur s’exécutera dans la minute."
+
+msgid "synthesisTitle"
+msgstr "Rapport de synthèse 7-1-7"
+
+msgid "synthIntro"
+msgstr "Ce rapport présente la performance 7-1-7 pour {{n}} événement(s) de santé publique ({{p}}) : délais, goulots, facilitateurs et actions correctives, pour éclairer la planification et le financement."
+
+msgid "tab717"
+msgstr "7-1-7"
+
+msgid "tabAi"
+msgstr "IA"
+
+msgid "tabContacts"
+msgstr "Contacts"
+
+msgid "tabDefinitions"
+msgstr "Définitions de signal"
+
+msgid "tabEios"
+msgstr "EIOS"
+
+msgid "tabGeneral"
+msgstr "Général"
+
+msgid "tabHazards"
+msgstr "Dangers et secteurs"
+
+msgid "tabHistory"
+msgstr "Historique"
+
+msgid "tabIbs"
+msgstr "Règles de seuil (IBS)"
+
+msgid "tabRisk"
+msgstr "Outils de risque"
+
+msgid "tabRules"
+msgstr "Règles de notification"
+
+msgid "tabSla"
+msgstr "Délais"
+
+msgid "tabSources"
+msgstr "Sources"
+
+msgid "tabTemplates"
+msgstr "Modèles d’e-mail"
+
+msgid "tabUsers"
+msgstr "Utilisateurs et rôles"
+
+msgid "target"
+msgstr "Cible"
+
+msgid "Target"
+msgstr "Cible"
+
+msgid "Target end"
+msgstr "Fin prévue"
+
+msgid "Target met"
+msgstr "Cible atteinte"
+
+msgid "Target not met"
+msgstr "Cible non atteinte"
+
+msgid "Target start"
+msgstr "Début prévu"
+
+msgid "Target timeframe"
+msgstr "Échéance"
+
+msgid "targetEnd"
+msgstr "Fin prévue"
+
+msgid "targetMet"
+msgstr "Cible atteinte"
+
+msgid "targetNotMet"
+msgstr "Cible non atteinte"
+
+msgid "targetStart"
+msgstr "Début prévu"
+
+msgid "taxonomyHelp"
+msgstr "Les catégories de l’annexe A sont chargées par défaut. Ajoutez des catégories nationales et rattachez-les à une catégorie de l’annexe A."
+
+msgid "taxonomyTitle"
+msgstr "Taxonomie des goulots et facilitateurs (Alliance 7-1-7, annexe A)"
+
+msgid "Technological"
+msgstr "Technologique"
+
+msgid "template"
+msgstr "Modèle"
+
+msgid "Template"
+msgstr "Modèle"
+
+msgid "Template name"
+msgstr "Nom du modèle"
+
+msgid "templateLang"
+msgstr "Langue"
+
+msgid "templateName"
+msgstr "Nom du modèle"
+
+msgid "Term"
+msgstr "Horizon"
+
+msgid "termImmediate"
+msgstr "Actions à mettre en œuvre immédiatement"
+
+msgid "termLong"
+msgstr "Actions de planification et de financement à long terme"
+
+msgid "termQuestion"
+msgstr "Immédiate ou à long terme"
+
+msgid "test"
+msgstr "Tester"
+
+msgid "Test"
+msgstr "Tester"
+
+msgid "Test the credentials, then preview what would be imported:"
+msgstr "Testez les identifiants, puis prévisualisez l’import :"
+
+msgid "Text colour"
+msgstr "Couleur du texte"
+
+msgid "textColor"
+msgstr "Couleur du texte"
+
+msgid "The credential is stored in the DHIS2 route only (not in the app configuration) and sent as an HTTP header to the source."
+msgstr "L’identifiant est stocké uniquement dans la route DHIS2 et envoyé comme en-tête HTTP à la source."
+
+msgid "The CSV needs at least the columns \"name\" and \"email\"."
+msgstr "Le CSV doit contenir au moins les colonnes « name » et « email »."
+
+msgid "The earliest of these dates counts as notification. System notification timestamp: {{d}}."
+msgstr "La plus précoce de ces dates est la notification. Horodatage système : {{d}}."
+
+msgid "The early response completion date is the latest date among the applicable actions. Actions are also set automatically: ERA2 when the risk assessment is saved, and the matching action when an operational action is completed."
+msgstr "La date de fin de la riposte précoce est la plus tardive des actions applicables. Mises à jour automatiques : ERA2 à l’enregistrement de l’évaluation de risque, et l’action correspondante quand une action opérationnelle est réalisée."
+
+msgid "The EIOS client secret and the DHIS2 token stay in the .env file on the server. They are never stored in DHIS2 or shown in the app."
+msgstr "Le secret client EIOS et le jeton DHIS2 restent dans le fichier .env du serveur. Ils ne sont jamais stockés dans DHIS2 ni affichés dans l’application."
+
+msgid "The end date is before the start date."
+msgstr "La date de fin précède la date de début."
+
+msgid "The file has no rows."
+msgstr "Le fichier ne contient aucune ligne."
+
+msgid "The hazard is guessed from EIOS categories and the title; triage can correct it."
+msgstr "Le danger est déduit des catégories EIOS et du titre ; le tri peut le corriger."
+
+msgid "The image is embedded in the message. Some email services (e.g. Gmail) block embedded images: an image link (URL) is more reliable."
+msgstr "L’image est intégrée au message. Certains services (ex. Gmail) bloquent les images intégrées : un lien d’image (URL) est plus fiable."
+
+msgid "The key is sent once to DHIS2 and stored in the route's authentication. It is never shown again or saved in the app configuration. Leave empty to keep the current key."
+msgstr "La clé est envoyée une seule fois à DHIS2 et stockée dans l’authentification de la route. Elle n’est jamais réaffichée ni enregistrée dans la configuration. Laissez vide pour conserver la clé actuelle."
+
+msgid "The signal program is not installed yet. A configuration admin must install the metadata from Setup."
+msgstr "Le programme n’est pas encore installé. Un administrateur doit installer les métadonnées depuis Installation."
+
+msgid "theme"
+msgstr "Thème"
+
+msgid "Theme"
+msgstr "Thème"
+
+msgid "These open signals look similar (same hazard, area and dates). What do you want to do?"
+msgstr "Ces signaux ouverts semblent similaires (même danger, zone et dates). Que voulez-vous faire ?"
+
+msgid "This report summarises 7-1-7 performance for {{n}} public health event(s) ({{p}}), including timeliness, bottlenecks, enablers and corrective actions, to inform planning and financing."
+msgstr "Ce rapport présente la performance 7-1-7 pour {{n}} événement(s) de santé publique ({{p}}) : délais, goulots, facilitateurs et actions correctives, pour éclairer la planification et le financement."
+
+msgid "This signal is restricted or confidential: enrichment is disabled (can be allowed in Configuration › AI)."
+msgstr "Signal restreint ou confidentiel : enrichissement désactivé (autorisable dans Configuration › IA)."
+
+msgid "threshold"
+msgstr "Seuil"
+
+msgid "Threshold"
+msgstr "Seuil"
+
+msgid "Threshold rule disabled"
+msgstr "Règle de seuil désactivée"
+
+msgid "Threshold rules (IBS)"
+msgstr "Règles de seuil (IBS)"
+
+msgid "Threshold scan preview"
+msgstr "Aperçu de l’analyse des seuils"
+
+msgid "Threshold trigger"
+msgstr "Déclenchement par seuil"
+
+msgid "Threshold type"
+msgstr "Type de seuil"
+
+msgid "timeframe"
+msgstr "Échéance"
+
+msgid "timeline"
+msgstr "Historique"
+
+msgid "Timeline"
+msgstr "Historique"
+
+msgid "timeline717"
+msgstr "Chronologie 7-1-7"
+
+msgid "timeline717Help"
+msgstr "Les bandes indiquent les fenêtres cibles : 7 jours pour détecter, 1 jour pour notifier, 7 jours pour la riposte précoce. Survolez les points."
+
+msgid "Timeliness"
+msgstr "Délais"
+
+msgid "title"
+msgstr "Titre"
+
+msgid "Title"
+msgstr "Titre"
+
+msgid "titleHint"
+msgstr "Résumé court, ex. « 5 cas de diarrhée aqueuse dans un village »"
+
+msgid "tl_action"
+msgstr "Actions"
+
+msgid "tl_enrich"
+msgstr "Enrichissement"
+
+msgid "tl_link"
+msgstr "Liens / sources"
+
+msgid "tl_notify"
+msgstr "Messages"
+
+msgid "tl_other"
+msgstr "Autre"
+
+msgid "tl_review"
+msgstr "Revue"
+
+msgid "tl_risk"
+msgstr "Risque"
+
+msgid "tl_s717"
+msgstr "7-1-7"
+
+msgid "tl_stage"
+msgstr "Flux"
+
+msgid "to"
+msgstr "Au"
+
+msgid "To"
+msgstr "Au"
+
+msgid "To be completed by the 7-1-7 focal point after the review meeting."
+msgstr "À compléter par le point focal 7-1-7 après la réunion de revue."
+
+msgid "today"
+msgstr "aujourd’hui"
+
+msgid "Tool"
+msgstr "Outil"
+
+msgid "Top priority"
+msgstr "Priorité"
+
+msgid "Top-priority bottlenecks and corrective actions"
+msgstr "Goulots prioritaires et actions correctives"
+
+msgid "topPriority"
+msgstr "Priorité"
+
+msgid "topPriorityBottlenecks"
+msgstr "Goulots prioritaires et actions correctives"
+
+msgid "Total bottlenecks"
+msgstr "Total des goulots"
+
+msgid "Total enablers"
+msgstr "Total des facilitateurs"
+
+msgid "Total events"
+msgstr "Total des événements"
+
+msgid "totalBottlenecks"
+msgstr "Total des goulots"
+
+msgid "totalEnablers"
+msgstr "Total des facilitateurs"
+
+msgid "totalEvents"
+msgstr "Total des événements"
+
+msgid "tpl_bulletin"
+msgstr "Bulletin EWAR hebdomadaire (brouillon)"
+
+msgid "tpl_ear"
+msgstr "Revue des actions précoces"
+
+msgid "tpl_executive"
+msgstr "Rapport exécutif"
+
+msgid "tpl_operational"
+msgstr "Synthèse opérationnelle"
+
+msgid "tpl_performance"
+msgstr "Performance : danger, zone et personnes"
+
+msgid "tpl_qira"
+msgstr "Rapport QIRA"
+
+msgid "tpl_signal"
+msgstr "Rapport de signal"
+
+msgid "tpl_synthesis"
+msgstr "Rapport de synthèse 7-1-7"
+
+msgid "Transferred to event / incident management"
+msgstr "Transféré à la gestion d’événement"
+
+msgid "transitionDone"
+msgstr "Enregistré. Le signal passe à l’étape {{stage}}."
+
+msgid "Transport accident / mass casualty"
+msgstr "Accident de transport / afflux massif de victimes"
+
+msgid "trend"
+msgstr "Tendance"
+
+msgid "Trend"
+msgstr "Tendance"
+
+msgid "Trend by"
+msgstr "Tendance par"
+
+msgid "Trends in 7-1-7 performance"
+msgstr "Tendances de la performance 7-1-7"
+
+msgid "trends717"
+msgstr "Tendances de la performance 7-1-7"
+
+msgid "triage"
+msgstr "Tri"
+
+msgid "Triage"
+msgstr "Tri"
+
+msgid "Triage → verification (hours)"
+msgstr "Tri → vérification (heures)"
+
+msgid "Triage outcome"
+msgstr "Résultat du tri"
+
+msgid "Triage signal"
+msgstr "Trier le signal"
+
+msgid "triaged"
+msgstr "Triés"
+
+msgid "Triaged"
+msgstr "Triés"
+
+msgid "triageHelpIbs"
+msgstr "Pour un signal de seuil, vérifiez : erreur de saisie ? site correct ? valeur cohérente avec les semaines précédentes ?"
+
+msgid "triageOutcome"
+msgstr "Résultat du tri"
+
+msgid "trigCreated"
+msgstr "Signal créé"
+
+msgid "trigDecision"
+msgstr "Décision prise"
+
+msgid "Trigger"
+msgstr "Déclencheur"
+
+msgid "trigHighRisk"
+msgstr "Risque élevé ou très élevé"
+
+msgid "trigOverdue"
+msgstr "Le signal devient en retard"
+
+msgid "trigStage"
+msgstr "Le signal entre à l’étape"
+
+msgid "type"
+msgstr "Type"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Unassigned"
+msgstr "Non assignés"
+
+msgid "uncategorised"
+msgstr "Non catégorisé"
+
+msgid "Uncategorised"
+msgstr "Non catégorisé"
+
+msgid "underline"
+msgstr "Souligné"
+
+msgid "Underline"
+msgstr "Souligné"
+
+msgid "Unexplained deaths / cluster of illness"
+msgstr "Décès inexpliqués / groupe de cas"
+
+msgid "unknown"
+msgstr "Inconnu"
+
+msgid "Unknown"
+msgstr "Inconnu"
+
+msgid "Unknown / under assessment"
+msgstr "Inconnu / en cours d’évaluation"
+
+msgid "Unreliable"
+msgstr "Peu fiable"
+
+msgid "Unusual animal deaths or abortions"
+msgstr "Mortalités ou avortements animaux inhabituels"
+
+msgid "Unusual vector density"
+msgstr "Densité vectorielle inhabituelle"
+
+msgid "Unverified"
+msgstr "Non vérifiés"
+
+msgid "unverifiedOnly"
+msgstr "Non vérifiés"
+
+msgid "Upcoming reviews"
+msgstr "Revues à venir"
+
+msgid "upcomingReviews"
+msgstr "Revues à venir"
+
+msgid "Update early response actions"
+msgstr "Mettre à jour les actions précoces"
+
+msgid "Upload image"
+msgstr "Téléverser une image"
+
+msgid "url"
+msgstr "URL"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Use another existing DHIS2 route, e.g. one already configured on this server. Default: sig-ai."
+msgstr "Utiliser une autre route DHIS2 existante. Par défaut : sig-ai."
+
+msgid "user"
+msgstr "Utilisateur"
+
+msgid "User"
+msgstr "Utilisateur"
+
+msgid "User groups"
+msgstr "Groupes d’utilisateurs"
+
+msgid "userGroupsL"
+msgstr "Groupes d’utilisateurs"
+
+msgid "username"
+msgstr "Nom d’utilisateur"
+
+msgid "Username"
+msgstr "Nom d’utilisateur"
+
+msgid "usernames, comma separated"
+msgstr "noms d’utilisateur séparés par des virgules"
+
+msgid "usernamesHint"
+msgstr "noms d’utilisateur séparés par des virgules"
+
+msgid "Users & roles"
+msgstr "Utilisateurs et rôles"
+
+msgid "usersIntro"
+msgstr "L’appartenance à ces groupes DHIS2 donne les rôles. La zone géographique vient des unités d’organisation de chaque utilisateur."
+
+msgid "usersL"
+msgstr "Utilisateurs enregistrés"
+
+msgid "Vaccination"
+msgstr "Vaccination"
+
+msgid "Value"
+msgstr "Valeur"
+
+msgid "Vector control"
+msgstr "Lutte antivectorielle"
+
+msgid "verification"
+msgstr "Vérification"
+
+msgid "Verification"
+msgstr "Vérification"
+
+msgid "Verification → risk assessment (hours)"
+msgstr "Vérification → évaluation (heures)"
+
+msgid "Verification method"
+msgstr "Méthode de vérification"
+
+msgid "Verification outcome"
+msgstr "Résultat de la vérification"
+
+msgid "verificationF"
+msgstr "Vérification"
+
+msgid "verified"
+msgstr "Vérifiés"
+
+msgid "Verified"
+msgstr "Vérifiés"
+
+msgid "Verified - true"
+msgstr "Vérifié - vrai"
+
+msgid "Verified at"
+msgstr "Vérifié le"
+
+msgid "Verified by"
+msgstr "Vérifié par"
+
+msgid "Verified true"
+msgstr "Vérifiés vrais"
+
+msgid "verifiedAt"
+msgstr "Vérifié le"
+
+msgid "verifiedBy"
+msgstr "Vérifié par"
+
+msgid "verifiedOnly"
+msgstr "Vérifiés"
+
+msgid "verifMethod"
+msgstr "Méthode de vérification"
+
+msgid "verifOutcome"
+msgstr "Résultat de la vérification"
+
+msgid "Verify signal"
+msgstr "Vérifier le signal"
+
+msgid "version"
+msgstr "Version"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Very high"
+msgstr "Très élevé"
+
+msgid "via route"
+msgstr "via route"
+
+msgid "viaRoute"
+msgstr "via route"
+
+msgid "View imported signals"
+msgstr "Voir les signaux importés"
+
+msgid "viewBoard"
+msgstr "Tableau"
+
+msgid "viewData"
+msgstr "Ouvrir les données"
+
+msgid "viewList"
+msgstr "Liste"
+
+msgid "viewMap"
+msgstr "Carte"
+
+msgid "Village, site or place detail"
+msgstr "Village, site ou précision du lieu"
+
+msgid "Viral haemorrhagic fever"
+msgstr "Fièvre hémorragique virale"
+
+msgid "vs {{p}}"
+msgstr "vs {{p}}"
+
+msgid "vsPeriod"
+msgstr "vs {{p}}"
+
+msgid "Warn at (% of target)"
+msgstr "Alerte à (% de la cible)"
+
+msgid "WASH"
+msgstr "EHA"
+
+msgid "Water and sanitation"
+msgstr "Eau et assainissement"
+
+msgid "Water contamination"
+msgstr "Contamination de l’eau"
+
+msgid "weekly"
+msgstr "Signaux reçus par semaine"
+
+msgid "Weekly EWAR narrative (draft — verify before distribution)."
+msgstr "Narratif EWAR hebdomadaire (brouillon — vérifier avant diffusion)."
+
+msgid "Weeks to scan"
+msgstr "Semaines à analyser"
+
+msgid "weeksToScan"
+msgstr "Semaines à analyser"
+
+msgid "What happened? (report as received)"
+msgstr "Que s’est-il passé ? (tel que rapporté)"
+
+msgid "What is shared with external sources and the AI model"
+msgstr "Ce qui est partagé avec les sources externes et l’IA"
+
+msgid "When"
+msgstr "Quand"
+
+msgid "When was it done?"
+msgstr "Date de réalisation"
+
+msgid "whenDone"
+msgstr "Date de réalisation"
+
+msgid "Which bottlenecks delayed action, and which enablers helped?"
+msgstr "Quels goulots ont retardé l’action, quels facilitateurs ont aidé ?"
+
+msgid "Which corrective actions are needed, who leads them and by when?"
+msgstr "Quelles actions correctives, sous quelle responsabilité et pour quand ?"
+
+msgid "Which long-term actions need planning or funding?"
+msgstr "Quelles actions à long terme demandent planification ou financement ?"
+
+msgid "Which milestones were met or missed, and why?"
+msgstr "Quels jalons ont été atteints ou manqués, et pourquoi ?"
+
+msgid "WHO validity criteria: source, triangulation, epidemiology, clinical picture, consistency, spread."
+msgstr "Critères OMS : source, triangulation, épidémiologie, tableau clinique, cohérence, propagation."
+
+msgid "whoCriteria"
+msgstr "Critères OMS : source, triangulation, épidémiologie, tableau clinique, cohérence, propagation."
+
+msgid "Why is this action not applicable?"
+msgstr "Pourquoi cette action ne s’applique-t-elle pas ?"
+
+msgid "Why reopen?"
+msgstr "Pourquoi rouvrir ?"
+
+msgid "Workflow"
+msgstr "Flux"
+
+msgid "workload"
+msgstr "Charge de travail (actions)"
+
+msgid "Workload (actions taken)"
+msgstr "Charge de travail (actions)"
+
+msgid "Write 5-8 short bullet points (key findings and recommended actions) for a \"{{kind}}\" in {{lang}}, based only on these figures:"
+msgstr "Rédigez 5 à 8 puces courtes (constats clés et actions recommandées) pour un « {{kind}} » en {{lang}}, uniquement à partir de ces chiffres :"
+
+msgid "year"
+msgstr "Année"
+
+msgid "Year"
+msgstr "Année"
+
+msgid "Year-over-year change in events meeting the full target"
+msgstr "Évolution annuelle des événements atteignant la cible complète"
+
+msgid "yes"
+msgstr "Oui"
+
+msgid "Yes"
+msgstr "Oui"
+
+msgid "Yes (completed)"
+msgstr "Yes (completed)"
+
+msgid "You are a public health analyst writing for ministry leadership. Write concise, factual narrative from the figures provided. Do not invent numbers."
+msgstr "Vous êtes un analyste de santé publique qui écrit pour la direction du ministère. Rédigez un texte concis et factuel à partir des chiffres fournis. N’inventez aucun chiffre."
+
+msgid "You belong to a signal user group"
+msgstr "Vous êtes membre d’un groupe signal"
+
+msgid "You do not have access to this page."
+msgstr "Vous n’avez pas accès à cette page."
+
+msgid "your role cannot do this"
+msgstr "votre rôle ne le permet pas"
+
+msgid "Metadata found"
+msgstr "Métadonnées trouvées"
+
+msgid "Metadata not found"
+msgstr "Métadonnées introuvables"
+
+msgid "Metadata check denied by server"
+msgstr "Vérification des métadonnées refusée par le serveur"
+
+msgid "Metadata check failed due to network or server error"
+msgstr "Échec de la vérification des métadonnées en raison du réseau ou du serveur"
+
+msgid "Metadata response had an unexpected schema"
+msgstr "La réponse des métadonnées présente une structure inattendue"
+
+msgid "Metadata check failed"
+msgstr "Échec de la vérification des métadonnées"
+
+msgid "Metadata check pending"
+msgstr "Vérification des métadonnées en attente"
+
+msgid "Signal access"
+msgstr "Accès aux signaux"
+
+msgid "Ask a DHIS2 administrator to assign your approved Signal user group, then reload this page."
+msgstr "Demandez à un administrateur DHIS2 de vous affecter au groupe Signal approuvé, puis rechargez cette page."
+
+msgid "Assign selected org units"
+msgstr "Affecter les unités d’organisation sélectionnées"
+
+msgid "Preview and select organisation units"
+msgstr "Prévisualiser et sélectionner les unités d’organisation"
+
+msgid "Selected organisation units assigned."
+msgstr "Unités d’organisation sélectionnées affectées."
+
+msgid "Cases data incomplete"
+msgstr "Données des cas incomplètes"
+
+msgid "The case list is not complete; no partial results are shown."
+msgstr "La liste des cas est incomplète ; aucun résultat partiel n’est affiché."
+
+msgid "Daily cases incomplete"
+msgstr "Cas quotidiens incomplets"
+
+msgid "A complete, authorized case read is required to calculate daily cases."
+msgstr "Une lecture complète et autorisée des cas est requise pour calculer les cas quotidiens."
+
+msgid "The Cases program is not installed."
+msgstr "Le programme Cas n’est pas installé."
+
+msgid "Daily cases metadata"
+msgstr "Métadonnées des cas quotidiens"
+
+msgid "The Tracker read is incomplete."
+msgstr "La lecture Tracker est incomplète."
+
+msgid "Reports unavailable"
+msgstr "Rapports indisponibles"
+
+msgid "The Tracker read is incomplete. Refresh after scope and pagination errors are resolved before viewing or exporting official reports."
+msgstr "La lecture Tracker est incomplète. Actualisez après résolution des erreurs de périmètre et de pagination avant de consulter ou d’exporter les rapports officiels."
+
+msgid "Configuration requires an administrator-approved role. Ask your DHIS2 administrator to review your access, then reload."
+msgstr "La configuration nécessite un rôle approuvé par un administrateur. Demandez à votre administrateur DHIS2 de vérifier vos accès, puis rechargez la page."
+
+msgid "You do not have access to create signals. Ask a DHIS2 administrator to review your approved Signal role, then refresh."
+msgstr "Vous n’avez pas accès à la création de signaux. Demandez à un administrateur DHIS2 de vérifier votre rôle Signal approuvé, puis actualisez la page."
+
+msgid "Your account is not in a Signal user group yet. Ask a DHIS2 administrator to review your approved Signal role, then refresh."
+msgstr "Votre compte n’appartient pas encore à un groupe Signal. Demandez à un administrateur DHIS2 de vérifier votre rôle Signal approuvé, puis actualisez la page."
+
+msgid "Open Setup to review metadata and organisation-unit readiness. Ask a DHIS2 administrator to assign your approved Signal user group. Then open Incoming reports and use New report. Triage is done on that queue. A report that passes triage becomes a signal."
+msgstr "Ouvrez Configuration pour vérifier les métadonnées et les unités d’organisation. Demandez à un administrateur DHIS2 de vous affecter au groupe Signal approuvé. Ouvrez ensuite Rapports entrants et sélectionnez Nouveau signal. Le triage s’effectue dans cette file. Un rapport validé devient un signal."
+
+msgid "Open Setup diagnostics"
+msgstr "Ouvrir les diagnostics de configuration"
+
+msgid "A confidential signal ({{key}}) needs your attention. Open it in DHIS2 to see the details:"
+msgstr "Un signal confidentiel ({{key}}) requiert votre attention. Ouvrez-le dans DHIS2 pour voir les détails :"
+
+msgid "Add a bottleneck first, then link corrective actions to it."
+msgstr "Ajoutez d’abord un goulot d’étranglement, puis liez-y des actions correctives."
+
+msgid "Add bottleneck or enabler"
+msgstr "Ajouter un goulot d’étranglement ou un facilitateur"
+
+msgid "Another administrator is saving the configuration. Try again in a minute."
+msgstr "Un autre administrateur enregistre la configuration. Réessayez dans une minute."
+
+msgid "Bottleneck or enabler"
+msgstr "Goulot d’étranglement ou facilitateur"
+
+msgid "Bottlenecks and enablers"
+msgstr "Goulots d’étranglement et facilitateurs"
+
+msgid "Category (7-1-7 taxonomy)"
+msgstr "Catégorie (taxonomie 7-1-7)"
+
+msgid "Check these fields: {{fields}}"
+msgstr "Vérifiez ces champs : {{fields}}"
+
+msgid "Completed on"
+msgstr "Terminé le"
+
+msgid "Configuration not saved: {{errors}}"
+msgstr "Configuration non enregistrée : {{errors}}"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "Delete or relink its corrective actions first."
+msgstr "Supprimez ou reliez d’abord ses actions correctives."
+
+msgid "Deleted."
+msgstr "Supprimé."
+
+msgid "Discard changes"
+msgstr "Abandonner les modifications"
+
+msgid "Discard your changes?"
+msgstr "Abandonner vos modifications ?"
+
+msgid "Early response complete: all seven actions are done or not applicable. Reassess the risk, or record the review and close."
+msgstr "Riposte précoce terminée : les sept actions sont réalisées ou non applicables. Réévaluez le risque, ou enregistrez la revue et clôturez."
+
+msgid "End date"
+msgstr "Date de fin"
+
+msgid "Export is disabled: not every signal could be loaded. Reload the page and try again."
+msgstr "Export désactivé : tous les signaux n’ont pas pu être chargés. Rechargez la page et réessayez."
+
+msgid "Give a reason."
+msgstr "Indiquez un motif."
+
+msgid "Institution"
+msgstr "Institution"
+
+msgid "Keep editing"
+msgstr "Continuer la saisie"
+
+msgid "Linked bottleneck"
+msgstr "Goulot d’étranglement lié"
+
+msgid "No bottlenecks or enablers recorded."
+msgstr "Aucun goulot d’étranglement ni facilitateur enregistré."
+
+msgid "No corrective actions recorded."
+msgstr "Aucune action corrective enregistrée."
+
+msgid "Not every signal could be loaded from the server. Lists show the signals that loaded; totals may be too low and exports are disabled until a complete reload succeeds."
+msgstr "Tous les signaux n’ont pas pu être chargés depuis le serveur. Les listes affichent les signaux chargés ; les totaux peuvent être trop bas et les exports sont désactivés jusqu’à un rechargement complet."
+
+msgid "Opportunities"
+msgstr "Opportunités"
+
+msgid "Partial data"
+msgstr "Données partielles"
+
+msgid "Start date"
+msgstr "Date de début"
+
+msgid "The configuration was changed by {{user}} after you opened it. Reload the page and apply your changes again."
+msgstr "La configuration a été modifiée par {{user}} après son ouverture. Rechargez la page et appliquez de nouveau vos modifications."
+
+msgid "Timeframe"
+msgstr "Délai"
+
+msgid "[Signal {{key}}] Confidential signal update"
+msgstr "[Signal {{key}}] Mise à jour d’un signal confidentiel"
+
+msgid "another user"
+msgstr "un autre utilisateur"
+
+msgid "Discarded and duplicate"
+msgstr "Écartés et doublons"
+
+msgid "Open record"
+msgstr "Ouvrir l’enregistrement"
+
+msgid "Public-health alerts"
+msgstr "Alertes de santé publique"
+
+msgid "Queues"
+msgstr "Files"
+
+msgid "Review the count against expected morbidity or mortality."
+msgstr "Comparez le nombre à la morbidité ou mortalité attendue."
+
+msgid "The saved record is highlighted in this list."
+msgstr "L’enregistrement sauvegardé est mis en évidence dans cette liste."
+
+msgid "Verified events"
+msgstr "Événements vérifiés"
+
+msgid "The new owner was not notified: {{e}}"
+msgstr "Le nouveau responsable n’a pas été notifié : {{e}}"
+
+msgid "Confidential signal"
+msgstr "Signal confidentiel"
+
+msgid "QIRA rules replaced"
+msgstr "Règles QIRA remplacées"
+
+msgid "Only the signal key and a link are sent, and only to the triage, assessor and manager groups and to named DHIS2 users. Contacts and other email addresses are not used."
+msgstr "Seuls la clé du signal et un lien sont envoyés, uniquement aux groupes de tri, d’évaluation et de gestion et aux utilisateurs DHIS2 nommés. Les contacts et autres adresses e-mail ne sont pas utilisés."
+
+msgid "Some saved QIRA scoring rules are not valid, so scoring uses the default QIRA rules. Ask an administrator to review Configuration → Risk."
+msgstr "Certaines règles de notation QIRA enregistrées ne sont pas valides ; la notation utilise donc les règles QIRA par défaut. Demandez à un administrateur de vérifier Configuration → Risque."
+
+msgid "Some saved QIRA scoring rules are not valid. They stay as saved, but scoring uses the default QIRA rules until they are fixed here."
+msgstr "Certaines règles de notation QIRA enregistrées ne sont pas valides. Elles restent enregistrées, mais la notation utilise les règles QIRA par défaut jusqu’à leur correction ici."
+
+msgid "A DHIS2 administrator creates one route per source in the Route Manager app, with the code and URL below and any credentials. This app only checks and runs them."
+msgstr "Un administrateur DHIS2 crée une route par source dans l’application Route Manager, avec le code et l’URL ci-dessous et les identifiants éventuels. Cette application se contente de les vérifier et de les exécuter."
+
+msgid "AI calls go through a DHIS2 route so the API key stays server-side. A DHIS2 administrator creates the route in the Route Manager app; this app never asks for or stores the key."
+msgstr "Les appels IA passent par une route DHIS2 afin que la clé API reste sur le serveur. Un administrateur DHIS2 crée la route dans l’application Route Manager ; cette application ne demande ni n’enregistre jamais la clé."
+
+msgid "External enrichment sources (RSS, APIs). Every source runs through a DHIS2 route, which keeps credentials server-side."
+msgstr "Sources d’enrichissement externes (RSS, API). Chaque source passe par une route DHIS2, qui garde les identifiants sur le serveur."
+
+msgid "The only internet host the app loads from. Leave empty for maps without background tiles."
+msgstr "Le seul hôte Internet depuis lequel l’application charge des données. Laissez vide pour des cartes sans fond."
+
+msgid "Check connections"
+msgstr "Vérifier les connexions"
+
+msgid "Check route"
+msgstr "Vérifier la route"
+
+msgid "Map tile attribution"
+msgstr "Attribution des tuiles de carte"
+
+msgid "Map tile server URL"
+msgstr "URL du serveur de tuiles de carte"
+
+msgid "Not saved: {{key}} could not be updated, so this report was not marked as its duplicate. Check that you can edit {{key}}. ({{error}})"
+msgstr "Non enregistré : {{key}} n’a pas pu être mis à jour, ce rapport n’a donc pas été marqué comme son doublon. Vérifiez que vous pouvez modifier {{key}}. ({{error}})"
+
+msgid "Not every signal is loaded. Reload the page and try again."
+msgstr "Tous les signaux ne sont pas chargés. Rechargez la page et réessayez."
+
+msgid "The list field is not installed on this server yet. Import the updated metadata package first."
+msgstr "Le champ de liste n’est pas encore installé sur ce serveur. Importez d’abord le paquet de métadonnées mis à jour."
+
+msgid "{{d}} of {{n}} signals updated"
+msgstr "{{d}} signaux mis à jour sur {{n}}"
+
+msgid "List field filled: {{n}} signals updated. Lists now page on the server."
+msgstr "Champ de liste rempli : {{n}} signaux mis à jour. Les listes sont désormais paginées sur le serveur."
+
+msgid "Server-side list paging"
+msgstr "Pagination des listes côté serveur"
+
+
+msgid "Off. After importing the updated metadata package, fill the list field once so lists load one page at a time. This writes to every signal that needs it ({{n}} now)."
+msgstr "Désactivé. Après avoir importé le paquet de métadonnées mis à jour, remplissez une fois le champ de liste pour que les listes se chargent une page à la fois. Cela écrit dans chaque signal qui en a besoin ({{n}} actuellement)."
+
+msgid "Fill list field"
+msgstr "Remplir le champ de liste"
+
+msgid "Paused: {{n}} signals have an out-of-date list field, for example after an edit outside this app. Lists use the loaded signals until you fill the list field again."
+msgstr "En pause : {{n}} signaux ont un champ de liste périmé, par exemple après une modification hors de cette application. Les listes utilisent les signaux chargés jusqu’à ce que vous remplissiez à nouveau le champ de liste."
+
+msgid "On since {{at}}."
+msgstr "Activé depuis {{at}}."
+
+msgid "Country code and time zone set"
+msgstr "Code pays et fuseau horaire définis"
+
+msgid "Until a time zone is set the browser time zone is used."
+msgstr "Tant qu’aucun fuseau horaire n’est défini, celui du navigateur est utilisé."
+
+msgid "Enrichment source routes created"
+msgstr "Routes des sources d’enrichissement créées"
+
+msgid "Could not check routes with this account."
+msgstr "Impossible de vérifier les routes avec ce compte."
+
+msgid "Server-side list paging (SIG List field filled)"
+msgstr "Pagination des listes côté serveur (champ SIG List rempli)"
+
+msgid "Import the metadata, then an administrator fills the list field once in Configuration → General."
+msgstr "Importez les métadonnées, puis un administrateur remplit une fois le champ de liste dans Configuration → Général."
+
+msgid "e.g. Africa/Cairo, Asia/Aden, UTC (empty: the browser time zone)"
+msgstr "p. ex. Africa/Cairo, Asia/Aden, UTC (vide : fuseau du navigateur)"
+
+msgid "No default rules could be created. Check the aggregate data set above."
+msgstr "Aucune règle par défaut n’a pu être créée. Vérifiez le jeu de données agrégées ci-dessus."
+
+msgid "{{n}} selected"
+msgstr "{{n}} sélectionnés"
+
+msgid "Reassign…"
+msgstr "Réaffecter…"
+
+msgid "Export selection"
+msgstr "Exporter la sélection"
+
+msgid "Clear selection"
+msgstr "Effacer la sélection"
+
+msgid "Selected signals"
+msgstr "Signaux sélectionnés"
+
+msgid "Select all on this page"
+msgstr "Tout sélectionner sur cette page"
+
+msgid "Select {{key}}"
+msgstr "Sélectionner {{key}}"
+
+msgid "Reassign {{n}} signals"
+msgstr "Réaffecter {{n}} signaux"
+
+msgid "{{n}} signals reassigned."
+msgstr "{{n}} signaux réaffectés."
+
+msgid "The new owner was not notified for {{n}} signals."
+msgstr "Le nouveau responsable n’a pas été notifié pour {{n}} signaux."
+
+
+msgid "Leave empty to keep each signal’s priority."
+msgstr "Laisser vide pour conserver la priorité de chaque signal."
+
+msgid "{{n}} signals were skipped: closed, already assigned to this owner, or changed since you selected them."
+msgstr "{{n}} signaux ont été ignorés : clos, déjà affectés à ce responsable, ou modifiés depuis votre sélection."
+
+msgid "Stopped after {{done}} of {{total}} signals: {{e}}. Those already written stay reassigned; try again to send the rest."
+msgstr "Arrêt après {{done}} signaux sur {{total}} : {{e}}. Ceux déjà écrits restent réaffectés ; réessayez pour envoyer le reste."
+
+msgid "None of the selected signals can be reassigned: they are closed or you may not reassign them."
+msgstr "Aucun des signaux sélectionnés ne peut être réaffecté : ils sont clos ou vous ne pouvez pas les réaffecter."
+
+msgid "You can select at most {{n}} signals; the rest of this page was not selected."
+msgstr "Vous pouvez sélectionner au plus {{n}} signaux ; le reste de cette page n’a pas été sélectionné."
+
+msgid "{{n}} selected signals are skipped: they are closed or you may not reassign them."
+msgstr "{{n}} signaux sélectionnés sont ignorés : ils sont clos ou vous ne pouvez pas les réaffecter."
+
+msgid "CFR % (verified deaths/cases)"
+msgstr "Létalité % (décès/cas vérifiés)"
+
+
+msgid "Dashboard counts use detected date, falling back to enrollment date, and active region, hazard group, hazard, method, verification and status filters."
+msgstr "Les décomptes du tableau de bord utilisent la date de détection, ou la date d’inscription à défaut, et les filtres actifs de région, groupe de danger, danger, méthode, vérification et statut."
+
+msgid "Delivery failed for {{channels}}"
+msgstr "Échec de livraison pour {{channels}}"
+
+msgid "DHIS2 inbox"
+msgstr "Boîte de réception DHIS2"
+
+msgid "Recipients without email addresses: {{n}}"
+msgstr "Destinataires sans adresse électronique : {{n}}"
+
+msgid "Excluded by confidentiality rules: {{n}}"
+msgstr "Exclusions selon les règles de confidentialité : {{n}}"
+
+msgid "eligible"
+msgstr "eligible"
+
+msgid "unmapped"
+msgstr "unmapped"
+
+msgid "valid"
+msgstr "valid"
+
+msgid "accepted"
+msgstr "acceptées"
+
+msgid "indicators"
+msgstr "indicateurs"
+
+msgid "rejected"
+msgstr "rejetées"
+
+msgid "rules"
+msgstr "règles"
+
+msgid "External AI provider in use"
+msgstr "Fournisseur d’IA externe utilisé"
+
+msgid "AI requests are sent to {{provider}}, an external service outside this DHIS2 server. Only the shared facts are sent (no reporter details), but check that your data protection rules allow it."
+msgstr "Les requêtes d’IA sont envoyées à {{provider}}, un service externe à ce serveur DHIS2. Seules les informations partagées sont envoyées (aucune donnée sur le notifiant), mais vérifiez que vos règles de protection des données l’autorisent."
+
+msgid "Choose a provider first."
+msgstr "Choisissez d’abord un fournisseur."
+
+msgid "No provider selected"
+msgstr "Aucun fournisseur sélectionné"
+
+msgid "Local servers keep data on your network. Hosted providers receive the shared facts outside DHIS2."
+msgstr "Les serveurs locaux gardent les données sur votre réseau. Les fournisseurs hébergés reçoivent les informations partagées en dehors de DHIS2."
+
+msgid "Contacts were saved, but their sharing could not be limited to the SIG groups. Check the sharing of the dataStore key signal-mgmt/contacts."
+msgstr "Les contacts ont été enregistrés, mais leur partage n’a pas pu être limité aux groupes SIG. Vérifiez le partage de la clé dataStore signal-mgmt/contacts."
+
+msgid "An IANA time zone such as UTC or Europe/Geneva (empty: the browser time zone)"
+msgstr "Un fuseau horaire IANA comme UTC ou Europe/Geneva (vide : fuseau du navigateur)"
+
+msgid "Neighbouring countries"
+msgstr "Pays voisins"
+
+msgid "Comma-separated names used by enrichment searches for cross-border context. Empty: no neighbour search."
+msgstr "Noms séparés par des virgules, utilisés par les recherches d’enrichissement pour le contexte transfrontalier. Vide : pas de recherche sur les voisins."
+
+msgid "Restricted and confidential signals: the title, report and reporter details are stored so that only the triage, risk assessment and manager groups can read them."
+msgstr "Signaux restreints et confidentiels : le titre, le rapport et les coordonnées du rapporteur ne sont lisibles que par les groupes tri, évaluation du risque et gestionnaires."
+
+msgid "This signal is restricted. Its title, report and reporter details are visible only to the triage, risk assessment and manager groups."
+msgstr "Ce signal est restreint. Son titre, son rapport et les coordonnées du rapporteur ne sont visibles que par les groupes tri, évaluation du risque et gestionnaires."
+
+msgid "Restricted source details"
+msgstr "Détails restreints des sources"
+
+msgid "restricted report"
+msgstr "rapport restreint"
+
+msgid "Moving reporter details and restricted content to the \"Restricted details\" stage…"
+msgstr "Déplacement des coordonnées des rapporteurs et du contenu restreint vers l’étape « Détails restreints »…"
+
+msgid "Some signals could not be migrated. The metadata was not finalised; fix the errors above and run the install again."
+msgstr "Certains signaux n’ont pas pu être migrés. Les métadonnées n’ont pas été finalisées ; corrigez les erreurs ci-dessus et relancez l’installation."
+
+msgid "Access rules not applied"
+msgstr "Règles d’accès non appliquées"
+
+msgid "Reporter details and restricted signals in the \"Restricted details\" stage"
+msgstr "Coordonnées des rapporteurs et signaux restreints dans l’étape « Détails restreints »"
+
+msgid "Run Install / update metadata: it moves existing reporter details and restricted content."
+msgstr "Lancez Installer / mettre à jour les métadonnées : cela déplace les coordonnées des rapporteurs et le contenu restreint existants."
+
+msgid "Configuration and app state protected by data store sharing"
+msgstr "Configuration et état de l’application protégés par le partage du data store"
+
+msgid "Run Install / update metadata to apply the sharing."
+msgstr "Lancez Installer / mettre à jour les métadonnées pour appliquer le partage."

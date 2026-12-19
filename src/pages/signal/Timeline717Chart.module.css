@@ -1,0 +1,138 @@
+.wrap {
+    margin-bottom: var(--spacers-dp12, 12px);
+}
+
+.svg {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 320px;
+    height: auto;
+    background: #fff;
+}
+
+.chartTitle {
+    font-size: 15px;
+    font-weight: 700;
+    fill: #1e293b;
+}
+
+.chartSub {
+    font-size: 11px;
+    fill: #64748b;
+}
+
+.laneTitle {
+    font-size: 11px;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.laneTarget {
+    font-size: 10px;
+    font-weight: 600;
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+.winInner {
+    font-size: 10px;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.tick {
+    font-size: 11px;
+    font-weight: 600;
+    fill: #475569;
+}
+
+.tickD {
+    font-size: 9px;
+    fill: #94a3b8;
+}
+
+.today {
+    font-size: 11px;
+    font-weight: 700;
+    fill: #2563eb;
+}
+
+.dotLabel {
+    font-size: 11px;
+    font-weight: 700;
+    paint-order: stroke;
+    stroke: #fff;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+
+.dotSub {
+    font-size: 9px;
+    fill: #64748b;
+}
+
+.legend {
+    font-size: 10px;
+    fill: #475569;
+}
+
+.dotGroup:focus {
+    outline: none;
+}
+
+.dotGroup:focus circle {
+    stroke: #1e293b;
+    stroke-width: 2.5;
+}
+
+.tooltip {
+    margin-top: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+    color: #1e293b;
+    background: #f1f5f9;
+    border-radius: 3px;
+}
+
+.tipBody {
+    margin-top: 2px;
+}
+
+.tipHint {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.help {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.pendingRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.pendingChip {
+    border: 1px dashed #be123c;
+    background: #fff1f2;
+    color: #9f1239;
+    border-radius: 3px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.pendingChip:hover {
+    background: #ffe4e6;
+}
+
+.pendingChip:focus-visible {
+    outline: 2px solid #0093d5;
+    outline-offset: 2px;
+}

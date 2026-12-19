@@ -1,0 +1,29 @@
+{
+  "name": "dhis2-scoring",
+  "version": "1.0.0",
+  "description": "7-1-7, QIRA and basic risk scoring engines for public-health signal apps.",
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "dhis2",
+    "7-1-7",
+    "qira",
+    "risk",
+    "scoring"
+  ],
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./717": "./src/s717.js",
+    "./risk": "./src/risk.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test src/*.test.js"
+  },
+  "type": "module"
+}

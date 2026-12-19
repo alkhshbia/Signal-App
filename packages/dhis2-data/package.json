@@ -1,0 +1,32 @@
+{
+  "name": "dhis2-data",
+  "version": "1.0.1",
+  "description": "DHIS2 App Platform DataEngine REST helpers and dataStore layer.",
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "dhis2",
+    "app-runtime",
+    "datastore",
+    "dataengine"
+  ],
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./engine": "./src/engine.js",
+    "./time": "./src/time.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@dhis2/app-runtime": "^3.0.0",
+    "@dhis2/d2-i18n": "^1.1.0"
+  },
+  "scripts": {
+    "test": "node --test src/*.test.js"
+  },
+  "type": "module"
+}

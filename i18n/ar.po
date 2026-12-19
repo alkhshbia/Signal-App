@@ -1,0 +1,6061 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: signal-management\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16T02:57:27.333Z\n"
+"PO-Revision-Date: 2026-12-16T02:57:27.333Z\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5)\n"
+
+msgid "[Narrative] Gaps / support needs — fill before sharing."
+msgstr "[Narrative] Gaps / support needs — fill before sharing."
+
+msgid "[Narrative] Public health actions this week — fill before sharing."
+msgstr "[Narrative] Public health actions this week — fill before sharing."
+
+msgid "[Narrative] Situation overview — fill before sharing."
+msgstr "[Narrative] Situation overview — fill before sharing."
+
+msgid "{{a}} of {{b}} signals with both dates"
+msgstr "{{a}} من {{b}} إشارة بالتاريخين"
+
+msgid "{{c}} new signal(s) would be created ({{h}} historical, closed automatically if selected); {{s}} already exist."
+msgstr "سيتم إنشاء {{c}} إشارة جديدة ({{h}} تاريخية تُغلق تلقائيًا إذا تم الاختيار)؛ {{s}} موجودة مسبقًا."
+
+msgid "{{n}} day(s) apart"
+msgstr "{{n}} يوم/أيام فرقًا"
+
+msgid "{{n}} open event(s) are assessed as high or very high risk."
+msgstr "هناك {{n}} حدث(ًا) مفتوح(ًا) مقيّم(ًا) بخطورة عالية أو عالية جدًا."
+
+msgid "{{n}} signals were received; {{v}} were verified as true events and {{o}} are still open."
+msgstr "تم استلام {{n}} إشارة؛ التحقق من {{v}} كأحداث حقيقية و{{o}} ما زالت مفتوحة."
+
+msgid "{{p}}% of corrective actions are completed; {{o}} immediate action(s) are overdue."
+msgstr "اكتملت {{p}}% من الإجراءات التصحيحية؛ هناك {{o}} إجراء(ات) فورية متأخرة."
+
+msgid "{{p}}% of events with complete dates met the full 7-1-7 target ({{m}} of {{n}})."
+msgstr "حققت {{p}}% من الأحداث ذات التواريخ الكاملة هدف 7-1-7 ({{m}} من {{n}})."
+
+msgid "% detection ≤ 7 d"
+msgstr "% كشف ≤ 7 أيام"
+
+msgid "% increase vs previous weeks average"
+msgstr "% زيادة عن المتوسط"
+
+msgid "% meeting 7-1-7"
+msgstr "% تحقيق 7-1-7"
+
+msgid "% notification ≤ 1 d"
+msgstr "% إخطار ≤ يوم"
+
+msgid "% of events meeting each target (met / with dates)"
+msgstr "نسبة الأحداث التي حققت كل هدف (محقق / بتاريخ)"
+
+msgid "% of events meeting the full 7-1-7 target by region"
+msgstr "نسبة تحقيق 7-1-7 حسب الإقليم"
+
+msgid "% response ≤ 7 d"
+msgstr "% استجابة ≤ 7 أيام"
+
+msgid "7-1-7"
+msgstr "7-1-7"
+
+msgid "7-1-7 interval"
+msgstr "فترة 7-1-7"
+
+msgid "7-1-7 key performance indicators"
+msgstr "مؤشرات الأداء"
+
+msgid "7-1-7 milestones"
+msgstr "معالم 7-1-7"
+
+msgid "7-1-7 performance"
+msgstr "أداء 7-1-7"
+
+msgid "7-1-7 performance summary"
+msgstr "ملخص الأداء"
+
+msgid "7-1-7 results"
+msgstr "نتائج 7-1-7"
+
+msgid "7-1-7 synthesis report"
+msgstr "تقرير تجميعي 7-1-7"
+
+msgid "7-1-7 timeline"
+msgstr "الخط الزمني 7-1-7"
+
+msgid "7-1-7 timeliness"
+msgstr "التوقيت 7-1-7"
+
+msgid "absolute"
+msgstr "عدد مطلق (≥ القيمة)"
+
+msgid "Absolute count (≥ value)"
+msgstr "عدد مطلق (≥ القيمة)"
+
+msgid "action"
+msgstr "إجراء"
+
+msgid "Action"
+msgstr "إجراء"
+
+msgid "Action type"
+msgstr "نوع الإجراء"
+
+msgid "actions"
+msgstr "الإجراءات المبكرة"
+
+msgid "Actions"
+msgstr "إجراءات"
+
+msgid "Actions are taken from the workflow log. Median time = time from the previous stage change to the user's action."
+msgstr "تُؤخذ الإجراءات من سجل سير العمل. الزمن الوسيط = الوقت من تغيير المرحلة السابق إلى إجراء المستخدم."
+
+msgid "Actions for immediate implementation"
+msgstr "إجراءات for immediate implementation"
+
+msgid "Actions for longer-term planning and funding"
+msgstr "إجراءات for longer-term planning and funding"
+
+msgid "actionsN"
+msgstr "إجراءات"
+
+msgid "actionType"
+msgstr "نوع الإجراء"
+
+msgid "activity"
+msgstr "النشاط"
+
+msgid "Activity"
+msgstr "النشاط"
+
+msgid "actual"
+msgstr "الفعلي"
+
+msgid "Actual"
+msgstr "الفعلي"
+
+msgid "Acute flaccid paralysis"
+msgstr "شلل رخو حاد"
+
+msgid "Acute jaundice syndrome"
+msgstr "متلازمة اليرقان الحاد"
+
+msgid "Acute respiratory illness cluster"
+msgstr "تجمع حالات عدوى تنفسية حادة"
+
+msgid "Acute watery diarrhoea / suspected cholera"
+msgstr "إسهال مائي حاد / اشتباه كوليرا"
+
+msgid "add"
+msgstr "إضافة"
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "Add as source"
+msgstr "إضافة كمصدر"
+
+msgid "Add as source report to {{key}}"
+msgstr "إضافة كمصدر إلى {{key}}"
+
+msgid "Add bottleneck"
+msgstr "إضافة معوّق"
+
+msgid "Add contact"
+msgstr "إضافة جهة اتصال"
+
+msgid "Add corrective action"
+msgstr "إضافة إجراء تصحيحي"
+
+msgid "Add early action"
+msgstr "إضافة إجراء"
+
+msgid "Add enabler"
+msgstr "إضافة ممكّن"
+
+msgid "Add hazard"
+msgstr "إضافة خطر"
+
+msgid "Add me to the managers and admins groups"
+msgstr "أضفني إلى مجموعتي المديرين والمسؤولين"
+
+msgid "Add national category"
+msgstr "إضافة فئة وطنية"
+
+msgid "Add notification rule"
+msgstr "إضافة قاعدة"
+
+msgid "Add rule"
+msgstr "إضافة قاعدة"
+
+msgid "Add source"
+msgstr "إضافة مصدر"
+
+msgid "Add template"
+msgstr "إضافة قالب"
+
+msgid "Add this article to the signal as an additional source report"
+msgstr "أضف هذا المقال إلى الإشارة كمصدر إضافي"
+
+msgid "Add user to group"
+msgstr "إضافة مستخدم"
+
+msgid "addAsSource"
+msgstr "إضافة كمصدر"
+
+msgid "addAsSourceHelp"
+msgstr "أضف هذا المقال إلى الإشارة كمصدر إضافي"
+
+msgid "addBottleneck"
+msgstr "إضافة معوّق"
+
+msgid "addCategory"
+msgstr "إضافة فئة وطنية"
+
+msgid "addContact"
+msgstr "إضافة جهة اتصال"
+
+msgid "addCorrective"
+msgstr "إضافة إجراء تصحيحي"
+
+msgid "addEnabler"
+msgstr "إضافة ممكّن"
+
+msgid "addHazard"
+msgstr "إضافة خطر"
+
+msgid "addMember"
+msgstr "إضافة مستخدم"
+
+msgid "addMeToGroups"
+msgstr "أضفني إلى مجموعتي المديرين والمسؤولين"
+
+msgid "Address the most frequent bottleneck: \"{{b}}\"."
+msgstr "عالج أكثر المعوقات تكرارًا: «{{b}}»."
+
+msgid "addRule"
+msgstr "إضافة قاعدة"
+
+msgid "addRuleN"
+msgstr "إضافة قاعدة"
+
+msgid "addSource"
+msgstr "إضافة مصدر"
+
+msgid "addTemplate"
+msgstr "إضافة قالب"
+
+msgid "Administrative closure"
+msgstr "إغلاق إداري"
+
+msgid "adminTitle"
+msgstr "الإعدادات"
+
+msgid "Advance to verification"
+msgstr "الانتقال إلى التحقق"
+
+msgid "Aggregate data for threshold rules"
+msgstr "بيانات مجمعة لقواعد العتبات"
+
+msgid "AI"
+msgstr "الذكاء الاصطناعي"
+
+msgid "AI connection saved."
+msgstr "تم حفظ اتصال الذكاء الاصطناعي."
+
+msgid "AI draft – review and edit before sharing"
+msgstr "مسودة ذكاء اصطناعي – راجعها وعدّلها قبل المشاركة"
+
+msgid "AI is not configured yet; searches still work."
+msgstr "الذكاء الاصطناعي غير مُعد بعد؛ عمليات البحث ما زالت تعمل."
+
+msgid "AI is used to summarise open-source results for a signal and to draft report narratives. Calls go through a DHIS2 route, so the browser never sees the API key."
+msgstr "يُستخدم الذكاء الاصطناعي لتلخيص نتائج المصادر المفتوحة لصياغة سرد التقارير. تمر الطلبات عبر مسار DHIS2، فلا يرى المتصفح مفتاح واجهة البرمجة."
+
+msgid "AI-generated summary – verify before use"
+msgstr "ملخص مولَّد بالذكاء الاصطناعي – تحقق قبل الاستخدام"
+
+msgid "aiAdvancedRoute"
+msgstr "المسار code (advanced)"
+
+msgid "aiAdvancedRouteHint"
+msgstr "Use another existing DHIS2 route, e.g. one already configured on this server. افتراضي: sig-ai."
+
+msgid "aiAllowConfidential"
+msgstr "الكلow enrichment of restricted / confidential signals"
+
+msgid "aiAutoTriage"
+msgstr "تشغيل الإثراء تلقائيًا عند تقدم الإشارة في الفرز"
+
+msgid "aiDraft"
+msgstr "صياغة بالذكاء الاصطناعي"
+
+msgid "aiDraftHelp"
+msgstr "اطلب من نموذج الذكاء الاصطناعي صياغة نص من أرقام هذا التقرير"
+
+msgid "aiDraftLabel"
+msgstr "مسودة ذكاء اصطناعي – راجعها وعدّلها قبل المشاركة"
+
+msgid "aiEnable"
+msgstr "تفعيل ميزات الذكاء الاصطناعي"
+
+msgid "aiEndpoint"
+msgstr "النهايةpoint الرابط"
+
+msgid "aiGenerated"
+msgstr "ملخص مولَّد بالذكاء الاصطناعي – تحقق قبل الاستخدام"
+
+msgid "aiIntro"
+msgstr "يُستخدم الذكاء الاصطناعي لتلخيص نتائج المصادر المفتوحة لصياغة سرد التقارير. تمر الطلبات عبر مسار DHIS2، فلا يرى المتصفح مفتاح واجهة البرمجة."
+
+msgid "aiKey"
+msgstr "مفتاح واجهة البرمجة"
+
+msgid "aiKeyHint"
+msgstr "يُرسل المفتاح مرة واحدة إلى DHIS2 ويُحفظ في مصادقة المسار. لن يُعرض مرة أخرى ولن يُحفظ في إعدادات التطبيق. اتركه فارغًا للإبقاء على المفتاح الحالي."
+
+msgid "aiKeyPlaceholder"
+msgstr "الصق مفتاح واجهة البرمجة (يُحفظ فقط في مسار DHIS2)"
+
+msgid "aiLocalHint"
+msgstr "Local models run on your own server (Ollama, LM Studio, vLLM). لا key is needed; the DHIS2 server must be allowed to reach the address (dhis.conf: route.remote_servers_allowed)."
+
+msgid "aiModel"
+msgstr "النموذج"
+
+msgid "aiNotConfigured"
+msgstr "الذكاء الاصطناعي غير مُعد بعد؛ عمليات البحث ما زالت تعمل."
+
+msgid "aiPrivacy"
+msgstr "الخصوصية"
+
+msgid "aiProvider"
+msgstr "المزوّد"
+
+msgid "Air pollution / toxic smoke"
+msgstr "تلوث الهواء / دخان سام"
+
+msgid "aiReportAsk"
+msgstr "اكتب 5–8 نقاط قصيرة (نتائج رئيسية وإجراءات موصى بها) لـ «{{kind}}» باللغة {{lang}}، استنادًا فقط إلى هذه الأرقام:"
+
+msgid "aiReportSystem"
+msgstr "أنت محلل صحة عامة تكتب لقيادة الوزارة. اكتب نصًا موجزًا وواقعيًا من الأرقام المقدمة. لا تخترع أرقامًا."
+
+msgid "aiRouteMissing"
+msgstr "لا AI connection yet: choose a provider, paste the key and press \"حفظ connection\"."
+
+msgid "aiRouteOk"
+msgstr "الاتصال"
+
+msgid "aiRouteSaved"
+msgstr "تم حفظ اتصال الذكاء الاصطناعي."
+
+msgid "aiSaveRoute"
+msgstr "حفظ connection"
+
+msgid "aiShareTitle"
+msgstr "مشاركة عنوان الإشارة أيضًا (قد يحتوي النص الحر على أسماء)"
+
+msgid "aiTest"
+msgstr "اختبار"
+
+msgid "Algorithm path"
+msgstr "مسار الخوارزمية"
+
+msgid "algorithmPath"
+msgstr "مسار الخوارزمية"
+
+msgid "all"
+msgstr "الكل"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "All applicable early response actions are completed."
+msgstr "الكل applicable early response actions are completed."
+
+msgid "All data"
+msgstr "كل البيانات"
+
+msgid "All mandatory actions are complete. Reassess to decide Monitor or Close."
+msgstr "اكتملت كل الإجراءات الإلزامية. أعد التقييم لتقرير المتابعة أو الإغلاق."
+
+msgid "All open"
+msgstr "كل المفتوحة"
+
+msgid "All pinned boards"
+msgstr "الكل pinned boards"
+
+msgid "All signals"
+msgstr "كل الإشارات"
+
+msgid "All targets"
+msgstr "كل الأهداف"
+
+msgid "All targets met"
+msgstr "تحقيق كل الأهداف"
+
+msgid "All-hazard, multisectoral signals: intake, triage, verification, risk assessment and response"
+msgstr "إشارات لجميع المخاطر ومتعددة القطاعات: الإدخال والفرز والتحقق وتقييم المخاطر والاستجابة"
+
+msgid "allActionsDone"
+msgstr "اكتملت كل الإجراءات الإلزامية. أعد التقييم لتقرير المتابعة أو الإغلاق."
+
+msgid "allData"
+msgstr "كل البيانات"
+
+msgid "Allow enrichment of restricted / confidential signals"
+msgstr "الكلow enrichment of restricted / confidential signals"
+
+msgid "allTargets"
+msgstr "كل الأهداف"
+
+msgid "allTargetsMet"
+msgstr "تحقيق كل الأهداف"
+
+msgid "Already imported"
+msgstr "مستوردة مسبقًا"
+
+msgid "Already linked."
+msgstr "مرتبط مسبقًا."
+
+msgid "alreadyLinked"
+msgstr "مرتبط مسبقًا."
+
+msgid "Also compare description text"
+msgstr "مقارنة النص أيضًا"
+
+msgid "Also send to DHIS2 inbox"
+msgstr "إرسال أيضًا إلى صندوق رسائل DHIS2"
+
+msgid "Also share the signal title (free text may contain names)"
+msgstr "مشاركة عنوان الإشارة أيضًا (قد يحتوي النص الحر على أسماء)"
+
+msgid "alsoInbox"
+msgstr "إرسال أيضًا إلى صندوق رسائل DHIS2"
+
+msgid "Animal control"
+msgstr "مكافحة الحيوانات"
+
+msgid "Animal deaths"
+msgstr "نفوق الحيوانات"
+
+msgid "Animal health"
+msgstr "صحة الحيوان"
+
+msgid "Animal health services"
+msgstr "الخدمات البيطرية"
+
+msgid "animalDeaths"
+msgstr "نفوق الحيوانات"
+
+msgid "Animals affected"
+msgstr "الحيوانات المتأثرة"
+
+msgid "animalsAffected"
+msgstr "الحيوانات المتأثرة"
+
+msgid "Annex A categories are loaded by default. Add national categories and map each to an Annex A category so results stay comparable."
+msgstr "Annex A categories are loaded by default. إضافة national categories and map each to an Annex A category so results stay comparable."
+
+msgid "answer"
+msgstr "الإجابة"
+
+msgid "Answer"
+msgstr "الإجابة"
+
+msgid "API key"
+msgstr "مفتاح واجهة البرمجة"
+
+msgid "appSubtitle"
+msgstr "إشارات لجميع المخاطر ومتعددة القطاعات: الإدخال والفرز والتحقق وتقييم المخاطر والاستجابة"
+
+msgid "appTitle"
+msgstr "إدارة الإشارات"
+
+msgid "area"
+msgstr "المنطقة"
+
+msgid "Area"
+msgstr "المنطقة"
+
+msgid "Ask the AI model to draft narrative text from the figures in this report"
+msgstr "اطلب من نموذج الذكاء الاصطناعي صياغة نص من أرقام هذا التقرير"
+
+msgid "Assess risk"
+msgstr "تقييم المخاطر"
+
+msgid "assessed"
+msgstr "تم التقييم"
+
+msgid "Assessed"
+msgstr "تم التقييم"
+
+msgid "assessment"
+msgstr "التقييم"
+
+msgid "Assessment"
+msgstr "التقييم"
+
+msgid "Assessments by level"
+msgstr "التقييمات حسب مستوى الخطورة"
+
+msgid "Assessments by risk level"
+msgstr "التقييمات حسب مستوى الخطورة"
+
+msgid "assessmentsByLevel"
+msgstr "التقييمات حسب مستوى الخطورة"
+
+msgid "assessor"
+msgstr "المقيّم"
+
+msgid "Assessor"
+msgstr "المقيّم"
+
+msgid "Assign program to all org units"
+msgstr "تخصيص البرنامج لكل الوحدات"
+
+msgid "Assigned to me"
+msgstr "المسندة إليّ"
+
+msgid "assignOus"
+msgstr "تخصيص البرنامج لكل الوحدات"
+
+msgid "At risk"
+msgstr "معرضة للتأخر"
+
+msgid "atRisk"
+msgstr "معرضة للتأخر"
+
+msgid "attached"
+msgstr "أضيف التقرير إلى {{key}} كمصدر جديد."
+
+msgid "Attack rate / 100,000"
+msgstr "Attack rate / 100,000"
+
+msgid "Attack rates use reported cases per 100,000 population. Areas without a population denominator are omitted."
+msgstr "تُحسب معدلات الإصابة من الحالات المُبلّغ عنها لكل 100,000 من السكان. وتُستثنى المناطق التي لا يتوفر لها مقام سكاني."
+
+msgid "Attack rate choropleth"
+msgstr "Attack rate choropleth"
+
+msgid "attackRate100k"
+msgstr "Attack rate / 100,000"
+
+msgid "attackRateChoropleth"
+msgstr "Attack rate choropleth"
+
+msgid "Automatically found: same hazard or hazard group, same area, detected within {{d}} days of this signal, any stage. Link them or mark as duplicate."
+msgstr "تلقائيally found: same hazard or hazard group, same area, detected within {{d}} days of this signal, any stage. Link them or mark as duplicate."
+
+msgid "autoNotify"
+msgstr "إشعارات تلقائية"
+
+msgid "Awaiting risk assessment"
+msgstr "بانتظار تقييم المخاطر"
+
+msgid "Awaiting triage"
+msgstr "بانتظار الفرز"
+
+msgid "Awaiting verification"
+msgstr "بانتظار التحقق"
+
+msgid "back"
+msgstr "رجوع"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Baseline weeks"
+msgstr "أسابيع الأساس"
+
+msgid "Basic 3-question"
+msgstr "أداة أساسية"
+
+msgid "beforeNotification"
+msgstr "بتاريخ قبل الإخطار"
+
+msgid "Biological"
+msgstr "بيولوجي"
+
+msgid "Blank = national level."
+msgstr "فارغ = المستوى الوطني."
+
+msgid "Bloody diarrhoea / shigellosis"
+msgstr "إسهال دموي / داء الشيغيلات"
+
+msgid "Board"
+msgstr "لوحة"
+
+msgid "Board IDs (optional)"
+msgstr "معرّفات اللوحات (اختياري)"
+
+msgid "body"
+msgstr "الرسالة"
+
+msgid "bold"
+msgstr "عريض"
+
+msgid "Bold"
+msgstr "عريض"
+
+msgid "booklet"
+msgstr "كتيب"
+
+msgid "Booklet"
+msgstr "كتيب"
+
+msgid "Booklet ready: export it with PDF or Word."
+msgstr "الكتيب جاهز: صدّره بصيغة PDF أو Word."
+
+msgid "bookletReady"
+msgstr "الكتيب جاهز: صدّره بصيغة PDF أو Word."
+
+msgid "bottleneck"
+msgstr "المعوّق"
+
+msgid "Bottleneck"
+msgstr "المعوّق"
+
+msgid "Bottleneck and enabler taxonomy (7-1-7 Alliance, Annex A)"
+msgstr "معوّق and enabler taxonomy (7-1-7 الكلiance, Annex A)"
+
+msgid "Bottleneck categories"
+msgstr "معوّق categories"
+
+msgid "Bottleneck description"
+msgstr "معوّق description"
+
+msgid "Bottleneck report table"
+msgstr "معوّق report table"
+
+msgid "Bottleneck themes"
+msgstr "معوّق themes"
+
+msgid "bottleneckCategories"
+msgstr "معوّق categories"
+
+msgid "bottleneckDescription"
+msgstr "معوّق description"
+
+msgid "bottlenecks"
+msgstr "المعوقات"
+
+msgid "Bottlenecks"
+msgstr "المعوقات"
+
+msgid "Bottlenecks & enablers"
+msgstr "المعوقات والممكّنات"
+
+msgid "Bottlenecks and corrective actions"
+msgstr "المعوقات والإجراءات التصحيحية"
+
+msgid "bottlenecksAndCorrective"
+msgstr "المعوقات والإجراءات التصحيحية"
+
+msgid "bottleneckTable"
+msgstr "معوّق report table"
+
+msgid "bottleneckThemes"
+msgstr "معوّق themes"
+
+msgid "built-in"
+msgstr "مدمج"
+
+msgid "builtIn"
+msgstr "مدمج"
+
+msgid "Bulk import"
+msgstr "استيراد جماعي"
+
+msgid "Bullet list"
+msgstr "قائمة نقطية"
+
+msgid "bulletinIntro"
+msgstr "سرد أسبوعي لنظام الإنذار المبكر (مسودة — تحقق قبل التوزيع)."
+
+msgid "bulletinNarrativeActions"
+msgstr "[Narrative] Public health actions this week — fill before sharing."
+
+msgid "bulletinNarrativeNeeds"
+msgstr "[Narrative] Gaps / support needs — fill before sharing."
+
+msgid "bulletinNarrativeSitrep"
+msgstr "[Narrative] Situation overview — fill before sharing."
+
+msgid "bulletinNote"
+msgstr "مسودة سردية للموظفين. ليست نشرة عامة. أكد الأرقام قبل المشاركة."
+
+msgid "bulletList"
+msgstr "قائمة نقطية"
+
+msgid "by {{user}}"
+msgstr "بواسطة {{user}}"
+
+msgid "By hazard"
+msgstr "حسب الخطر"
+
+msgid "By location"
+msgstr "حسب الموقع"
+
+msgid "By people"
+msgstr "حسب الأشخاص"
+
+msgid "byHazard"
+msgstr "حسب فئة الخطر"
+
+msgid "byOrigin"
+msgstr "حسب المنشأ"
+
+msgid "byRegion"
+msgstr "حسب الإقليم"
+
+msgid "bySource"
+msgstr "حسب المصدر"
+
+msgid "byStage"
+msgstr "الإشارات المفتوحة حسب المرحلة"
+
+msgid "cancel"
+msgstr "إلغاء"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Cancelled"
+msgstr "ملغى"
+
+msgid "cap717"
+msgstr "نسبة الأحداث التي حققت كل هدف (محقق / بتاريخ)"
+
+msgid "Capacity"
+msgstr "القدرة"
+
+msgid "capHazards"
+msgstr "الإشارات حسب الخطر"
+
+msgid "capMap"
+msgstr "الإشارات حسب الإقليم؛ النقاط: أحداث مفتوحة عالية/عالية جدًا"
+
+msgid "capMapDistrict"
+msgstr "الإشارات حسب المديرية"
+
+msgid "capMapFull"
+msgstr "نسبة تحقيق 7-1-7 حسب الإقليم"
+
+msgid "Case management"
+msgstr "إدارة الحالات"
+
+msgid "cases"
+msgstr "الحالات"
+
+msgid "Cases"
+msgstr "الحالات"
+
+msgid "Cases (population unavailable)"
+msgstr "Cases (population unavailable)"
+
+msgid "Cases by region (population unavailable)"
+msgstr "Cases by region (population unavailable)"
+
+msgid "casesByRegionNoPop"
+msgstr "Cases by region (population unavailable)"
+
+msgid "casesConfirmed"
+msgstr "تأكيدed cases"
+
+msgid "casesNoPop"
+msgstr "Cases (population unavailable)"
+
+msgid "category"
+msgstr "الفئة"
+
+msgid "Category"
+msgstr "الفئة"
+
+msgid "caTerm"
+msgstr "المدى"
+
+msgid "Change history (audit)"
+msgstr "سجل التغييرات (تدقيق)"
+
+msgid "Change in 1-day notification target met"
+msgstr "التغيّر في تحقيق هدف الإخطار خلال يوم"
+
+msgid "Change in 7-day detection target met"
+msgstr "التغيّر في تحقيق هدف الكشف خلال 7 أيام"
+
+msgid "Change in 7-day early response target met"
+msgstr "التغيّر في تحقيق هدف الاستجابة المبكرة خلال 7 أيام"
+
+msgid "checkConfig"
+msgstr "الإعدادات محفوظة"
+
+msgid "checkData"
+msgstr "بيانات مجمعة لقواعد العتبات"
+
+msgid "checkGroups"
+msgstr "أنت عضو في مجموعة إشارات"
+
+msgid "checkOus"
+msgstr "البرنامج مخصص للوحدات التنظيمية"
+
+msgid "checkProgram"
+msgstr "البرنامج مثبت"
+
+msgid "checkSmtp"
+msgstr "خادم البريد مُعدّ"
+
+msgid "Chemical"
+msgstr "كيميائي"
+
+msgid "Chemical spill or release"
+msgstr "انسكاب أو تسرب كيميائي"
+
+msgid "Choose a location"
+msgstr "اختر الموقع"
+
+msgid "Choose at least one recipient."
+msgstr "اختر مستلمًا واحدًا على الأقل."
+
+msgid "Civil protection"
+msgstr "الحماية المدنية"
+
+msgid "Clear filters"
+msgstr "مسح عوامل التصفية"
+
+msgid "Clear formatting"
+msgstr "مسح formatting"
+
+msgid "clearFilters"
+msgstr "مسح عوامل التصفية"
+
+msgid "clearFormat"
+msgstr "مسح formatting"
+
+msgid "close"
+msgstr "إغلاق"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Close - no further action"
+msgstr "إغلاق"
+
+msgid "Close historical periods automatically"
+msgstr "إغلاق الفترات التاريخية تلقائيًا"
+
+msgid "Close needs a Close decision or all mandatory actions completed."
+msgstr "يتطلب الإغلاق قرار إغلاق أو اكتمال كل الإجراءات الإلزامية."
+
+msgid "Close signal"
+msgstr "إغلاق الإشارة"
+
+msgid "closed"
+msgstr "الإغلاق"
+
+msgid "Closed"
+msgstr "الإغلاق"
+
+msgid "closeDisabled"
+msgstr "يتطلب الإغلاق قرار إغلاق أو اكتمال كل الإجراءات الإلزامية."
+
+msgid "closedN"
+msgstr "مغلقة"
+
+msgid "closedOnly"
+msgstr "المغلقة"
+
+msgid "closeHistorical"
+msgstr "إغلاق الفترات التاريخية تلقائيًا"
+
+msgid "closeReason"
+msgstr "سبب الإغلاق"
+
+msgid "Closure reason"
+msgstr "سبب الإغلاق"
+
+msgid "code"
+msgstr "الرمز"
+
+msgid "Code"
+msgstr "الرمز"
+
+msgid "Columns: {{cols}}. Existing contacts are matched by email. Sector uses codes (HUMAN, ANIMAL…) or labels."
+msgstr "الأعمدة: {{cols}}. تُطابق جهات الاتصال الحالية بالبريد. القطاع يستخدم رموزًا (HUMAN، ANIMAL…) أو تسميات."
+
+msgid "Comma-separated. Leave blank for every board of the community."
+msgstr "مفصولة بفواصل. اتركه فارغًا لكل لوحات المجتمع."
+
+msgid "Community (CBS)"
+msgstr "المجتمع"
+
+msgid "Complete the seven early response actions within 7 days: pre-position RRT, sampling kits and rapid funds."
+msgstr "أكمل إجراءات الاستجابة المبكرة السبعة خلال 7 أيام: جهّز فرق الاستجابة السريعة وأدوات أخذ العينات والتمويل السريع."
+
+msgid "completed"
+msgstr "تاريخ الإنجاز"
+
+msgid "Completed"
+msgstr "تاريخ الإنجاز"
+
+msgid "Computed risk"
+msgstr "الخطورة المحسوبة"
+
+msgid "computedRisk"
+msgstr "الخطورة المحسوبة"
+
+msgid "conclusions"
+msgstr "الاستنتاجات"
+
+msgid "Conclusions"
+msgstr "الاستنتاجات"
+
+msgid "conclusionsPlaceholder"
+msgstr "أضف استنتاجات أو استخدم «صياغة بالذكاء الاصطناعي»."
+
+msgid "confidence"
+msgstr "مستوى الثقة"
+
+msgid "Confidence"
+msgstr "مستوى الثقة"
+
+msgid "confidential"
+msgstr "حقول سرية (للمستخدمين المخولين فقط)"
+
+msgid "Confidential"
+msgstr "سري"
+
+msgid "Confidential fields (visible to cleared users only)"
+msgstr "حقول سرية (للمستخدمين المخولين فقط)"
+
+msgid "confidentiality"
+msgstr "مستوى السرية"
+
+msgid "Confidentiality level"
+msgstr "مستوى السرية"
+
+msgid "configSaved"
+msgstr "تم حفظ الإعدادات."
+
+msgid "Configuration"
+msgstr "الإعدادات"
+
+msgid "Configuration saved"
+msgstr "الإعدادات محفوظة"
+
+msgid "Configuration saved."
+msgstr "تم حفظ الإعدادات."
+
+msgid "Configure AI"
+msgstr "إعداد الذكاء الاصطناعي"
+
+msgid "configureAi"
+msgstr "إعداد الذكاء الاصطناعي"
+
+msgid "Confirmed cases"
+msgstr "تأكيدed cases"
+
+msgid "confirmRemove"
+msgstr "إزالة \"{{what}}\"? This cannot be undone."
+
+msgid "Conflict / violence"
+msgstr "نزاع / عنف"
+
+msgid "Connection"
+msgstr "الاتصال"
+
+msgid "Connector"
+msgstr "الموصل"
+
+msgid "Connector setup (HISP server)"
+msgstr "الموصل setup (HISP server)"
+
+msgid "Consider IHR notification"
+msgstr "النظر في الإخطار بموجب اللوائح الصحية الدولية"
+
+msgid "Considerations for the risk assessment"
+msgstr "اعتبارات لتقييم المخاطر"
+
+msgid "contactName"
+msgstr "الاسم"
+
+msgid "Contacts"
+msgstr "جهات الاتصال"
+
+msgid "contactsIntro"
+msgstr "مستلمون يدويون ليسوا مستخدمين في DHIS2 (وزارات أخرى، شركاء، نقاط اتصال)."
+
+msgid "contactsL"
+msgstr "جهات اتصال يدوية"
+
+msgid "context"
+msgstr "السياق"
+
+msgid "Context"
+msgstr "السياق"
+
+msgid "Coordination"
+msgstr "تنسيق"
+
+msgid "Copy env.example to .env, fill in DHIS2_URL, DHIS2_PAT and the EIOS client ID, secret and scope, then restrict it: chmod 600 .env."
+msgstr "Copy env.example to .env, fill in DHIS2_الرابط, DHIS2_PAT and the EIOS client ID, secret and scope, then restrict it: chmod 600 .env."
+
+msgid "Corrective action"
+msgstr "الإجراء التصحيحي"
+
+msgid "Corrective actions"
+msgstr "الإجراءات التصحيحية"
+
+msgid "Corrective actions completed"
+msgstr "الإجراءات التصحيحية المكتملة"
+
+msgid "correctiveAction"
+msgstr "الإجراء التصحيحي"
+
+msgid "correctiveActions"
+msgstr "الإجراءات التصحيحية"
+
+msgid "count"
+msgstr "العدد"
+
+msgid "Count"
+msgstr "العدد"
+
+msgid "Country code (for signal keys)"
+msgstr "رمز البلد"
+
+msgid "countryCode"
+msgstr "رمز البلد"
+
+msgid "Create / update connections"
+msgstr "إنشاء / update connections"
+
+msgid "Create a DHIS2 user for the connector (e.g. \"eios-connector\") with access to the Signal management program and data store, and generate a Personal Access Token for it."
+msgstr "إنشاء a DHIS2 user for the connector (e.g. \"eios-connector\") with access to the إشارة management program and data store, and generate a الشخصal Access إلىken for it."
+
+msgid "Create a new signal anyway"
+msgstr "إنشاء إشارة جديدة على أي حال"
+
+msgid "Create signal"
+msgstr "إنشاء الإشارة"
+
+msgid "createConnections"
+msgstr "إنشاء / update connections"
+
+msgid "createConnectionsAfter"
+msgstr "حفظd. Press \"إنشاء / update connections\" after saving the configuration."
+
+msgid "created"
+msgstr "تم إنشاء الإشارة {{key}}."
+
+msgid "Created"
+msgstr "إنشاءd"
+
+msgid "createdOn"
+msgstr "إنشاءd"
+
+msgid "createSignal"
+msgstr "إنشاء الإشارة"
+
+msgid "credential"
+msgstr "بيانات الاعتماد"
+
+msgid "Credential"
+msgstr "بيانات الاعتماد"
+
+msgid "credentialHelp"
+msgstr "تُحفظ بيانات الاعتماد في مسار DHIS2 فقط (وليس في إعدادات التطبيق) وتُرسل كرأس HTTP إلى المصدر."
+
+msgid "Cross-border"
+msgstr "عابر للحدود"
+
+msgid "Cross-sector confirmation"
+msgstr "قطاع آخر"
+
+msgid "crossBorder"
+msgstr "عابر للحدود"
+
+msgid "csvEmpty"
+msgstr "الملف لا يحتوي على صفوف."
+
+msgid "csvHelp"
+msgstr "الأعمدة: {{cols}}. تُطابق جهات الاتصال الحالية بالبريد. القطاع يستخدم رموزًا (HUMAN، ANIMAL…) أو تسميات."
+
+msgid "csvImported"
+msgstr "استيرادed: {{a}} added, {{u}} updated, {{s}} skipped (invalid email). Press حفظ to keep."
+
+msgid "csvNeedCols"
+msgstr "يحتاج ملف CSV إلى العمودين «name» و«email» على الأقل."
+
+msgid "csvTemplate"
+msgstr "تنزيل a CSV template"
+
+msgid "Current stage clock"
+msgstr "مهلة المرحلة الحالية"
+
+msgid "Dashboard"
+msgstr "لوحة المعلومات"
+
+msgid "dashTitle"
+msgstr "لوحة الإشارات"
+
+msgid "Data check (IBS)"
+msgstr "تدقيق البيانات"
+
+msgid "Data complete"
+msgstr "البيانات مكتملة"
+
+msgid "Data element"
+msgstr "عنصر البيانات"
+
+msgid "Data entry error"
+msgstr "خطأ في البيانات"
+
+msgid "data error"
+msgstr "خطأ في البيانات"
+
+msgid "Data error"
+msgstr "خطأ بيانات"
+
+msgid "Data error (IBS)"
+msgstr "خطأ بيانات"
+
+msgid "Data refreshed."
+msgstr "تم تحديث البيانات."
+
+msgid "dataComplete"
+msgstr "البيانات مكتملة"
+
+msgid "dataElement"
+msgstr "عنصر البيانات"
+
+msgid "dataIncomplete"
+msgstr "غير مكتمل 7-1-7 data"
+
+msgid "date"
+msgstr "التاريخ"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Date detected by source"
+msgstr "تاريخ الكشف من المصدر"
+
+msgid "Date done"
+msgstr "تاريخ الإنجاز"
+
+msgid "Date in the future ({{n}})"
+msgstr "التاريخ in the future ({{n}})"
+
+msgid "Date of last onset"
+msgstr "التاريخ of last onset"
+
+msgid "Date of onset"
+msgstr "تاريخ البدء"
+
+msgid "Date received"
+msgstr "تاريخ الاستلام"
+
+msgid "Date source"
+msgstr "التاريخ source"
+
+msgid "Date the event was first recorded by any source or system."
+msgstr "التاريخ the event was first recorded by any source or system."
+
+msgid "dated before notification"
+msgstr "بتاريخ قبل الإخطار"
+
+msgid "dateDone"
+msgstr "تاريخ الإنجاز"
+
+msgid "dateRange"
+msgstr "تاريخ الاستلام"
+
+msgid "dateSource"
+msgstr "التاريخ source"
+
+msgid "dateSourceHint"
+msgstr "مثل: نموذج التحقيق في الحالات، قائمة خطية، بلاغ مجتمعي"
+
+msgid "day"
+msgstr "يوم"
+
+msgid "days"
+msgstr "أيام"
+
+msgid "Days from notification"
+msgstr "أيام from notification"
+
+msgid "Days open"
+msgstr "أيام مفتوحة"
+
+msgid "Days since notification"
+msgstr "أيام منذ الإخطار"
+
+msgid "daysApart"
+msgstr "{{n}} يوم/أيام فرقًا"
+
+msgid "daysFromNotif"
+msgstr "أيام from notification"
+
+msgid "daysOpen"
+msgstr "أيام مفتوحة"
+
+msgid "daysSinceNotif"
+msgstr "أيام منذ الإخطار"
+
+msgid "deaths"
+msgstr "الوفيات"
+
+msgid "Deaths"
+msgstr "الوفيات"
+
+msgid "Decided risk"
+msgstr "الخطورة المعتمدة"
+
+msgid "decidedRisk"
+msgstr "الخطورة المعتمدة"
+
+msgid "decision"
+msgstr "القرار"
+
+msgid "Decision"
+msgstr "القرار"
+
+msgid "Decontamination"
+msgstr "إزالة التلوث"
+
+msgid "Default language"
+msgstr "اللغة الافتراضية"
+
+msgid "Default lead sector per hazard group"
+msgstr "القطاع الرائد حسب فئة الخطر"
+
+msgid "Default monitoring review (days) by risk"
+msgstr "مراجعة المتابعة الافتراضية (أيام)"
+
+msgid "defaultLang"
+msgstr "اللغة الافتراضية"
+
+msgid "defaultLeadSector"
+msgstr "القطاع الرائد حسب فئة الخطر"
+
+msgid "Defaults from dataset"
+msgstr "القيم الافتراضية من مجموعة البيانات"
+
+msgid "Deferred"
+msgstr "Deferred"
+
+msgid "Dengue / arboviral fever"
+msgstr "ضنك / حمى فيروسية منقولة"
+
+msgid "description"
+msgstr "الوصف"
+
+msgid "Description"
+msgstr "الوصف"
+
+msgid "Detect 7 d"
+msgstr "الكشف 7 أيام"
+
+msgid "detect7"
+msgstr "الكشف 7 أيام"
+
+msgid "detected"
+msgstr "الكشف"
+
+msgid "Detected"
+msgstr "الكشف"
+
+msgid "Detected from"
+msgstr "الكشف من"
+
+msgid "Detected to"
+msgstr "الكشف إلى"
+
+msgid "detectedFrom"
+msgstr "الكشف من"
+
+msgid "detectedTo"
+msgstr "الكشف إلى"
+
+msgid "detection"
+msgstr "تاريخ الكشف من المصدر"
+
+msgid "Detection"
+msgstr "الكشف"
+
+msgid "Detection → notification (hours)"
+msgstr "الكشف ← الإخطار (ساعات)"
+
+msgid "Detection ≤ 7 days"
+msgstr "الكشف ≤ 7 أيام"
+
+msgid "Detection ≤ 7 days: {{d}}% · notification ≤ 1 day: {{no}}% · early response ≤ 7 days: {{r}}%."
+msgstr "الكشف ≤ 7 أيام: {{d}}% · الإخطار ≤ يوم: {{no}}% · الاستجابة ≤ 7 أيام: {{r}}%."
+
+msgid "Detection date is before emergence"
+msgstr "الكشف date is before emergence"
+
+msgid "Detection met"
+msgstr "تحقيق الكشف"
+
+msgid "Detection method"
+msgstr "طريقة الكشف"
+
+msgid "Detection narrative"
+msgstr "الكشف narrative"
+
+msgid "detection7"
+msgstr "الكشف ≤ 7 أيام"
+
+msgid "detectionHint"
+msgstr "التاريخ the event was first recorded by any source or system."
+
+msgid "detectionMet"
+msgstr "تحقيق الكشف"
+
+msgid "detectionNarr"
+msgstr "الكشف narrative"
+
+msgid "direct"
+msgstr "مباشر"
+
+msgid "disabledWhy"
+msgstr "غير متاح: {{why}}"
+
+msgid "disc1"
+msgstr "أي المعالم تحققت أو فاتت، ولماذا؟"
+
+msgid "disc2"
+msgstr "أي المعوقات أخّرت العمل، وأي الممكّنات ساعدت؟"
+
+msgid "disc3"
+msgstr "ما الإجراءات التصحيحية اللازمة، ومن يقودها ومتى؟"
+
+msgid "disc4"
+msgstr "ما الإجراءات طويلة الأجل التي تحتاج تخطيطًا أو تمويلًا؟"
+
+msgid "Discard reason"
+msgstr "سبب الاستبعاد"
+
+msgid "Discard the changes you typed?"
+msgstr "هل تريد تجاهل التغييرات؟"
+
+msgid "discardChanges"
+msgstr "هل تريد تجاهل التغييرات؟"
+
+msgid "Discarded"
+msgstr "مستبعدة"
+
+msgid "Discarded / duplicate"
+msgstr "المستبعدة / المكررة"
+
+msgid "discardReason"
+msgstr "سبب الاستبعاد"
+
+msgid "discussion"
+msgstr "نقاط النقاش"
+
+msgid "Discussion points"
+msgstr "نقاط النقاش"
+
+msgid "Display time zone"
+msgstr "المنطقة الزمنية للعرض"
+
+msgid "displayTz"
+msgstr "المنطقة الزمنية للعرض"
+
+msgid "district"
+msgstr "المديرية"
+
+msgid "District"
+msgstr "المديرية"
+
+msgid "doAddAction"
+msgstr "إضافة إجراء"
+
+msgid "doAssess"
+msgstr "تقييم المخاطر"
+
+msgid "doAssign"
+msgstr "إعادة الإسناد"
+
+msgid "doClose"
+msgstr "إغلاق الإشارة"
+
+msgid "doLink"
+msgstr "ربط إشارة"
+
+msgid "domain"
+msgstr "المجال"
+
+msgid "Domain"
+msgstr "المجال"
+
+msgid "doNotify"
+msgstr "إرسال إشعار"
+
+msgid "doQuickQira"
+msgstr "QIRA سريع (قبل التحقق)"
+
+msgid "doReassess"
+msgstr "إعادة التقييم"
+
+msgid "doReopen"
+msgstr "إعادة الفتح"
+
+msgid "doTriage"
+msgstr "فرز الإشارة"
+
+msgid "doVerify"
+msgstr "التحقق من الإشارة"
+
+msgid "Download a CSV template"
+msgstr "تنزيل a CSV template"
+
+msgid "Download the connector and unpack it on the HISP server (needs Node.js 18 or later):"
+msgstr "تنزيل the connector and unpack it on the HISP server (needs لاde.js 18 or later):"
+
+msgid "Draft with AI"
+msgstr "صياغة بالذكاء الاصطناعي"
+
+msgid "Driven by: {{d}}"
+msgstr "العوامل الحاسمة: {{d}}"
+
+msgid "drivenBy"
+msgstr "العوامل الحاسمة: {{d}}"
+
+msgid "Drought / food insecurity"
+msgstr "جفاف / انعدام الأمن الغذائي"
+
+msgid "due"
+msgstr "الموعد"
+
+msgid "Due"
+msgstr "الموعد"
+
+msgid "dueDate"
+msgstr "تاريخ المتابعة"
+
+msgid "dupAttach"
+msgstr "إضافة كمصدر إلى {{key}}"
+
+msgid "dupCreate"
+msgstr "إنشاء إشارة جديدة على أي حال"
+
+msgid "dupDays"
+msgstr "نافذة التكرار (أيام)"
+
+msgid "dupIntro"
+msgstr "هذه الإشارات المفتوحة متشابهة (نفس الخطر والمنطقة والتواريخ). ماذا تريد أن تفعل؟"
+
+msgid "dupLevel"
+msgstr "منطقة التكرار: نفس الوحدة على المستوى"
+
+msgid "Duplicate"
+msgstr "مكررة"
+
+msgid "Duplicate area: same org unit at level"
+msgstr "منطقة التكرار: نفس الوحدة على المستوى"
+
+msgid "Duplicate of"
+msgstr "تكرار لـ"
+
+msgid "Duplicate of (signal key)"
+msgstr "تكرار لـ (رمز الإشارة)"
+
+msgid "Duplicate signal"
+msgstr "مكرر"
+
+msgid "Duplicate window (days)"
+msgstr "نافذة التكرار (أيام)"
+
+msgid "duplicateOf"
+msgstr "تكرار لـ (رمز الإشارة)"
+
+msgid "dupNone"
+msgstr "لا توجد إشارات مشابهة."
+
+msgid "dupText"
+msgstr "مقارنة النص أيضًا"
+
+msgid "dupTitle"
+msgstr "تم العثور على تكرارات محتملة"
+
+msgid "e.g. case investigation form, line list, community report"
+msgstr "مثل: نموذج التحقيق في الحالات، قائمة خطية، بلاغ مجتمعي"
+
+msgid "Each run re-reads this period before the last run to catch late pins; duplicates are skipped."
+msgstr "يعيد كل تشغيل قراءة هذه الفترة قبل آخر تشغيل لالتقاط التثبيتات المتأخرة؛ تُتخطى المكررات."
+
+msgid "earBottlenecks"
+msgstr "مراجعة: العوائق"
+
+msgid "Early action"
+msgstr "إجراء مبكر"
+
+msgid "Early action review"
+msgstr "مراجعة الإجراءات المبكرة"
+
+msgid "Early action review and event status"
+msgstr "إجراء مبكر review and event status"
+
+msgid "Early action review held"
+msgstr "إجراء مبكر review held"
+
+msgid "Early action review: bottlenecks"
+msgstr "مراجعة: العوائق"
+
+msgid "Early action review: what went well"
+msgstr "مراجعة: ما الذي نجح"
+
+msgid "Early actions"
+msgstr "الإجراءات المبكرة"
+
+msgid "Early response"
+msgstr "Early response"
+
+msgid "Early response ≤ 7 days"
+msgstr "الاستجابة المبكرة ≤ 7 أيام"
+
+msgid "Early response action {{n}} dated before notification"
+msgstr "إجراء الاستجابة المبكرة {{n}} بتاريخ قبل الإخطار"
+
+msgid "Early response actions not yet done: {{list}}. Record them as they happen (or Not applicable with a reason)."
+msgstr "Early response actions not yet done: {{list}}. Record them as they happen (or لاt applicable with a reason)."
+
+msgid "Early response completed"
+msgstr "اكتمال الاستجابة المبكرة"
+
+msgid "Early response narrative: how were the action dates determined?"
+msgstr "سرد الاستجابة المبكرة: كيف حُددت تواريخ الإجراءات؟"
+
+msgid "Earthquake"
+msgstr "زلزال"
+
+msgid "earTitle"
+msgstr "مراجعة الإجراءات المبكرة"
+
+msgid "earWell"
+msgstr "مراجعة: ما الذي نجح"
+
+msgid "edit"
+msgstr "تعديل"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Edit as JSON"
+msgstr "تعديل JSON"
+
+msgid "Edit milestones"
+msgstr "تعديل milestones"
+
+msgid "editEras"
+msgstr "تحديث early response actions"
+
+msgid "editJson"
+msgstr "تعديل JSON"
+
+msgid "editMilestones"
+msgstr "تعديل milestones"
+
+msgid "EIOS"
+msgstr "EIOS"
+
+msgid "EIOS (pinned article)"
+msgstr "EIOS (مقال مثبت)"
+
+msgid "EIOS boards"
+msgstr "لوحات EIOS"
+
+msgid "EIOS community"
+msgstr "مجتمع EIOS"
+
+msgid "EIOS duplicates"
+msgstr "مكررات EIOS"
+
+msgid "EIOS environment"
+msgstr "بيئة EIOS"
+
+msgid "EIOS import settings"
+msgstr "إعدادات استيراد EIOS"
+
+msgid "EIOS import status"
+msgstr "حالة استيراد EIOS"
+
+msgid "eiosAllBoards"
+msgstr "الكل pinned boards"
+
+msgid "eiosBoards"
+msgstr "معرّفات اللوحات (اختياري)"
+
+msgid "eiosBoardsHint"
+msgstr "مفصولة بفواصل. اتركه فارغًا لكل لوحات المجتمع."
+
+msgid "eiosBoardsPinned"
+msgstr "لوحات EIOS"
+
+msgid "eiosCommunity"
+msgstr "مجتمع EIOS"
+
+msgid "eiosCommunityHint"
+msgstr "تُستورد فقط المقالات المثبتة على لوحات هذا المجتمع (مثل egypt_16)."
+
+msgid "eiosConnector"
+msgstr "الموصل"
+
+msgid "eiosCreated"
+msgstr "إشارات جديدة"
+
+msgid "eiosDedupNote"
+msgstr "لا double registration: each signal stores \"EIOS-<article ID>\" in the خارجي ID attribute, which DHIS2 keeps unique. An article is never imported twice, even if two runs overlap."
+
+msgid "eiosDefaultHazard"
+msgstr "الخطر when not recognised"
+
+msgid "eiosDisabled"
+msgstr "استيراد disabled"
+
+msgid "eiosDupEios"
+msgstr "مكررات EIOS"
+
+msgid "eiosEnable"
+msgstr "استيراد pinned EIOS articles as signals"
+
+msgid "eiosEnv"
+msgstr "بيئة EIOS"
+
+msgid "eiosExisting"
+msgstr "مستوردة مسبقًا"
+
+msgid "eiosFailed"
+msgstr "فشل"
+
+msgid "eiosFetched"
+msgstr "المثبتات المقروءة"
+
+msgid "eiosHazardHint"
+msgstr "يُخمَّن الخطر من فئات EIOS والعنوان؛ يمكن تصحيحه في الفرز."
+
+msgid "eiosImportedTotal"
+msgstr "إشارات imported"
+
+msgid "eiosInstallHint"
+msgstr "ثبّت الموصل على خادم HISP (الخطوات أدناه)."
+
+msgid "eiosInterval"
+msgstr "تحديث frequency"
+
+msgid "eiosIntervalHint"
+msgstr "مدى تكرار استيراد المقالات المثبتة الجديدة."
+
+msgid "eiosLastOk"
+msgstr "آخر تشغيل ناجح"
+
+msgid "eiosLastRun"
+msgstr "آخر تشغيل"
+
+msgid "eiosLastSeen"
+msgstr "آخر ظهور"
+
+msgid "eiosLookback"
+msgstr "الاستيراد الأول: أيام للخلف"
+
+msgid "eiosLookbackHint"
+msgstr "في التشغيل الأول فقط."
+
+msgid "eiosManualOnly"
+msgstr "يدوي only (Sync now)"
+
+msgid "eiosMaxPerRun"
+msgstr "الحد الأقصى للإشارات الجديدة لكل تشغيل"
+
+msgid "eiosNeverSeen"
+msgstr "لاt installed yet"
+
+msgid "eiosNextRun"
+msgstr "التالي scheduled run"
+
+msgid "eiosNoRuns"
+msgstr "لا import has run yet."
+
+msgid "eiosNotSeen"
+msgstr "لاt seen recently"
+
+msgid "eiosOnline"
+msgstr "متصل"
+
+msgid "eiosOrgUnit"
+msgstr "الوحدة التنظيمية للإشارات المستوردة"
+
+msgid "eiosOrgUnitHint"
+msgstr "فارغ = المستوى الوطني."
+
+msgid "eiosOtherCommunity"
+msgstr "مجتمع آخر"
+
+msgid "eiosOverlap"
+msgstr "نافذة إعادة الفحص (ساعات)"
+
+msgid "eiosOverlapHint"
+msgstr "يعيد كل تشغيل قراءة هذه الفترة قبل آخر تشغيل لالتقاط التثبيتات المتأخرة؛ تُتخطى المكررات."
+
+msgid "eiosPause"
+msgstr "إيقاف الاستيراد مؤقتًا"
+
+msgid "eiosPaused"
+msgstr "متوقف مؤقتًا"
+
+msgid "eiosPinnedAt"
+msgstr "مُثبَّت في EIOS"
+
+msgid "eiosProduction"
+msgstr "الإنتاج"
+
+msgid "eiosRunAt"
+msgstr "تشغيل"
+
+msgid "eiosRunning"
+msgstr "استيراد running"
+
+msgid "eiosRuns"
+msgstr "تشغيلات"
+
+msgid "eiosSandbox"
+msgstr "بيئة تجريبية (اختبار)"
+
+msgid "eiosSecretNote"
+msgstr "يبقى سر عميل EIOS ورمز DHIS2 في ملف .env على الخادم. لا يُحفظان في DHIS2 ولا يُعرضان في التطبيق."
+
+msgid "eiosSettings"
+msgstr "إعدادات استيراد EIOS"
+
+msgid "eiosSettingsHelp"
+msgstr "حفظd in DHIS2 and read by the connector at its next check. Press حفظ at the top after changing."
+
+msgid "eiosSetup"
+msgstr "الموصل setup (HISP server)"
+
+msgid "eiosSkipDup"
+msgstr "تخطِّي المقالات التي يعلّمها EIOS كمكررات لمقال مستورد مسبقًا"
+
+msgid "eiosStatus"
+msgstr "حالة استيراد EIOS"
+
+msgid "eiosStatusHelp"
+msgstr "يستورد الموصل على خادم HISP المقالات المثبتة. يتحقق كل دقيقة ويستورد عند مرور الفاصل أدناه أو عند الضغط على «مزامنة الآن»."
+
+msgid "eiosStep1"
+msgstr "إنشاء a DHIS2 user for the connector (e.g. \"eios-connector\") with access to the إشارة management program and data store, and generate a الشخصal Access إلىken for it."
+
+msgid "eiosStep2"
+msgstr "تنزيل the connector and unpack it on the HISP server (needs لاde.js 18 or later):"
+
+msgid "eiosStep3"
+msgstr "Copy env.example to .env, fill in DHIS2_الرابط, DHIS2_PAT and the EIOS client ID, secret and scope, then restrict it: chmod 600 .env."
+
+msgid "eiosStep4"
+msgstr "اختبار the credentials, then preview what would be imported:"
+
+msgid "eiosStep5"
+msgstr "جدولّه كل دقيقة (cron أو مؤقت systemd). التكرار أعلاه يحدد متى يستورد فعليًا:"
+
+msgid "eiosSyncNow"
+msgstr "مزامنة الآن"
+
+msgid "eiosSyncQueued"
+msgstr "طُلبت المزامنة: سيعمل الموصل خلال دقيقة."
+
+msgid "eiosSyncRequested"
+msgstr "طُلبت المزامنة"
+
+msgid "eiosTrigger"
+msgstr "المشغّل"
+
+msgid "eiosViewImported"
+msgstr "عرض imported signals"
+
+msgid "eiosWhy_forced"
+msgstr "يدوي (server)"
+
+msgid "eiosWhy_requested"
+msgstr "مزامنة الآن"
+
+msgid "eiosWhy_schedule"
+msgstr "الجدول"
+
+msgid "elapsed"
+msgstr "المنقضي"
+
+msgid "Elapsed"
+msgstr "المنقضي"
+
+msgid "email"
+msgstr "البريد الإلكتروني"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "Email footer"
+msgstr "تذييل البريد"
+
+msgid "Email not sent: {{e}}"
+msgstr "لم يُرسل البريد: {{e}}"
+
+msgid "Email server (SMTP) is not configured in DHIS2 System Settings, so emails cannot be sent yet."
+msgstr "خادم البريد (SMTP) غير مُعدّ في إعدادات DHIS2."
+
+msgid "Email server configured"
+msgstr "خادم البريد مُعدّ"
+
+msgid "Email templates"
+msgstr "قوالب البريد"
+
+msgid "emailFooter"
+msgstr "تذييل البريد"
+
+msgid "emailTest"
+msgstr "إرسال بريد تجريبي"
+
+msgid "emailTo"
+msgstr "إرسال إلى"
+
+msgid "emergence"
+msgstr "الظهور (البدء)"
+
+msgid "Emergence (onset)"
+msgstr "الظهور (البدء)"
+
+msgid "Emergence → detection (days)"
+msgstr "الظهور ← الكشف (أيام)"
+
+msgid "Emergence narrative: how was the date determined?"
+msgstr "الظهور narrative: how was the date determined?"
+
+msgid "emergenceHint"
+msgstr "لاn-endemic: symptom onset of index case. النهايةemic: date incidence rose above the threshold. Other events: date the threat met reportable-event criteria."
+
+msgid "emergenceNarr"
+msgstr "الظهور narrative: how was the date determined?"
+
+msgid "Enable AI features"
+msgstr "تفعيل ميزات الذكاء الاصطناعي"
+
+msgid "enabled"
+msgstr "مفعّل"
+
+msgid "Enabled"
+msgstr "مفعّل"
+
+msgid "enabler"
+msgstr "ممكّن"
+
+msgid "Enabler"
+msgstr "ممكّن"
+
+msgid "Enabler categories"
+msgstr "ممكّن categories"
+
+msgid "Enabler description"
+msgstr "ممكّن description"
+
+msgid "Enabler report table"
+msgstr "ممكّن report table"
+
+msgid "enablerCategories"
+msgstr "ممكّن categories"
+
+msgid "enablerDescription"
+msgstr "ممكّن description"
+
+msgid "enablers"
+msgstr "الممكّنات"
+
+msgid "Enablers"
+msgstr "الممكّنات"
+
+msgid "enablerTable"
+msgstr "ممكّن report table"
+
+msgid "endBeforeStart"
+msgstr "تاريخ الانتهاء يسبق تاريخ البدء."
+
+msgid "Endpoint URL"
+msgstr "النهايةpoint الرابط"
+
+msgid "enrichBlockedConfidential"
+msgstr "This signal is restricted or confidential: enrichment is disabled (can be allowed in الإعدادات › AI)."
+
+msgid "enrichDone"
+msgstr "تم حفظ الإثراء على الإشارة."
+
+msgid "enrichIntro"
+msgstr "بحثes PubMed, WHO Disease Outbreak News, WHO regional feeds, ECDC, outbreak news and media for this hazard and area, then (optionally) asks the AI model what is relevant. Results are stored on the signal. AI output must be verified before use."
+
+msgid "enrichment"
+msgstr "الإثراء"
+
+msgid "Enrichment"
+msgstr "الإثراء"
+
+msgid "Enrichment saved on the signal."
+msgstr "تم حفظ الإثراء على الإشارة."
+
+msgid "enrichNeverShared"
+msgstr "لا يُشارك أبدًا: اسم المبلّغ، الهاتف، المنظمة، نص البلاغ الأصلي وأي شيء مُعلَّم كسري."
+
+msgid "enrichNone"
+msgstr "لا enrichment yet."
+
+msgid "enrichNoResults"
+msgstr "لا matching results."
+
+msgid "enrichResults"
+msgstr "النتائج"
+
+msgid "enrichRun"
+msgstr "بحث sources and summarise with AI"
+
+msgid "enrichSearchOnly"
+msgstr "بحث sources only"
+
+msgid "enrichShared"
+msgstr "ما يُشارك مع المصادر الخارجية ونموذج الذكاء الاصطناعي"
+
+msgid "enrichSources"
+msgstr "المصدرs"
+
+msgid "Ensure notification within 24 hours: clarify reporting lines and use the app as the notification channel."
+msgstr "اضمن الإخطار خلال 24 ساعة: وضّح خطوط الإبلاغ واستخدم التطبيق كقناة إخطار."
+
+msgid "Enter the date each action was completed. Select Not applicable (with a reason) when the action does not apply to this event."
+msgstr "Enter the date each action was completed. اختر لاt applicable (with a reason) when the action does not apply to this event."
+
+msgid "Environment"
+msgstr "البيئة"
+
+msgid "Environment services"
+msgstr "خدمات البيئة"
+
+msgid "eraFormHelp"
+msgstr "Enter the date each action was completed. اختر لاt applicable (with a reason) when the action does not apply to this event."
+
+msgid "eraHelp"
+msgstr "The early response completion date is the latest date among the applicable actions. إجراءات are also set automatically: ERA2 when the risk assessment is saved, and the matching action when an operational action is completed."
+
+msgid "erasAllDone"
+msgstr "الكل applicable early response actions are completed."
+
+msgid "erasIncomplete"
+msgstr "Early response actions not yet done: {{list}}. Record them as they happen (or لاt applicable with a reason)."
+
+msgid "eraTitle"
+msgstr "إجراءات الاستجابة المبكرة السبعة"
+
+msgid "Escalate the {{n}} overdue corrective action(s) to responsible institutions."
+msgstr "صعّد {{n}} إجراءً تصحيحيًا متأخرًا إلى الجهات المسؤولة."
+
+msgid "Evacuation / shelter"
+msgstr "إخلاء / إيواء"
+
+msgid "Event controlled"
+msgstr "تمت السيطرة"
+
+msgid "Event duration"
+msgstr "حدث duration"
+
+msgid "Event end date"
+msgstr "حدث end date"
+
+msgid "Event risk assessment register"
+msgstr "سجل تقييم مخاطر الأحداث"
+
+msgid "Event status"
+msgstr "حالة الحدث"
+
+msgid "Event timeliness (days)"
+msgstr "جدول الأحداث"
+
+msgid "Event-based"
+msgstr "الترصد القائم على الأحداث"
+
+msgid "eventDuration"
+msgstr "حدث duration"
+
+msgid "eventEnd"
+msgstr "حدث end date"
+
+msgid "Events"
+msgstr "الأحداث"
+
+msgid "Events included"
+msgstr "الأحداث المشمولة"
+
+msgid "Events meeting target"
+msgstr "أحداث حققت الهدف"
+
+msgid "Events meeting the full 7-1-7 target"
+msgstr "تحقيق هدف 7-1-7 الكامل"
+
+msgid "Events with an early action review"
+msgstr "أحداث with an early action review"
+
+msgid "Events with an early action review meeting or presentation"
+msgstr "مراجعات الإجراءات المبكرة المنجزة"
+
+msgid "Events with complete 7-1-7 data"
+msgstr "أحداث with complete 7-1-7 data"
+
+msgid "eventsIncluded"
+msgstr "الأحداث المشمولة"
+
+msgid "eventsMeeting"
+msgstr "أحداث حققت الهدف"
+
+msgid "eventsN"
+msgstr "الأحداث"
+
+msgid "eventStatus"
+msgstr "حالة الحدث"
+
+msgid "eventsWith717"
+msgstr "أحداث with complete 7-1-7 data"
+
+msgid "eventsWithReview"
+msgstr "أحداث with an early action review"
+
+msgid "eventTable"
+msgstr "جدول الأحداث"
+
+msgid "EWAR weekly bulletin (draft)"
+msgstr "نشرة EWAR الأسبوعية (مسودة)"
+
+msgid "excludesHistorical"
+msgstr "استُبعدت الإشارات التاريخية."
+
+msgid "execTitle"
+msgstr "الملخص التنفيذي لإدارة الإشارات"
+
+msgid "Executive report"
+msgstr "التقرير التنفيذي"
+
+msgid "export"
+msgstr "تصدير CSV"
+
+msgid "Export CSV"
+msgstr "تصدير CSV"
+
+msgid "exportBottlenecks"
+msgstr "معوقات"
+
+msgid "exportCorrective"
+msgstr "إجراءات تصحيحية"
+
+msgid "exportCsv"
+msgstr "تصدير CSV"
+
+msgid "exportEnablers"
+msgstr "ممكّنات"
+
+msgid "exportEvents"
+msgstr "أحداث"
+
+msgid "Exposure"
+msgstr "التعرض"
+
+msgid "External ID"
+msgstr "خارجي ID"
+
+msgid "externalId"
+msgstr "خارجي ID"
+
+msgid "extraEmails"
+msgstr "عناوين بريد أخرى (مفصولة بفواصل)"
+
+msgid "Extreme heat"
+msgstr "حرارة شديدة"
+
+msgid "Failed"
+msgstr "فشل"
+
+msgid "Fairly reliable"
+msgstr "موثوق نسبيًا"
+
+msgid "False alarm (late finding)"
+msgstr "إنذار كاذب"
+
+msgid "Field visit"
+msgstr "زيارة ميدانية"
+
+msgid "filters"
+msgstr "عوامل التصفية"
+
+msgid "Filters"
+msgstr "عوامل التصفية"
+
+msgid "Filters: {{f}}"
+msgstr "عوامل التصفية: {{f}}"
+
+msgid "filtersApplied"
+msgstr "عوامل التصفية: {{f}}"
+
+msgid "Final classification"
+msgstr "التصنيف النهائي"
+
+msgid "finalClass"
+msgstr "التصنيف النهائي"
+
+msgid "Fire / explosion"
+msgstr "حريق / انفجار"
+
+msgid "First import: days back"
+msgstr "الاستيراد الأول: أيام للخلف"
+
+msgid "fix"
+msgstr "إصلاح"
+
+msgid "Fix"
+msgstr "إصلاح"
+
+msgid "Flood / heavy rain"
+msgstr "فيضان / أمطار غزيرة"
+
+msgid "Follow up the {{n}} open event(s) with early response actions outstanding beyond 7 days."
+msgstr "تابع {{n}} حدثًا مفتوحًا بإجراءات استجابة مبكرة متأخرة أكثر من 7 أيام."
+
+msgid "Follow-up due date"
+msgstr "تاريخ المتابعة"
+
+msgid "Food recall"
+msgstr "سحب الأغذية"
+
+msgid "Food safety / agriculture"
+msgstr "سلامة الغذاء / الزراعة"
+
+msgid "Food-borne illness outbreak"
+msgstr "فاشية مرض منقول بالغذاء"
+
+msgid "For threshold signals, check: is it a data-entry error? Is the reporting site correct? Is the value consistent with previous weeks?"
+msgstr "لإشارات العتبة: هل هو خطأ إدخال؟ هل الموقع صحيح؟ هل القيمة متسقة مع الأسابيع السابقة؟"
+
+msgid "from"
+msgstr "من"
+
+msgid "From"
+msgstr "من"
+
+msgid "Full 7-1-7"
+msgstr "7-1-7 كاملًا"
+
+msgid "Full 7-1-7 %"
+msgstr "% تحقيق 7-1-7"
+
+msgid "Full 7-1-7 met by hazard group"
+msgstr "تحقيق 7-1-7 الكامل حسب فئة الخطر"
+
+msgid "full717"
+msgstr "7-1-7 كاملًا"
+
+msgid "fullByHazardGroup"
+msgstr "تحقيق 7-1-7 الكامل حسب فئة الخطر"
+
+msgid "General"
+msgstr "عام"
+
+msgid "generated"
+msgstr "تم توليده"
+
+msgid "geoDistribution"
+msgstr "التوزيع الجغرافي"
+
+msgid "Geographic distribution"
+msgstr "التوزيع الجغرافي"
+
+msgid "Give the onset date or the date the source detected it (at least one)."
+msgstr "أدخل تاريخ البدء أو تاريخ الكشف من المصدر (واحد على الأقل)."
+
+msgid "granularity"
+msgstr "الاتجاه حسب"
+
+msgid "Green: target met · red: not met · amber: not done · grey: not applicable. ERA cells show days from notification."
+msgstr "أخضر = محقق · أحمر = غير محقق · أصفر = غير منجز · رمادي = غير منطبق"
+
+msgid "gridLegendTxt"
+msgstr "أخضر = محقق · أحمر = غير محقق · أصفر = غير منجز · رمادي = غير منطبق"
+
+msgid "group"
+msgstr "الفئة"
+
+msgid "Group"
+msgstr "الفئة"
+
+msgid "Guiding questions"
+msgstr "أسئلة إرشادية"
+
+msgid "guidingQuestions"
+msgstr "أسئلة إرشادية"
+
+msgid "h"
+msgstr "س"
+
+msgid "hazard"
+msgstr "الخطر"
+
+msgid "Hazard"
+msgstr "الخطر"
+
+msgid "Hazard choropleth"
+msgstr "Hazard choropleth"
+
+msgid "Hazard count"
+msgstr "Hazard count"
+
+msgid "Hazard group"
+msgstr "فئة الخطر"
+
+msgid "Hazard when not recognised"
+msgstr "الخطر when not recognised"
+
+msgid "hazardChoropleth"
+msgstr "Hazard choropleth"
+
+msgid "hazardCount"
+msgstr "Hazard count"
+
+msgid "hazardGroup"
+msgstr "فئة الخطر"
+
+msgid "Hazards"
+msgstr "الأخطار"
+
+msgid "Hazards & sectors"
+msgstr "المخاطر والقطاعات"
+
+msgid "hazardsTitle"
+msgstr "الأخطار"
+
+msgid "Header name"
+msgstr "الترويسة name"
+
+msgid "Header value"
+msgstr "الترويسة value"
+
+msgid "headerName"
+msgstr "الترويسة name"
+
+msgid "headerValue"
+msgstr "الترويسة value"
+
+msgid "heading"
+msgstr "عنوان"
+
+msgid "Heading"
+msgstr "عنوان"
+
+msgid "Health facility"
+msgstr "مرفق صحي"
+
+msgid "High"
+msgstr "عالية"
+
+msgid "High risk"
+msgstr "خطورة عالية"
+
+msgid "highRisk"
+msgstr "خطورة عالية"
+
+msgid "highRiskOpen"
+msgstr "مفتوحة بخطورة عالية / عالية جدًا"
+
+msgid "historical"
+msgstr "تاريخية"
+
+msgid "Historical"
+msgstr "تاريخية"
+
+msgid "Historical (back-filled) signals excluded."
+msgstr "استُبعدت الإشارات التاريخية."
+
+msgid "Historical signal"
+msgstr "تاريخية"
+
+msgid "Historical window (weeks): older threshold periods are marked historical"
+msgstr "النافذة التاريخية (أسابيع)"
+
+msgid "historicalWeeks"
+msgstr "النافذة التاريخية (أسابيع)"
+
+msgid "History"
+msgstr "السجل"
+
+msgid "Hold early action reviews for more events to learn from each response."
+msgstr "أجرِ مراجعات للإجراءات المبكرة لعدد أكبر من الأحداث للتعلم من كل استجابة."
+
+msgid "Hotline / call centre"
+msgstr "الخط الساخن"
+
+msgid "hours"
+msgstr "س"
+
+msgid "How often new pinned articles are imported."
+msgstr "مدى تكرار استيراد المقالات المثبتة الجديدة."
+
+msgid "HTML source"
+msgstr "مصدر HTML"
+
+msgid "htmlSource"
+msgstr "مصدر HTML"
+
+msgid "Human health"
+msgstr "صحة الإنسان"
+
+msgid "IBS threshold rule"
+msgstr "قاعدة عتبة"
+
+msgid "ibsIntro"
+msgstr "تعمل القواعد على البيانات الأسبوعية المجمعة. إشارة واحدة لكل قاعدة ووحدة وأسبوع."
+
+msgid "ibsTrigger"
+msgstr "تجاوز العتبة"
+
+msgid "ihr"
+msgstr "النظر في الإخطار بموجب اللوائح الصحية الدولية"
+
+msgid "Image address (https://…)"
+msgstr "عنوان الصورة (https://…)"
+
+msgid "Image from URL"
+msgstr "Image from الرابط"
+
+msgid "Image larger than 5 MB."
+msgstr "الصورة أكبر من 5 ميغابايت."
+
+msgid "imageEmbeddedNote"
+msgstr "The image is embedded in the message. Some email services (e.g. Gmail) block embedded images: an image link (الرابط) is more reliable."
+
+msgid "imageTooLarge"
+msgstr "الصورة أكبر من 5 ميغابايت."
+
+msgid "imageUpload"
+msgstr "رفع image"
+
+msgid "imageUrl"
+msgstr "Image from الرابط"
+
+msgid "imageUrlPrompt"
+msgstr "عنوان الصورة (https://…)"
+
+msgid "Immediate"
+msgstr "Immediate"
+
+msgid "Immediate action details"
+msgstr "فوري action details"
+
+msgid "Immediate actions"
+msgstr "إجراءات فورية"
+
+msgid "Immediate corrective actions"
+msgstr "قائمة الإجراءات الفورية"
+
+msgid "Immediate corrective actions by status"
+msgstr "الفورية حسب الحالة"
+
+msgid "Immediate or long-term"
+msgstr "فوري or long-term"
+
+msgid "immediateActions"
+msgstr "إجراءات فورية"
+
+msgid "immediateByStatus"
+msgstr "الفورية حسب الحالة"
+
+msgid "immediateDetails"
+msgstr "فوري action details"
+
+msgid "immediateList"
+msgstr "قائمة الإجراءات الفورية"
+
+msgid "Implementation status"
+msgstr "حالة التنفيذ"
+
+msgid "implStatus"
+msgstr "حالة التنفيذ"
+
+msgid "Import CSV"
+msgstr "استيراد CSV"
+
+msgid "Import disabled"
+msgstr "استيراد disabled"
+
+msgid "Import pinned EIOS articles as signals"
+msgstr "استيراد pinned EIOS articles as signals"
+
+msgid "Import running"
+msgstr "استيراد running"
+
+msgid "importCsv"
+msgstr "استيراد CSV"
+
+msgid "Imported: {{a}} added, {{u}} updated, {{s}} skipped (invalid email). Press Save to keep."
+msgstr "استيرادed: {{a}} added, {{u}} updated, {{s}} skipped (invalid email). Press حفظ to keep."
+
+msgid "In progress"
+msgstr "قيد التنفيذ"
+
+msgid "incident"
+msgstr "الحدث"
+
+msgid "Incident"
+msgstr "الحدث"
+
+msgid "Include signal owner"
+msgstr "تضمين مسؤول الإشارة"
+
+msgid "includeOwner"
+msgstr "تضمين مسؤول الإشارة"
+
+msgid "Incomplete 7-1-7 data"
+msgstr "غير مكتمل 7-1-7 data"
+
+msgid "Incomplete early response actions"
+msgstr "إجراءات الاستجابة المبكرة غير المكتملة"
+
+msgid "incompleteEras"
+msgstr "إجراءات الاستجابة المبكرة غير المكتملة"
+
+msgid "incompleteErasHelp"
+msgstr "أحداث مفتوحة لم تُنجز بعد بعض إجراءات الاستجابة المبكرة السبعة. الصفوف الحمراء تجاوزت 7 أيام من الإخطار."
+
+msgid "indicator"
+msgstr "المؤشر"
+
+msgid "Indicator"
+msgstr "المؤشر"
+
+msgid "Indicator-based"
+msgstr "الترصد القائم على المؤشرات"
+
+msgid "Indicator-based system"
+msgstr "نظام المؤشرات"
+
+msgid "Industrial accident"
+msgstr "حادث صناعي"
+
+msgid "Infection prevention and control"
+msgstr "الوقاية من العدوى ومكافحتها"
+
+msgid "Infrastructure failure (power, water)"
+msgstr "انهيار بنية تحتية (كهرباء، مياه)"
+
+msgid "Insert field…"
+msgstr "إدراج حقل…"
+
+msgid "insertPlaceholder"
+msgstr "إدراج حقل…"
+
+msgid "Install / update metadata"
+msgstr "تثبيت / تحديث البيانات الوصفية"
+
+msgid "Install the connector on the HISP server (steps below)."
+msgstr "ثبّت الموصل على خادم HISP (الخطوات أدناه)."
+
+msgid "installMeta"
+msgstr "تثبيت / تحديث البيانات الوصفية"
+
+msgid "Insufficient information"
+msgstr "معلومات غير كافية"
+
+msgid "international"
+msgstr "دولي"
+
+msgid "International"
+msgstr "دولي"
+
+msgid "interval"
+msgstr "الفاصل"
+
+msgid "Interval"
+msgstr "الفاصل"
+
+msgid "interval717"
+msgstr "فترة 7-1-7"
+
+msgid "introduction"
+msgstr "المقدمة"
+
+msgid "Introduction"
+msgstr "المقدمة"
+
+msgid "Invalid JSON: {{e}}"
+msgstr "JSON غير صالح: {{e}}"
+
+msgid "invalidData"
+msgstr "خطأ في البيانات"
+
+msgid "invalidJson"
+msgstr "JSON غير صالح: {{e}}"
+
+msgid "Investigation"
+msgstr "تحقيق"
+
+msgid "issue_detectionBeforeEmergence"
+msgstr "الكشف date is before emergence"
+
+msgid "issue_eraBeforeNotification"
+msgstr "إجراء الاستجابة المبكرة {{n}} بتاريخ قبل الإخطار"
+
+msgid "issue_futureDate"
+msgstr "التاريخ in the future ({{n}})"
+
+msgid "issue_notificationBeforeDetection"
+msgstr "الإخطار date is before detection"
+
+msgid "italic"
+msgstr "مائل"
+
+msgid "Italic"
+msgstr "مائل"
+
+msgid "JEE technical area"
+msgstr "مجال JEE التقني"
+
+msgid "JEE technical areas (bottlenecks)"
+msgstr "مجالات JEE التقنية (المعوقات)"
+
+msgid "jeeArea"
+msgstr "مجال JEE التقني"
+
+msgid "jeeAreas"
+msgstr "مجالات JEE التقنية (المعوقات)"
+
+msgid "Joint risk assessment"
+msgstr "تقييم مشترك للمخاطر"
+
+msgid "justification"
+msgstr "المبرر"
+
+msgid "Justification"
+msgstr "المبرر"
+
+msgid "kDetection"
+msgstr "الكشف"
+
+msgid "key"
+msgstr "الرمز"
+
+msgid "Key"
+msgstr "الرمز"
+
+msgid "Key messages"
+msgstr "الرسائل الرئيسية"
+
+msgid "keyMessages"
+msgstr "الرسائل الرئيسية"
+
+msgid "kNotification"
+msgstr "الإخطار"
+
+msgid "kpi1"
+msgstr "أحداث ببيانات 7-1-7 كاملة"
+
+msgid "kpi2"
+msgstr "تحقيق هدف 7-1-7 الكامل"
+
+msgid "kpi2a"
+msgstr "الكشف ≤ 7 أيام"
+
+msgid "kpi2b"
+msgstr "الإخطار ≤ يوم واحد"
+
+msgid "kpi2c"
+msgstr "الاستجابة المبكرة ≤ 7 أيام"
+
+msgid "kpi3"
+msgstr "مراجعات الإجراءات المبكرة المنجزة"
+
+msgid "kpi4"
+msgstr "الإجراءات التصحيحية المكتملة"
+
+msgid "kpi5"
+msgstr "سنة-over-year change in events meeting the full target"
+
+msgid "kpi5a"
+msgstr "التغيّر في تحقيق هدف الكشف خلال 7 أيام"
+
+msgid "kpi5b"
+msgstr "التغيّر في تحقيق هدف الإخطار خلال يوم"
+
+msgid "kpi5c"
+msgstr "التغيّر في تحقيق هدف الاستجابة المبكرة خلال 7 أيام"
+
+msgid "kpiDiscarded"
+msgstr "المستبعدة / المكررة"
+
+msgid "kpiOpen"
+msgstr "المفتوحة"
+
+msgid "kpiOverdue"
+msgstr "المتأخرة"
+
+msgid "kpiReceived"
+msgstr "الإشارات المستلمة"
+
+msgid "kpiTitle"
+msgstr "مؤشرات الأداء"
+
+msgid "kpiVerified"
+msgstr "المؤكدة"
+
+msgid "kResponse"
+msgstr "الاستجابة"
+
+msgid "label"
+msgstr "التسمية"
+
+msgid "Label"
+msgstr "التسمية"
+
+msgid "Laboratory"
+msgstr "المختبر"
+
+msgid "language"
+msgstr "اللغة"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Last run"
+msgstr "آخر تشغيل"
+
+msgid "Last scan: {{d}}"
+msgstr "آخر فحص: {{d}}"
+
+msgid "Last seen"
+msgstr "آخر ظهور"
+
+msgid "Last successful run"
+msgstr "آخر تشغيل ناجح"
+
+msgid "lastOnset"
+msgstr "التاريخ of last onset"
+
+msgid "lastScan"
+msgstr "آخر فحص: {{d}}"
+
+msgid "latest"
+msgstr "الأحدث"
+
+msgid "Latest enrichment"
+msgstr "الأحدث enrichment"
+
+msgid "latestEnrichment"
+msgstr "الأحدث enrichment"
+
+msgid "Lead sector"
+msgstr "القطاع الرائد"
+
+msgid "leadSector"
+msgstr "القطاع الرائد"
+
+msgid "level"
+msgstr "المستوى"
+
+msgid "Level"
+msgstr "المستوى"
+
+msgid "link"
+msgstr "رابط"
+
+msgid "Link"
+msgstr "رابط"
+
+msgid "Link address (https://…)"
+msgstr "عنوان الرابط (https://…)"
+
+msgid "Link related signal"
+msgstr "ربط إشارة"
+
+msgid "Link type"
+msgstr "نوع الربط"
+
+msgid "linkKey"
+msgstr "رمز الإشارة"
+
+msgid "Links / sources"
+msgstr "روابط / مصادر"
+
+msgid "linkType"
+msgstr "نوع الربط"
+
+msgid "linkUrl"
+msgstr "عنوان الرابط (https://…)"
+
+msgid "list"
+msgstr "القائمة"
+
+msgid "List"
+msgstr "القائمة"
+
+msgid "loading"
+msgstr "جارٍ التحميل…"
+
+msgid "Loading map…"
+msgstr "جاري تحميل الخريطة…"
+
+msgid "Loading signals…"
+msgstr "جارٍ تحميل الإشارات…"
+
+msgid "Loading…"
+msgstr "جارٍ التحميل…"
+
+msgid "Local models run on your own server (Ollama, LM Studio, vLLM). No key is needed; the DHIS2 server must be allowed to reach the address (dhis.conf: route.remote_servers_allowed)."
+msgstr "Local models run on your own server (Ollama, LM Studio, vLLM). لا key is needed; the DHIS2 server must be allowed to reach the address (dhis.conf: route.remote_servers_allowed)."
+
+msgid "location"
+msgstr "الموقع"
+
+msgid "Location"
+msgstr "الموقع"
+
+msgid "Long-term"
+msgstr "Long-term"
+
+msgid "Long-term action details"
+msgstr "طويل الأجل action details"
+
+msgid "Long-term actions"
+msgstr "إجراءات طويلة الأجل"
+
+msgid "Long-term actions for planning and financing"
+msgstr "طويلة الأجل للتخطيط"
+
+msgid "Long-term corrective actions"
+msgstr "قائمة الإجراءات طويلة الأجل"
+
+msgid "longTermActions"
+msgstr "إجراءات طويلة الأجل"
+
+msgid "longTermDetails"
+msgstr "طويل الأجل action details"
+
+msgid "longTermForPlanning"
+msgstr "طويلة الأجل للتخطيط"
+
+msgid "longTermList"
+msgstr "قائمة الإجراءات طويلة الأجل"
+
+msgid "Look-back window (days)"
+msgstr "نافذة الرجوع (أيام)"
+
+msgid "Low"
+msgstr "منخفضة"
+
+msgid "Malaria increase"
+msgstr "ارتفاع الملاريا"
+
+msgid "mandatory"
+msgstr "إلزامي للاستجابة المبكرة"
+
+msgid "Mandatory for early response"
+msgstr "إلزامي للاستجابة المبكرة"
+
+msgid "Manual (server)"
+msgstr "يدوي (server)"
+
+msgid "Manual contacts"
+msgstr "جهات اتصال يدوية"
+
+msgid "Manual entry"
+msgstr "إدخال يدوي"
+
+msgid "Manual only (Sync now)"
+msgstr "يدوي only (Sync now)"
+
+msgid "Manual recipients who are not DHIS2 users (other ministries, partners, focal points)."
+msgstr "مستلمون يدويون ليسوا مستخدمين في DHIS2 (وزارات أخرى، شركاء، نقاط اتصال)."
+
+msgid "Map"
+msgstr "خريطة"
+
+msgid "Map level"
+msgstr "مستوى الخريطة"
+
+msgid "Map metric"
+msgstr "المؤشر"
+
+msgid "mapLevel"
+msgstr "مستوى الخريطة"
+
+msgid "mapMetric"
+msgstr "المؤشر"
+
+msgid "Maps to (Annex A)"
+msgstr "الخريطةs to (Annex A)"
+
+msgid "mapsTo"
+msgstr "الخريطةs to (Annex A)"
+
+msgid "Mass gathering"
+msgstr "تجمع جماهيري"
+
+msgid "match"
+msgstr "تطابق"
+
+msgid "Match"
+msgstr "تطابق"
+
+msgid "matchArea"
+msgstr "نفس المنطقة"
+
+msgid "matched"
+msgstr "متطابق"
+
+msgid "Matched"
+msgstr "متطابق"
+
+msgid "matchHazard"
+msgstr "نفس الخطر"
+
+msgid "matchHazardGroup"
+msgstr "نفس مجموعة الخطر"
+
+msgid "matchLocation"
+msgstr "نفس الموقع"
+
+msgid "Max new signals per run"
+msgstr "الحد الأقصى للإشارات الجديدة لكل تشغيل"
+
+msgid "Mean + n × SD of previous weeks"
+msgstr "المتوسط + n × الانحراف المعياري"
+
+msgid "meanSd"
+msgstr "المتوسط + n × الانحراف المعياري"
+
+msgid "medDetDays"
+msgstr "وسيط أيام الكشف"
+
+msgid "Media / social media"
+msgstr "الإعلام"
+
+msgid "Median (days)"
+msgstr "الوسيط (أيام)"
+
+msgid "Median days to detect"
+msgstr "وسيط أيام الكشف"
+
+msgid "Median detect (d)"
+msgstr "وسيط أيام الكشف"
+
+msgid "Median receipt → triage"
+msgstr "الوسيط: الاستلام ← الفرز"
+
+msgid "Median time"
+msgstr "الزمن الوسيط"
+
+msgid "Median triage → verification"
+msgstr "الوسيط: الفرز ← التحقق"
+
+msgid "medianDays"
+msgstr "الوسيط (أيام)"
+
+msgid "medianDetection"
+msgstr "وسيط أيام الكشف"
+
+msgid "Medians – detection {{d}} d · notification {{n}} d · response {{r}} d"
+msgstr "الوسيط: كشف {{d}} · إخطار {{n}} · استجابة {{r}} يومًا"
+
+msgid "mediansLine"
+msgstr "الوسيط: كشف {{d}} · إخطار {{n}} · استجابة {{r}} يومًا"
+
+msgid "medianTime"
+msgstr "الزمن الوسيط"
+
+msgid "medianTriage"
+msgstr "الوسيط: الاستلام ← الفرز"
+
+msgid "medianVerif"
+msgstr "الوسيط: الفرز ← التحقق"
+
+msgid "Medium"
+msgstr "متوسطة"
+
+msgid "members"
+msgstr "الأعضاء"
+
+msgid "Members"
+msgstr "الأعضاء"
+
+msgid "Membership of these DHIS2 user groups gives the app roles. Geography comes from each user’s organisation units."
+msgstr "العضوية في مجموعات DHIS2 هذه تمنح الأدوار. النطاق الجغرافي يأتي من الوحدات التنظيمية لكل مستخدم."
+
+msgid "Message"
+msgstr "الرسالة"
+
+msgid "Messages"
+msgstr "الرسائل"
+
+msgid "met"
+msgstr "تحقق"
+
+msgid "Met"
+msgstr "تحقق"
+
+msgid "Met the 1-day notification target"
+msgstr "الإخطار ≤ يوم واحد"
+
+msgid "Met the 7-day detection target"
+msgstr "الكشف ≤ 7 أيام"
+
+msgid "Met the 7-day early response target"
+msgstr "الاستجابة المبكرة ≤ 7 أيام"
+
+msgid "Metadata imported: {{s}}"
+msgstr "تم الاستيراد: {{s}}"
+
+msgid "metaInstalled"
+msgstr "تم الاستيراد: {{s}}"
+
+msgid "method"
+msgstr "طريقة الكشف"
+
+msgid "Method: 7-1-7 target (7-1-7 Alliance) – emergence to detection ≤ 7 days, detection to notification ≤ 1 day, notification to completion of all applicable early response actions ≤ 7 days; intervals in calendar days; historical (back-filled) signals excluded."
+msgstr "المنهج: هدف 7-1-7 (تحالف 7-1-7) – من الظهور إلى الكشف ≤ 7 أيام، من الكشف إلى الإخطار ≤ يوم واحد، من الإخطار إلى إكمال جميع إجراءات الاستجابة المبكرة المنطبقة ≤ 7 أيام؛ بالأيام التقويمية؛ تُستبعد الإشارات التاريخية."
+
+msgid "methodNote"
+msgstr "المنهج: هدف 7-1-7 (تحالف 7-1-7) – من الظهور إلى الكشف ≤ 7 أيام، من الكشف إلى الإخطار ≤ يوم واحد، من الإخطار إلى إكمال جميع إجراءات الاستجابة المبكرة المنطبقة ≤ 7 أيام؛ بالأيام التقويمية؛ تُستبعد الإشارات التاريخية."
+
+msgid "milestone"
+msgstr "مَعلم"
+
+msgid "Milestone"
+msgstr "مَعلم"
+
+msgid "milestoneHistory"
+msgstr "سجل التغييرات (تدقيق)"
+
+msgid "milestones"
+msgstr "معالم 7-1-7"
+
+msgid "min"
+msgstr "د"
+
+msgid "Minimum cases"
+msgstr "الحد الأدنى للحالات"
+
+msgid "Minimum risk"
+msgstr "الحد الأدنى للخطورة"
+
+msgid "minutes"
+msgstr "د"
+
+msgid "missed"
+msgstr "لم يتحقق"
+
+msgid "Missed"
+msgstr "لم يتحقق"
+
+msgid "Missing actions"
+msgstr "الإجراءات الناقصة"
+
+msgid "Missing information"
+msgstr "معلومات ناقصة"
+
+msgid "missingEras"
+msgstr "الإجراءات الناقصة"
+
+msgid "missingInfo"
+msgstr "معلومات ناقصة"
+
+msgid "Model"
+msgstr "النموذج"
+
+msgid "Moderate"
+msgstr "متوسطة"
+
+msgid "Monitor"
+msgstr "متابعة"
+
+msgid "Monitoring"
+msgstr "المتابعة"
+
+msgid "month"
+msgstr "شهر"
+
+msgid "Month"
+msgstr "شهر"
+
+msgid "More filters"
+msgstr "مزيد من عوامل التصفية"
+
+msgid "moreFilters"
+msgstr "مزيد من عوامل التصفية"
+
+msgid "Most frequent bottleneck: \"{{b}}\" ({{n}})."
+msgstr "أكثر المعوقات تكرارًا: «{{b}}» ({{n}})."
+
+msgid "Most frequent hazards: {{list}}."
+msgstr "الأخطار الأكثر تكرارًا: {{list}}."
+
+msgid "msgCorrective"
+msgstr "اكتملت {{p}}% من الإجراءات التصحيحية؛ هناك {{o}} إجراء(ات) فورية متأخرة."
+
+msgid "msgFull"
+msgstr "حققت {{p}}% من الأحداث ذات التواريخ الكاملة هدف 7-1-7 ({{m}} من {{n}})."
+
+msgid "msgHighRisk"
+msgstr "هناك {{n}} حدث(ًا) مفتوح(ًا) مقيّم(ًا) بخطورة عالية أو عالية جدًا."
+
+msgid "msgIntervals"
+msgstr "الكشف ≤ 7 أيام: {{d}}% · الإخطار ≤ يوم: {{no}}% · الاستجابة ≤ 7 أيام: {{r}}%."
+
+msgid "msgNoFull"
+msgstr "لا يوجد بعد حدث بتواريخ 7-1-7 كاملة."
+
+msgid "msgNoHighRisk"
+msgstr "لا يوجد حدث مفتوح مقيّم بخطورة عالية أو عالية جدًا."
+
+msgid "msgReceived"
+msgstr "تم استلام {{n}} إشارة؛ التحقق من {{v}} كأحداث حقيقية و{{o}} ما زالت مفتوحة."
+
+msgid "msgTopBottleneck"
+msgstr "أكثر المعوقات تكرارًا: «{{b}}» ({{n}})."
+
+msgid "msgTopHazards"
+msgstr "الأخطار الأكثر تكرارًا: {{list}}."
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "naRationale"
+msgstr "لاt applicable rationale"
+
+msgid "naRationaleHint"
+msgstr "لماذا لا ينطبق هذا الإجراء؟"
+
+msgid "narrative"
+msgstr "السرد"
+
+msgid "Narrative"
+msgstr "السرد"
+
+msgid "Narratives updated"
+msgstr "السردs updated"
+
+msgid "narrativesUpdated"
+msgstr "السردs updated"
+
+msgid "national"
+msgstr "وطني"
+
+msgid "National"
+msgstr "وطني"
+
+msgid "Natural"
+msgstr "طبيعي"
+
+msgid "navAdmin"
+msgstr "الإعدادات"
+
+msgid "navDashboard"
+msgstr "لوحة المعلومات"
+
+msgid "navNew"
+msgstr "إشارة جديدة"
+
+msgid "navQueues"
+msgstr "الإشارات"
+
+msgid "navReports"
+msgstr "التقارير"
+
+msgid "navSetup"
+msgstr "التثبيت"
+
+msgid "needBottleneck"
+msgstr "سجّل معوقًا أولًا: كل إجراء تصحيحي مرتبط بمعوق."
+
+msgid "needRole"
+msgstr "دورك لا يسمح بذلك"
+
+msgid "Needs more information"
+msgstr "تحتاج معلومات"
+
+msgid "Never shared: reporter name, phone, organisation, the original report text and anything marked confidential."
+msgstr "لا يُشارك أبدًا: اسم المبلّغ، الهاتف، المنظمة، نص البلاغ الأصلي وأي شيء مُعلَّم كسري."
+
+msgid "New signal"
+msgstr "إشارة جديدة"
+
+msgid "New signals"
+msgstr "إشارات جديدة"
+
+msgid "New since {{d}}"
+msgstr "جديد منذ {{d}}"
+
+msgid "newSignal"
+msgstr "الإبلاغ عن إشارة جديدة"
+
+msgid "newSince"
+msgstr "جديد منذ {{d}}"
+
+msgid "Next review date"
+msgstr "موعد المراجعة"
+
+msgid "Next scheduled run"
+msgstr "التالي scheduled run"
+
+msgid "Next step"
+msgstr "الخطوة التالية"
+
+msgid "nextReview"
+msgstr "موعد المراجعة"
+
+msgid "nextStep"
+msgstr "الخطوة التالية"
+
+msgid "no"
+msgstr "لا"
+
+msgid "No"
+msgstr "لا"
+
+msgid "no AI"
+msgstr "بدون ذكاء اصطناعي"
+
+msgid "No AI connection yet: choose a provider, paste the key and press \"Save connection\"."
+msgstr "لا AI connection yet: choose a provider, paste the key and press \"حفظ connection\"."
+
+msgid "No bottlenecks recorded yet."
+msgstr "لا توجد معوقات مسجّلة بعد."
+
+msgid "No clock in this stage"
+msgstr "لا مهلة في هذه المرحلة"
+
+msgid "No double registration: each signal stores \"EIOS-<article ID>\" in the External ID attribute, which DHIS2 keeps unique. An article is never imported twice, even if two runs overlap."
+msgstr "لا double registration: each signal stores \"EIOS-<article ID>\" in the خارجي ID attribute, which DHIS2 keeps unique. An article is never imported twice, even if two runs overlap."
+
+msgid "No early actions yet."
+msgstr "لا توجد إجراءات بعد."
+
+msgid "No enrichment yet."
+msgstr "لا enrichment yet."
+
+msgid "No event has complete 7-1-7 dates yet."
+msgstr "لا يوجد بعد حدث بتواريخ 7-1-7 كاملة."
+
+msgid "No further risk"
+msgstr "لا خطر"
+
+msgid "No import has run yet."
+msgstr "لا import has run yet."
+
+msgid "No linked signals."
+msgstr "لا توجد إشارات مرتبطة."
+
+msgid "No matching results."
+msgstr "لا matching results."
+
+msgid "No milestone dates yet."
+msgstr "لا milestone dates yet."
+
+msgid "No open event is assessed as high or very high risk."
+msgstr "لا يوجد حدث مفتوح مقيّم بخطورة عالية أو عالية جدًا."
+
+msgid "No organisation unit boundaries with geometry were found for this map level. Upload boundaries in DHIS2 Maintenance → Organisation units, or try another map level."
+msgstr "لا توجد حدود للوحدات التنظيمية بهذا المستوى. حمّل الحدود من صيانة DHIS2 أو جرّب مستوى آخر."
+
+msgid "No risk assessment recorded for this signal."
+msgstr "لا risk assessment recorded for this signal."
+
+msgid "No signals match these filters."
+msgstr "لا توجد إشارات مطابقة."
+
+msgid "No signals with both dates yet"
+msgstr "لا توجد إشارات بالتاريخين"
+
+msgid "No similar signal found."
+msgstr "لا similar signal found."
+
+msgid "No similar signals found."
+msgstr "لا توجد إشارات مشابهة."
+
+msgid "No specific recommendation from the current data."
+msgstr "لا توجد توصية محددة من البيانات الحالية."
+
+msgid "noAccess"
+msgstr "ليست لديك صلاحية الوصول إلى هذه الصفحة."
+
+msgid "noActions"
+msgstr "لا توجد إجراءات بعد."
+
+msgid "noAi"
+msgstr "بدون ذكاء اصطناعي"
+
+msgid "noAssessment"
+msgstr "لا risk assessment recorded for this signal."
+
+msgid "noBottlenecks"
+msgstr "لا توجد معوقات مسجّلة بعد."
+
+msgid "noClock"
+msgstr "لا مهلة في هذه المرحلة"
+
+msgid "noDates"
+msgstr "لا توجد إشارات بالتاريخين"
+
+msgid "noMilestones"
+msgstr "لا milestone dates yet."
+
+msgid "Non-endemic: symptom onset of index case. Endemic: date incidence rose above the threshold. Other events: date the threat met reportable-event criteria."
+msgstr "لاn-endemic: symptom onset of index case. النهايةemic: date incidence rose above the threshold. Other events: date the threat met reportable-event criteria."
+
+msgid "none"
+msgstr "لا شيء"
+
+msgid "None"
+msgstr "لا شيء"
+
+msgid "noRecipients"
+msgstr "اختر مستلمًا واحدًا على الأقل."
+
+msgid "noRecs"
+msgstr "لا توجد توصية محددة من البيانات الحالية."
+
+msgid "noSignals"
+msgstr "لا توجد إشارات مطابقة."
+
+msgid "noSuggestions"
+msgstr "لا similar signal found."
+
+msgid "Not a true event"
+msgstr "غير صحيح"
+
+msgid "Not applicable"
+msgstr "غير منطبق"
+
+msgid "Not applicable rationale"
+msgstr "لاt applicable rationale"
+
+msgid "Not assessed"
+msgstr "غير مقيّم"
+
+msgid "Not available: {{why}}"
+msgstr "غير متاح: {{why}}"
+
+msgid "Not done"
+msgstr "غير منجز"
+
+msgid "Not installed yet"
+msgstr "لاt installed yet"
+
+msgid "Not reached"
+msgstr "لم يُبلغ بعد"
+
+msgid "Not relevant"
+msgstr "غير ذات صلة"
+
+msgid "Not relevant to public health"
+msgstr "لا يتعلق بالصحة"
+
+msgid "Not seen recently"
+msgstr "لاt seen recently"
+
+msgid "Not started"
+msgstr "Not started"
+
+msgid "Not true / false alarm"
+msgstr "غير صحيحة"
+
+msgid "Not yet done"
+msgstr "Not yet done"
+
+msgid "notApplicable"
+msgstr "غير منطبق"
+
+msgid "notAssessed"
+msgstr "غير مقيّم"
+
+msgid "notDone"
+msgstr "غير منجز"
+
+msgid "note"
+msgstr "ملاحظة"
+
+msgid "Note"
+msgstr "ملاحظة"
+
+msgid "notes"
+msgstr "ملاحظات"
+
+msgid "Notes"
+msgstr "ملاحظات"
+
+msgid "notifDistrict"
+msgstr "الإخطار to district"
+
+msgid "notifHint"
+msgstr "أقرب هذه التواريخ يُعد إخطارًا. طابع وقت إخطار النظام: {{d}}."
+
+msgid "notification"
+msgstr "الإخطار"
+
+msgid "Notification"
+msgstr "الإخطار"
+
+msgid "Notification → early response completed (days)"
+msgstr "الإخطار ← اكتمال الاستجابة (أيام)"
+
+msgid "Notification ≤ 1 day"
+msgstr "الإخطار ≤ يوم"
+
+msgid "Notification date is before detection"
+msgstr "الإخطار date is before detection"
+
+msgid "Notification met"
+msgstr "تحقيق الإخطار"
+
+msgid "Notification narrative"
+msgstr "الإخطار narrative"
+
+msgid "Notification rules"
+msgstr "قواعد الإشعار"
+
+msgid "Notification sent to {{n}} recipient(s)."
+msgstr "أرسل الإشعار إلى {{n}} مستلم."
+
+msgid "Notification to district"
+msgstr "الإخطار to district"
+
+msgid "Notification to national"
+msgstr "الإخطار to national"
+
+msgid "Notification to region"
+msgstr "الإخطار to region"
+
+msgid "notification1"
+msgstr "الإخطار ≤ يوم"
+
+msgid "notificationMet"
+msgstr "تحقيق الإخطار"
+
+msgid "notificationNarr"
+msgstr "الإخطار narrative"
+
+msgid "notifications"
+msgstr "الإشعارات"
+
+msgid "Notifications"
+msgstr "الإشعارات"
+
+msgid "notified"
+msgstr "الإخطار"
+
+msgid "Notified"
+msgstr "الإخطار"
+
+msgid "notifNational"
+msgstr "الإخطار to national"
+
+msgid "notifRegion"
+msgstr "الإخطار to region"
+
+msgid "Notify 1 d"
+msgstr "لاtify 1 d"
+
+msgid "notify1"
+msgstr "لاtify 1 d"
+
+msgid "notifyFailed"
+msgstr "لم يُرسل البريد: {{e}}"
+
+msgid "notifySent"
+msgstr "أرسل الإشعار إلى {{n}} مستلم."
+
+msgid "notInstalled"
+msgstr "البرنامج غير مثبت بعد. يجب على مسؤول الإعدادات التثبيت من صفحة التثبيت."
+
+msgid "notReached"
+msgstr "لم يُبلغ بعد"
+
+msgid "Numbered list"
+msgstr "قائمة مرقّمة"
+
+msgid "numberedList"
+msgstr "قائمة مرقّمة"
+
+msgid "observed"
+msgstr "المرصود"
+
+msgid "Observed"
+msgstr "المرصود"
+
+msgid "of {{n}} events"
+msgstr "من {{n}} حدث"
+
+msgid "ofEvents"
+msgstr "من {{n}} حدث"
+
+msgid "Official channels (notification = receipt time)"
+msgstr "القنوات الرسمية"
+
+msgid "Official confirmation"
+msgstr "مصدر رسمي"
+
+msgid "officialChannels"
+msgstr "القنوات الرسمية"
+
+msgid "ofN"
+msgstr "{{a}} من {{b}} إشارة بالتاريخين"
+
+msgid "ok"
+msgstr "سليم"
+
+msgid "OK"
+msgstr "سليم"
+
+msgid "On track"
+msgstr "ضمن المهلة"
+
+msgid "Online"
+msgstr "متصل"
+
+msgid "Only articles pinned to boards of this community are imported (e.g. egypt_16)."
+msgstr "تُستورد فقط المقالات المثبتة على لوحات هذا المجتمع (مثل egypt_16)."
+
+msgid "Only hazard groups"
+msgstr "فئات الخطر"
+
+msgid "Only on the very first run."
+msgstr "في التشغيل الأول فقط."
+
+msgid "onset"
+msgstr "تاريخ البدء"
+
+msgid "onset of first case"
+msgstr "بدء أعراض الحالة الأولى"
+
+msgid "onsetFirstCase"
+msgstr "بدء أعراض الحالة الأولى"
+
+msgid "onsetHint"
+msgstr "أدخل تاريخ البدء أو تاريخ الكشف من المصدر (واحد على الأقل)."
+
+msgid "onTrack"
+msgstr "ضمن المهلة"
+
+msgid "open"
+msgstr "فتح"
+
+msgid "Open"
+msgstr "فتح"
+
+msgid "Open data values"
+msgstr "فتح البيانات"
+
+msgid "Open events where some of the seven early response actions are not yet done (REQ-ER-03). Red rows are past 7 days from notification."
+msgstr "أحداث مفتوحة لم تُنجز بعد بعض إجراءات الاستجابة المبكرة السبعة. الصفوف الحمراء تجاوزت 7 أيام من الإخطار."
+
+msgid "Open high / very high risk"
+msgstr "مفتوحة بخطورة عالية / عالية جدًا"
+
+msgid "Open now"
+msgstr "المفتوحة"
+
+msgid "Open owned"
+msgstr "مفتوحة (مسؤول)"
+
+msgid "Open signals"
+msgstr "الإشارات المفتوحة"
+
+msgid "Open signals by stage"
+msgstr "الإشارات المفتوحة حسب المرحلة"
+
+msgid "Open signals map"
+msgstr "خريطة الإشارات المفتوحة"
+
+msgid "Open the 7-1-7 tab"
+msgstr "فتح the 7-1-7 tab"
+
+msgid "open717"
+msgstr "فتح the 7-1-7 tab"
+
+msgid "openOnly"
+msgstr "المفتوحة"
+
+msgid "openSignals"
+msgstr "الإشارات المفتوحة"
+
+msgid "openSignalsMap"
+msgstr "خريطة الإشارات المفتوحة"
+
+msgid "Operational (PHEOC)"
+msgstr "العمليات (مركز الطوارئ)"
+
+msgid "Operational summary"
+msgstr "الملخص التشغيلي"
+
+msgid "opportunities"
+msgstr "الفرص"
+
+msgid "Opportunities for planning and funding"
+msgstr "الفرص"
+
+msgid "opsTitle"
+msgstr "الملخص التشغيلي"
+
+msgid "Org unit for imported signals"
+msgstr "الوحدة التنظيمية للإشارات المستوردة"
+
+msgid "Org unit level"
+msgstr "مستوى الوحدة"
+
+msgid "organisation"
+msgstr "الجهة"
+
+msgid "Organisation"
+msgstr "الجهة"
+
+msgid "Organisation name on reports"
+msgstr "اسم المنظمة على التقارير"
+
+msgid "Organisation unit"
+msgstr "الوحدة التنظيمية"
+
+msgid "orgUnit"
+msgstr "الوحدة التنظيمية"
+
+msgid "Origin system"
+msgstr "نظام المنشأ"
+
+msgid "Original report (read-only)"
+msgstr "التقرير الأصلي (للقراءة فقط)"
+
+msgid "originalReport"
+msgstr "التقرير الأصلي (للقراءة فقط)"
+
+msgid "originSystem"
+msgstr "نظام المنشأ"
+
+msgid "Other"
+msgstr "أخرى"
+
+msgid "Other biological"
+msgstr "بيولوجي آخر"
+
+msgid "Other chemical"
+msgstr "كيميائي آخر"
+
+msgid "Other community"
+msgstr "مجتمع آخر"
+
+msgid "Other connector"
+msgstr "موصل آخر"
+
+msgid "Other email addresses (comma separated)"
+msgstr "عناوين بريد أخرى (مفصولة بفواصل)"
+
+msgid "Other natural"
+msgstr "طبيعي آخر"
+
+msgid "Other radiological / nuclear"
+msgstr "إشعاعي / نووي آخر"
+
+msgid "Other societal"
+msgstr "مجتمعي آخر"
+
+msgid "Other technological"
+msgstr "تكنولوجي آخر"
+
+msgid "ousAssigned"
+msgstr "تم تخصيص البرنامج لـ {{n}} وحدة"
+
+msgid "Outside area of responsibility"
+msgstr "خارج النطاق"
+
+msgid "overdue"
+msgstr "متأخرة"
+
+msgid "Overdue"
+msgstr "متأخرة"
+
+msgid "Overdue corrective actions"
+msgstr "إجراءات تصحيحية متأخرة"
+
+msgid "Overdue now"
+msgstr "المتأخرة"
+
+msgid "Overdue owned"
+msgstr "متأخرة (مسؤول)"
+
+msgid "Overdue reminders are checked when a coordinator opens the app (DHIS2 apps have no server timer); each signal is reminded once per stage."
+msgstr "يتم فحص تذكيرات التأخير عند فتح منسق للتطبيق (لا يوجد مؤقت خادم في تطبيقات DHIS2)؛ تذكير واحد لكل إشارة في كل مرحلة."
+
+msgid "Overdue signals"
+msgstr "الإشارات المتأخرة"
+
+msgid "overdueCorrective"
+msgstr "إجراءات تصحيحية متأخرة"
+
+msgid "overdueImmediate"
+msgstr "فورية متأخرة"
+
+msgid "overdueList"
+msgstr "الإشارات المتأخرة"
+
+msgid "override"
+msgstr "مبرر التعديل"
+
+msgid "Override justification"
+msgstr "مبرر التعديل"
+
+msgid "overview"
+msgstr "نظرة عامة"
+
+msgid "Overview"
+msgstr "نظرة عامة"
+
+msgid "ownedOpen"
+msgstr "مفتوحة (مسؤول)"
+
+msgid "ownedOverdue"
+msgstr "متأخرة (مسؤول)"
+
+msgid "owner"
+msgstr "المسؤول"
+
+msgid "Owner"
+msgstr "المسؤول"
+
+msgid "paragraph"
+msgstr "فقرة"
+
+msgid "Paragraph"
+msgstr "فقرة"
+
+msgid "Participating sectors"
+msgstr "القطاعات المشاركة"
+
+msgid "participatingSectors"
+msgstr "القطاعات المشاركة"
+
+msgid "Partner / NGO"
+msgstr "شريك / منظمة"
+
+msgid "Paste the API key (stored only in the DHIS2 route)"
+msgstr "الصق مفتاح واجهة البرمجة (يُحفظ فقط في مسار DHIS2)"
+
+msgid "Pause import"
+msgstr "إيقاف الاستيراد مؤقتًا"
+
+msgid "Paused"
+msgstr "متوقف مؤقتًا"
+
+msgid "pctDetection"
+msgstr "% كشف ≤ 7 أيام"
+
+msgid "pctFull"
+msgstr "% تحقيق 7-1-7"
+
+msgid "pctIncrease"
+msgstr "% زيادة عن المتوسط"
+
+msgid "pctNotification"
+msgstr "% إخطار ≤ يوم"
+
+msgid "pctResponse"
+msgstr "% استجابة ≤ 7 أيام"
+
+msgid "People affected"
+msgstr "الأشخاص المتأثرون"
+
+msgid "peopleAffected"
+msgstr "الأشخاص المتأثرون"
+
+msgid "peopleHelp"
+msgstr "تُؤخذ الإجراءات من سجل سير العمل. الزمن الوسيط = الوقت من تغيير المرحلة السابق إلى إجراء المستخدم."
+
+msgid "perf717"
+msgstr "أداء 7-1-7"
+
+msgid "perfBottlenecks"
+msgstr "المعوقات والممكّنات"
+
+msgid "perfByHazard"
+msgstr "الأداء حسب الخطر"
+
+msgid "perfByHazardGroup"
+msgstr "الأداء حسب فئة الخطر"
+
+msgid "perfByLocation"
+msgstr "الأداء حسب الموقع"
+
+msgid "perfByPeople"
+msgstr "الأداء حسب الأشخاص"
+
+msgid "perfBySource"
+msgstr "الأداء حسب قناة المصدر"
+
+msgid "perfByUser"
+msgstr "الأداء حسب المستخدم"
+
+msgid "perfCorrective"
+msgstr "الإجراءات التصحيحية"
+
+msgid "perfHazard"
+msgstr "حسب الخطر"
+
+msgid "perfLocation"
+msgstr "حسب الموقع"
+
+msgid "perfMap"
+msgstr "خريطة الأداء"
+
+msgid "perfOperational"
+msgstr "العمليات (مركز الطوارئ)"
+
+msgid "Performance by hazard"
+msgstr "الأداء حسب الخطر"
+
+msgid "Performance by hazard group"
+msgstr "الأداء حسب فئة الخطر"
+
+msgid "Performance by hazard, location and people"
+msgstr "تقرير الأداء"
+
+msgid "Performance by location"
+msgstr "الأداء حسب الموقع"
+
+msgid "Performance by people"
+msgstr "الأداء حسب الأشخاص"
+
+msgid "Performance by source channel"
+msgstr "الأداء حسب قناة المصدر"
+
+msgid "Performance by user"
+msgstr "الأداء حسب المستخدم"
+
+msgid "Performance map"
+msgstr "خريطة الأداء"
+
+msgid "Performance: hazard, location and people"
+msgstr "الأداء: الخطر والموقع والأشخاص"
+
+msgid "perfOverview"
+msgstr "نظرة عامة"
+
+msgid "perfPeople"
+msgstr "حسب الأشخاص"
+
+msgid "perfReportTitle"
+msgstr "تقرير الأداء"
+
+msgid "perfRisk"
+msgstr "سجل المخاطر"
+
+msgid "perfSummary"
+msgstr "ملخص الأداء"
+
+msgid "period"
+msgstr "الفترة"
+
+msgid "Period"
+msgstr "الفترة"
+
+msgid "phone"
+msgstr "الهاتف"
+
+msgid "Phone"
+msgstr "الهاتف"
+
+msgid "Phone call"
+msgstr "هاتف"
+
+msgid "pickOrgUnit"
+msgstr "اختر الموقع"
+
+msgid "pickSignal"
+msgstr "اختر إشارة"
+
+msgid "Pinned articles are imported by the connector running on the HISP server. It checks every minute and imports when the interval below has passed or when someone presses \"Sync now\"."
+msgstr "يستورد الموصل على خادم HISP المقالات المثبتة. يتحقق كل دقيقة ويستورد عند مرور الفاصل أدناه أو عند الضغط على «مزامنة الآن»."
+
+msgid "Pinned in EIOS"
+msgstr "مُثبَّت في EIOS"
+
+msgid "Pinned read"
+msgstr "المثبتات المقروءة"
+
+msgid "placeDetail"
+msgstr "القرية أو الموقع"
+
+msgid "placeholders"
+msgstr "المتغيرات"
+
+msgid "Placeholders"
+msgstr "المتغيرات"
+
+msgid "Planned"
+msgstr "مخطط"
+
+msgid "Point of entry"
+msgstr "نقطة دخول"
+
+msgid "Points of entry"
+msgstr "نقاط الدخول"
+
+msgid "Poisoning cluster"
+msgstr "تجمع حالات تسمم"
+
+msgid "Population displacement"
+msgstr "نزوح سكاني"
+
+msgid "Possible duplicate"
+msgstr "تكرار محتمل"
+
+msgid "Possible duplicates"
+msgstr "تكرارات محتملة"
+
+msgid "Possible duplicates found"
+msgstr "تم العثور على تكرارات محتملة"
+
+msgid "possibleDuplicate"
+msgstr "تكرار محتمل"
+
+msgid "Pre-verification assessment"
+msgstr "تقييم قبل التحقق"
+
+msgid "Predefined immediate actions for this risk level (tick to create)"
+msgstr "الإجراءات الفورية المحددة مسبقًا (حدد لإنشائها)"
+
+msgid "preVerification"
+msgstr "تقييم قبل التحقق"
+
+msgid "preview"
+msgstr "معاينة"
+
+msgid "Preview"
+msgstr "معاينة"
+
+msgid "Preview (no changes)"
+msgstr "معاينة (دون تغييرات)"
+
+msgid "previewScan"
+msgstr "معاينة (دون تغييرات)"
+
+msgid "print"
+msgstr "طباعة"
+
+msgid "Print"
+msgstr "طباعة"
+
+msgid "priority"
+msgstr "الأولوية"
+
+msgid "Priority"
+msgstr "الأولوية"
+
+msgid "Priority events"
+msgstr "الأحداث ذات الأولوية"
+
+msgid "priorityEvents"
+msgstr "الأحداث ذات الأولوية"
+
+msgid "Privacy"
+msgstr "الخصوصية"
+
+msgid "problem"
+msgstr "مشكلة"
+
+msgid "Problem"
+msgstr "مشكلة"
+
+msgid "Production"
+msgstr "الإنتاج"
+
+msgid "Program assigned to {{n}} org units"
+msgstr "تم تخصيص البرنامج لـ {{n}} وحدة"
+
+msgid "Program assigned to org units"
+msgstr "البرنامج مخصص للوحدات التنظيمية"
+
+msgid "Proposed actions"
+msgstr "الإجراءات المقترحة"
+
+msgid "proposedActions"
+msgstr "الإجراءات المقترحة"
+
+msgid "Provider"
+msgstr "المزوّد"
+
+msgid "q1"
+msgstr "س1. هل الإشارة صحيحة؟"
+
+msgid "Q1. Is the signal true?"
+msgstr "س1. هل الإشارة صحيحة؟"
+
+msgid "q2"
+msgstr "س2. هل أبلغ عنها مصدر موثوق (أو مصدران مستقلان)؟"
+
+msgid "Q2. Has a credible source reported it (or two independent sources)?"
+msgstr "س2. هل أبلغ عنها مصدر موثوق (أو مصدران مستقلان)؟"
+
+msgid "q3"
+msgstr "س3. هل تستوفي تعريفًا واحدًا على الأقل؟"
+
+msgid "Q3. Does it meet at least one signal definition?"
+msgstr "س3. هل تستوفي تعريفًا واحدًا على الأقل؟"
+
+msgid "qAction"
+msgstr "إجراء مبكر"
+
+msgid "qAll"
+msgstr "كل المفتوحة"
+
+msgid "qClosed"
+msgstr "مغلقة مؤخرًا (30 يومًا)"
+
+msgid "qDuplicates"
+msgstr "تكرارات محتملة"
+
+msgid "qEverything"
+msgstr "كل الإشارات"
+
+msgid "QIRA"
+msgstr "QIRA"
+
+msgid "QIRA report"
+msgstr "تقرير QIRA"
+
+msgid "qira_capacity"
+msgstr "القدرة"
+
+msgid "qira_exposure"
+msgstr "التعرض"
+
+msgid "qira_severity"
+msgstr "الشدة"
+
+msgid "qira_spread"
+msgstr "الانتشار"
+
+msgid "qiraConsiderations"
+msgstr "اعتبارات لتقييم المخاطر"
+
+msgid "qiraNote"
+msgstr "مجالات QIRA وأسئلته وتقييمه وإجراءاته قابلة للإعداد. القيم الافتراضية مسودة: وائمها مع خوارزمية QIRA لمنظمة الصحة العالمية قبل الاستخدام."
+
+msgid "qiraSkipNote"
+msgstr "Skipped automatically when further exposure is unlikely (question 1 = لا)."
+
+msgid "qiraTitle"
+msgstr "تقييم المخاطر السريع والفوري"
+
+msgid "qMine"
+msgstr "المسندة إليّ"
+
+msgid "qMonitoring"
+msgstr "المتابعة"
+
+msgid "qOverdue"
+msgstr "متأخرة"
+
+msgid "qRisk"
+msgstr "بانتظار تقييم المخاطر"
+
+msgid "qTriage"
+msgstr "بانتظار الفرز"
+
+msgid "quarter"
+msgstr "ربع"
+
+msgid "Quarter"
+msgstr "ربع"
+
+msgid "query"
+msgstr "الاستعلام"
+
+msgid "Query"
+msgstr "الاستعلام"
+
+msgid "question"
+msgstr "السؤال"
+
+msgid "Question"
+msgstr "السؤال"
+
+msgid "Questions follow the WHO QIRA flow (exposure, severity, spread and scale, capacity). The scoring rules and predefined actions are configurable: check them against the WHO QIRA user manual (2026) before operational use."
+msgstr "مجالات QIRA وأسئلته وتقييمه وإجراءاته قابلة للإعداد. القيم الافتراضية مسودة: وائمها مع خوارزمية QIRA لمنظمة الصحة العالمية قبل الاستخدام."
+
+msgid "Quick and immediate risk assessment"
+msgstr "تقييم المخاطر السريع والفوري"
+
+msgid "Quick QIRA (pre-verification)"
+msgstr "QIRA سريع (قبل التحقق)"
+
+msgid "qUnassigned"
+msgstr "غير مسندة"
+
+msgid "qVerification"
+msgstr "بانتظار التحقق"
+
+msgid "Rabies / animal bite"
+msgstr "داء الكلب / عضة حيوان"
+
+msgid "Radiological / nuclear"
+msgstr "إشعاعي / نووي"
+
+msgid "Radiological exposure"
+msgstr "تعرض إشعاعي"
+
+msgid "Rapid risk assessment"
+msgstr "تقييم سريع للمخاطر"
+
+msgid "rationale"
+msgstr "المبررات"
+
+msgid "Rationale"
+msgstr "المبررات"
+
+msgid "raTool"
+msgstr "الأداة"
+
+msgid "Raw"
+msgstr "خام"
+
+msgid "Re-check window (hours)"
+msgstr "نافذة إعادة الفحص (ساعات)"
+
+msgid "readiness"
+msgstr "فحص الجاهزية"
+
+msgid "Readiness check"
+msgstr "فحص الجاهزية"
+
+msgid "reason"
+msgstr "السبب"
+
+msgid "Reason"
+msgstr "السبب"
+
+msgid "Reassess risk"
+msgstr "إعادة التقييم"
+
+msgid "Reassign"
+msgstr "إعادة الإسناد"
+
+msgid "recBottleneck"
+msgstr "عالج أكثر المعوقات تكرارًا: «{{b}}»."
+
+msgid "recCorrectiveOverdue"
+msgstr "صعّد {{n}} إجراءً تصحيحيًا متأخرًا إلى الجهات المسؤولة."
+
+msgid "recDetection"
+msgstr "عزّز الكشف المبكر: توعية المجتمع والمرافق بتعريفات الإشارات والإبلاغ في الوقت المناسب."
+
+msgid "Receipt → triage (hours)"
+msgstr "الاستلام ← الفرز (ساعات)"
+
+msgid "received"
+msgstr "تاريخ الاستلام"
+
+msgid "Received"
+msgstr "تاريخ الاستلام"
+
+msgid "Recently closed (30 days)"
+msgstr "مغلقة مؤخرًا (30 يومًا)"
+
+msgid "recIncompleteEras"
+msgstr "تابع {{n}} حدثًا مفتوحًا بإجراءات استجابة مبكرة متأخرة أكثر من 7 أيام."
+
+msgid "recipients"
+msgstr "المستلمون"
+
+msgid "Recipients"
+msgstr "المستلمون"
+
+msgid "recNotification"
+msgstr "اضمن الإخطار خلال 24 ساعة: وضّح خطوط الإبلاغ واستخدم التطبيق كقناة إخطار."
+
+msgid "Recognised surveillance sources searched during enrichment. Sources marked \"via route\" are reached through DHIS2 routes (server-side). Press \"Create connections\" after adding or changing sources. Restricted sources (GPHIN, EIOS, ProMED) need an account: set the API URL, then the credential."
+msgstr "Recognised surveillance sources searched during enrichment. المصدرs marked \"via route\" are reached through DHIS2 routes (server-side). Press \"إنشاء connections\" after adding or changing sources. Restricted sources (GPHIN, EIOS, ProMED) need an account: set the API الرابط, then the credential."
+
+msgid "recommendations"
+msgstr "التوصيات"
+
+msgid "Recommendations"
+msgstr "التوصيات"
+
+msgid "Record a bottleneck first: each corrective action is linked to a bottleneck."
+msgstr "سجّل معوقًا أولًا: كل إجراء تصحيحي مرتبط بمعوق."
+
+msgid "records"
+msgstr "السجلات"
+
+msgid "Records"
+msgstr "السجلات"
+
+msgid "recResponse"
+msgstr "أكمل إجراءات الاستجابة المبكرة السبعة خلال 7 أيام: جهّز فرق الاستجابة السريعة وأدوات أخذ العينات والتمويل السريع."
+
+msgid "recReview"
+msgstr "أجرِ مراجعات للإجراءات المبكرة لعدد أكبر من الأحداث للتعلم من كل استجابة."
+
+msgid "refresh"
+msgstr "تحديث"
+
+msgid "Refresh"
+msgstr "تحديث"
+
+msgid "Refresh frequency"
+msgstr "تحديث frequency"
+
+msgid "refreshed"
+msgstr "تم تحديث البيانات."
+
+msgid "region"
+msgstr "الإقليم"
+
+msgid "Region"
+msgstr "الإقليم"
+
+msgid "register"
+msgstr "السجل"
+
+msgid "Register"
+msgstr "السجل"
+
+msgid "Registered users"
+msgstr "المستخدمون المسجلون"
+
+msgid "related"
+msgstr "المرتبطة"
+
+msgid "Related"
+msgstr "المرتبطة"
+
+msgid "Related signals"
+msgstr "الإشارات ذات الصلة"
+
+msgid "Related to"
+msgstr "مرتبطة بـ"
+
+msgid "relatedDays"
+msgstr "نافذة الرجوع (أيام)"
+
+msgid "relatedLevel"
+msgstr "نفس المنطقة عند مستوى الوحدة التنظيمية"
+
+msgid "relatedNone"
+msgstr "لا توجد إشارات مرتبطة."
+
+msgid "relatedSettings"
+msgstr "الإشارات ذات الصلة"
+
+msgid "relatedSuggest"
+msgstr "إشارات مشابهة (نفس الخطر والمنطقة، ±{{d}} يومًا)"
+
+msgid "relatedSuggestHelp"
+msgstr "تلقائيally found: same hazard or hazard group, same area, detected within {{d}} days of this signal, any stage. Link them or mark as duplicate."
+
+msgid "relDuplicate"
+msgstr "تكرار لـ"
+
+msgid "reliability"
+msgstr "موثوقية المصدر"
+
+msgid "Reliable"
+msgstr "موثوق"
+
+msgid "relRelated"
+msgstr "مرتبطة بـ"
+
+msgid "remaining"
+msgstr "المتبقي"
+
+msgid "Remaining"
+msgstr "المتبقي"
+
+msgid "remove"
+msgstr "إزالة"
+
+msgid "Remove"
+msgstr "إزالة"
+
+msgid "Remove \"{{what}}\"? This cannot be undone."
+msgstr "إزالة \"{{what}}\"? This cannot be undone."
+
+msgid "Reopen"
+msgstr "إعادة الفتح"
+
+msgid "reopenReason"
+msgstr "لماذا إعادة الفتح؟"
+
+msgid "report"
+msgstr "تقرير"
+
+msgid "Report"
+msgstr "تقرير"
+
+msgid "Report a new signal"
+msgstr "الإبلاغ عن إشارة جديدة"
+
+msgid "Report added to {{key}} as a new source."
+msgstr "أضيف التقرير إلى {{key}} كمصدر جديد."
+
+msgid "reported"
+msgstr "مبلّغ"
+
+msgid "Reported"
+msgstr "مبلّغ"
+
+msgid "reporter"
+msgstr "المُبلِّغ"
+
+msgid "Reporter"
+msgstr "المُبلِّغ"
+
+msgid "Reporter name"
+msgstr "اسم المُبلِّغ"
+
+msgid "Reporter organisation"
+msgstr "جهة المُبلِّغ"
+
+msgid "Reporter phone"
+msgstr "هاتف المُبلِّغ"
+
+msgid "reporterName"
+msgstr "اسم المُبلِّغ"
+
+msgid "reporterOrg"
+msgstr "جهة المُبلِّغ"
+
+msgid "reporterPhone"
+msgstr "هاتف المُبلِّغ"
+
+msgid "reportOrg"
+msgstr "اسم المنظمة على التقارير"
+
+msgid "Reports"
+msgstr "التقارير"
+
+msgid "Reports and emails"
+msgstr "تقريرs and emails"
+
+msgid "reportSettings"
+msgstr "تقريرs and emails"
+
+msgid "reportText"
+msgstr "ماذا حدث؟ (كما ورد)"
+
+msgid "Request confirmation from another sector (notify)"
+msgstr "طلب تأكيد من قطاع آخر (إشعار)"
+
+msgid "requestSector"
+msgstr "طلب تأكيد من قطاع آخر (إشعار)"
+
+msgid "reset"
+msgstr "إعادة تعيين"
+
+msgid "Reset"
+msgstr "إعادة تعيين"
+
+msgid "Reset Annex A categories"
+msgstr "إعادة تعيين Annex A categories"
+
+msgid "resetAnnexA"
+msgstr "إعادة تعيين Annex A categories"
+
+msgid "Respond 7 d"
+msgstr "الاستجابة 7 أيام"
+
+msgid "respond7"
+msgstr "الاستجابة 7 أيام"
+
+msgid "response"
+msgstr "الاستجابة"
+
+msgid "Response"
+msgstr "الاستجابة"
+
+msgid "Response ≤ 7 days"
+msgstr "الاستجابة ≤ 7 أيام"
+
+msgid "Response met"
+msgstr "تحقيق الاستجابة"
+
+msgid "Response started"
+msgstr "بدء الاستجابة"
+
+msgid "response7"
+msgstr "الاستجابة ≤ 7 أيام"
+
+msgid "responseDone"
+msgstr "اكتمال الاستجابة المبكرة"
+
+msgid "responseMet"
+msgstr "تحقيق الاستجابة"
+
+msgid "responseNarr"
+msgstr "سرد الاستجابة المبكرة: كيف حُددت تواريخ الإجراءات؟"
+
+msgid "responseStart"
+msgstr "بدء الاستجابة"
+
+msgid "responsible"
+msgstr "الفريق / الشخص المسؤول"
+
+msgid "Responsible institution"
+msgstr "المؤسسة المسؤولة"
+
+msgid "Responsible person"
+msgstr "الشخص المسؤول"
+
+msgid "Responsible team / person"
+msgstr "الفريق / الشخص المسؤول"
+
+msgid "responsibleInstitution"
+msgstr "المؤسسة المسؤولة"
+
+msgid "responsiblePerson"
+msgstr "الشخص المسؤول"
+
+msgid "Restricted"
+msgstr "مقيد"
+
+msgid "result"
+msgstr "النتيجة"
+
+msgid "Result"
+msgstr "النتيجة"
+
+msgid "results"
+msgstr "النتائج"
+
+msgid "Results"
+msgstr "النتائج"
+
+msgid "results717"
+msgstr "نتائج 7-1-7"
+
+msgid "Review"
+msgstr "المراجعة"
+
+msgid "Review date"
+msgstr "تاريخ المراجعة"
+
+msgid "reviewAndStatus"
+msgstr "إجراء مبكر review and event status"
+
+msgid "reviewDate"
+msgstr "تاريخ المراجعة"
+
+msgid "reviewDefaults"
+msgstr "مراجعة المتابعة الافتراضية (أيام)"
+
+msgid "reviewHeld"
+msgstr "إجراء مبكر review held"
+
+msgid "risk"
+msgstr "الخطورة"
+
+msgid "Risk"
+msgstr "الخطورة"
+
+msgid "Risk assessment"
+msgstr "تقييم المخاطر"
+
+msgid "Risk communication"
+msgstr "الإبلاغ عن المخاطر"
+
+msgid "Risk decision taken"
+msgstr "اتخاذ قرار"
+
+msgid "Risk is high or very high"
+msgstr "خطورة عالية أو عالية جدًا"
+
+msgid "Risk level"
+msgstr "مستوى الخطورة"
+
+msgid "Risk register"
+msgstr "سجل المخاطر"
+
+msgid "Risk tools"
+msgstr "أدوات المخاطر"
+
+msgid "riskAssessment"
+msgstr "تقييم المخاطر"
+
+msgid "riskLevel"
+msgstr "مستوى الخطورة"
+
+msgid "riskRegister"
+msgstr "سجل تقييم مخاطر الأحداث"
+
+msgid "role"
+msgstr "الدور"
+
+msgid "Role"
+msgstr "الدور"
+
+msgid "Route code (advanced)"
+msgstr "المسار code (advanced)"
+
+msgid "RRT deployment"
+msgstr "نشر فريق الاستجابة السريعة"
+
+msgid "rule"
+msgstr "القاعدة"
+
+msgid "Rule"
+msgstr "القاعدة"
+
+msgid "Rule name"
+msgstr "اسم القاعدة"
+
+msgid "ruleFilterHazard"
+msgstr "فئات الخطر"
+
+msgid "ruleFilterRisk"
+msgstr "الحد الأدنى للخطورة"
+
+msgid "ruleLevel"
+msgstr "مستوى الوحدة"
+
+msgid "ruleMin"
+msgstr "الحد الأدنى للحالات"
+
+msgid "ruleName"
+msgstr "اسم القاعدة"
+
+msgid "Rules run on the aggregate weekly data. A signal is created once per rule, organisation unit and week; running again updates it."
+msgstr "تعمل القواعد على البيانات الأسبوعية المجمعة. إشارة واحدة لكل قاعدة ووحدة وأسبوع."
+
+msgid "rulesIntro"
+msgstr "يتم فحص تذكيرات التأخير عند فتح منسق للتطبيق (لا يوجد مؤقت خادم في تطبيقات DHIS2)؛ تذكير واحد لكل إشارة في كل مرحلة."
+
+msgid "ruleTrigger"
+msgstr "عند"
+
+msgid "ruleType"
+msgstr "نوع العتبة"
+
+msgid "ruleValue"
+msgstr "القيمة"
+
+msgid "ruleWeeks"
+msgstr "أسابيع الأساس"
+
+msgid "Run"
+msgstr "تشغيل"
+
+msgid "Run enrichment automatically when a signal is advanced at triage"
+msgstr "تشغيل الإثراء تلقائيًا عند تقدم الإشارة في الفرز"
+
+msgid "Run threshold scan now"
+msgstr "تشغيل فحص العتبات"
+
+msgid "runs"
+msgstr "تشغيلات"
+
+msgid "runScan"
+msgstr "تشغيل فحص العتبات"
+
+msgid "s717"
+msgstr "التوقيت 7-1-7"
+
+msgid "s717Detection"
+msgstr "الكشف ≤ 7 أيام"
+
+msgid "s717Notification"
+msgstr "الإخطار ≤ يوم"
+
+msgid "s717Response"
+msgstr "الاستجابة المبكرة ≤ 7 أيام"
+
+msgid "same area"
+msgstr "نفس المنطقة"
+
+msgid "Same area at org unit level"
+msgstr "نفس المنطقة عند مستوى الوحدة التنظيمية"
+
+msgid "same day"
+msgstr "نفس اليوم"
+
+msgid "same hazard"
+msgstr "نفس الخطر"
+
+msgid "same hazard group"
+msgstr "نفس مجموعة الخطر"
+
+msgid "same location"
+msgstr "نفس الموقع"
+
+msgid "sameDay"
+msgstr "نفس اليوم"
+
+msgid "Sample collection"
+msgstr "جمع العينات"
+
+msgid "Sandbox (testing)"
+msgstr "بيئة تجريبية (اختبار)"
+
+msgid "save"
+msgstr "حفظ"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Save connection"
+msgstr "حفظ connection"
+
+msgid "saved"
+msgstr "تم الحفظ."
+
+msgid "Saved in DHIS2 and read by the connector at its next check. Press Save at the top after changing."
+msgstr "حفظd in DHIS2 and read by the connector at its next check. Press حفظ at the top after changing."
+
+msgid "Saved."
+msgstr "تم الحفظ."
+
+msgid "Saved. Press \"Create / update connections\" after saving the configuration."
+msgstr "حفظd. Press \"إنشاء / update connections\" after saving the configuration."
+
+msgid "Saved. Signal moved to {{stage}}."
+msgstr "تم الحفظ. انتقلت الإشارة إلى {{stage}}."
+
+msgid "Scan finished: {{c}} new, {{u}} updated, {{s}} skipped."
+msgstr "انتهى الفحص: {{c}} جديدة، {{u}} محدثة، {{s}} متجاهلة."
+
+msgid "scanDone"
+msgstr "انتهى الفحص: {{c}} جديدة، {{u}} محدثة، {{s}} متجاهلة."
+
+msgid "scanning"
+msgstr "فحص {{i}}/{{n}}…"
+
+msgid "Scanning {{i}}/{{n}}…"
+msgstr "فحص {{i}}/{{n}}…"
+
+msgid "scanPreview"
+msgstr "معاينة فحص العتبات"
+
+msgid "scanPreviewSummary"
+msgstr "سيتم إنشاء {{c}} إشارة جديدة ({{h}} تاريخية تُغلق تلقائيًا إذا تم الاختيار)؛ {{s}} موجودة مسبقًا."
+
+msgid "Schedule"
+msgstr "الجدول"
+
+msgid "Schedule it every minute (cron or systemd timer). The frequency set above decides when it actually imports:"
+msgstr "جدولّه كل دقيقة (cron أو مؤقت systemd). التكرار أعلاه يحدد متى يستورد فعليًا:"
+
+msgid "search"
+msgstr "بحث"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Search sources and summarise with AI"
+msgstr "بحث sources and summarise with AI"
+
+msgid "Search sources only"
+msgstr "بحث sources only"
+
+msgid "Searches PubMed, WHO Disease Outbreak News, WHO regional feeds, ECDC, outbreak news and media for this hazard and area, then (optionally) asks the AI model what is relevant. Results are stored on the signal. AI output must be verified before use."
+msgstr "بحثes PubMed, WHO Disease Outbreak News, WHO regional feeds, ECDC, outbreak news and media for this hazard and area, then (optionally) asks the AI model what is relevant. Results are stored on the signal. AI output must be verified before use."
+
+msgid "sector"
+msgstr "القطاع"
+
+msgid "Sector"
+msgstr "القطاع"
+
+msgid "sectors"
+msgstr "القطاعات المعنية"
+
+msgid "Sectors involved"
+msgstr "القطاعات المعنية"
+
+msgid "seedDefaults"
+msgstr "القيم الافتراضية من مجموعة البيانات"
+
+msgid "Select a signal above."
+msgstr "اختر إشارة"
+
+msgid "Select incidents to include"
+msgstr "اختر incidents to include"
+
+msgid "selectBottleneck"
+msgstr "معوّق"
+
+msgid "selectIncidents"
+msgstr "اختر incidents to include"
+
+msgid "send"
+msgstr "إرسال"
+
+msgid "Send"
+msgstr "إرسال"
+
+msgid "Send a test email"
+msgstr "إرسال بريد تجريبي"
+
+msgid "Send automatic notifications"
+msgstr "إشعارات تلقائية"
+
+msgid "Send notification"
+msgstr "إرسال إشعار"
+
+msgid "Send test to"
+msgstr "إرسال إلى"
+
+msgid "sentBy"
+msgstr "بواسطة {{user}}"
+
+msgid "Setup"
+msgstr "التثبيت"
+
+msgid "Setup and readiness"
+msgstr "التثبيت والجاهزية"
+
+msgid "setupTitle"
+msgstr "التثبيت والجاهزية"
+
+msgid "Seven early response actions"
+msgstr "إجراءات الاستجابة المبكرة السبعة"
+
+msgid "Severe acute respiratory infection"
+msgstr "عدوى تنفسية حادة وخيمة"
+
+msgid "Severity"
+msgstr "الشدة"
+
+msgid "Shaded bars show the target windows: 7 days from emergence to detect, 1 day to notify, 7 days to complete the early response. Hover the dots for details."
+msgstr "تُظهر الأشرطة المظللة نوافذ الأهداف: 7 أيام من الظهور للكشف، ويوم للإخطار، و7 أيام لإكمال الاستجابة المبكرة. مرّر فوق النقاط للتفاصيل."
+
+msgid "Short summary, e.g. \"5 cases of watery diarrhoea in a village\""
+msgstr "ملخص قصير"
+
+msgid "showing"
+msgstr "{{n}} من {{total}}"
+
+msgid "Showing {{n}} of {{total}}"
+msgstr "{{n}} من {{total}}"
+
+msgid "signal"
+msgstr "إشارة"
+
+msgid "Signal"
+msgstr "إشارة"
+
+msgid "Signal {{key}} created."
+msgstr "تم إنشاء الإشارة {{key}}."
+
+msgid "Signal / event"
+msgstr "الإشارة / الحدث"
+
+msgid "Signal becomes overdue"
+msgstr "تأخر الإشارة"
+
+msgid "Signal created"
+msgstr "إنشاء إشارة"
+
+msgid "Signal dashboard"
+msgstr "لوحة الإشارات"
+
+msgid "Signal definition"
+msgstr "تعريف الإشارة"
+
+msgid "Signal definitions"
+msgstr "تعريفات الإشارات"
+
+msgid "Signal enters stage"
+msgstr "دخول مرحلة"
+
+msgid "Signal key to link"
+msgstr "رمز الإشارة"
+
+msgid "Signal management"
+msgstr "إدارة الإشارات"
+
+msgid "Signal management executive summary"
+msgstr "الملخص التنفيذي لإدارة الإشارات"
+
+msgid "Signal program installed"
+msgstr "البرنامج مثبت"
+
+msgid "Signal report"
+msgstr "تقرير الإشارة"
+
+msgid "signalDefinition"
+msgstr "تعريف الإشارة"
+
+msgid "signalEvent"
+msgstr "الإشارة / الحدث"
+
+msgid "Signals"
+msgstr "الإشارات"
+
+msgid "Signals assessed"
+msgstr "إشارات تم تقييمها"
+
+msgid "Signals by district"
+msgstr "الإشارات حسب المديرية"
+
+msgid "Signals by hazard"
+msgstr "الإشارات حسب الخطر"
+
+msgid "Signals by hazard group"
+msgstr "حسب فئة الخطر"
+
+msgid "Signals by origin system"
+msgstr "حسب المنشأ"
+
+msgid "Signals by region"
+msgstr "حسب الإقليم"
+
+msgid "Signals by region; dots: open high and very high risk events"
+msgstr "الإشارات حسب الإقليم؛ النقاط: أحداث مفتوحة عالية/عالية جدًا"
+
+msgid "Signals by source channel"
+msgstr "حسب المصدر"
+
+msgid "Signals imported"
+msgstr "إشارات imported"
+
+msgid "Signals received"
+msgstr "الإشارات المستلمة"
+
+msgid "Signals received over time"
+msgstr "الإشارات المستلمة عبر الزمن"
+
+msgid "Signals received per week"
+msgstr "الإشارات أسبوعيًا"
+
+msgid "signalsAssessed"
+msgstr "إشارات تم تقييمها"
+
+msgid "signalsByHazard"
+msgstr "الإشارات حسب الخطر"
+
+msgid "signalsPerPeriod"
+msgstr "الإشارات المستلمة عبر الزمن"
+
+msgid "Similar signals (same hazard and area, ±{{d}} days)"
+msgstr "إشارات مشابهة (نفس الخطر والمنطقة، ±{{d}} يومًا)"
+
+msgid "Skip articles EIOS marks as duplicates of one already imported"
+msgstr "تخطِّي المقالات التي يعلّمها EIOS كمكررات لمقال مستورد مسبقًا"
+
+msgid "skipped"
+msgstr "متخطّى"
+
+msgid "Skipped"
+msgstr "متخطّى"
+
+msgid "Skipped automatically when further exposure is unlikely (question 1 = No)."
+msgstr "Skipped automatically when further exposure is unlikely (question 1 = لا)."
+
+msgid "sla"
+msgstr "المهلة"
+
+msgid "SLA"
+msgstr "المهلة"
+
+msgid "slaDetection"
+msgstr "الظهور ← الكشف (أيام)"
+
+msgid "slaNotification"
+msgstr "الكشف ← الإخطار (ساعات)"
+
+msgid "slaResponse"
+msgstr "الإخطار ← اكتمال الاستجابة (أيام)"
+
+msgid "slaRisk"
+msgstr "التحقق ← التقييم (ساعات)"
+
+msgid "slaTriage"
+msgstr "الاستلام ← الفرز (ساعات)"
+
+msgid "slaVerification"
+msgstr "الفرز ← التحقق (ساعات)"
+
+msgid "slaWarn"
+msgstr "تنبيه عند (% من الهدف)"
+
+msgid "smtpMissing"
+msgstr "خادم البريد (SMTP) غير مُعدّ في إعدادات DHIS2."
+
+msgid "Societal"
+msgstr "مجتمعي"
+
+msgid "source"
+msgstr "المصدر"
+
+msgid "Source"
+msgstr "المصدر"
+
+msgid "Source article"
+msgstr "المصدر article"
+
+msgid "Source name"
+msgstr "المصدر name"
+
+msgid "Source reliability"
+msgstr "موثوقية المصدر"
+
+msgid "sourceArticle"
+msgstr "المصدر article"
+
+msgid "sourceName"
+msgstr "المصدر name"
+
+msgid "Sources"
+msgstr "المصدرs"
+
+msgid "sourcesIntro"
+msgstr "Recognised surveillance sources searched during enrichment. المصدرs marked \"via route\" are reached through DHIS2 routes (server-side). Press \"إنشاء connections\" after adding or changing sources. Restricted sources (GPHIN, EIOS, ProMED) need an account: set the API الرابط, then the credential."
+
+msgid "Spread"
+msgstr "الانتشار"
+
+msgid "Staff EWAR bulletin pack. Not scheduled public dissemination. Confirm figures before sharing."
+msgstr "مسودة سردية للموظفين. ليست نشرة عامة. أكد الأرقام قبل المشاركة."
+
+msgid "stage"
+msgstr "المرحلة"
+
+msgid "Stage"
+msgstr "المرحلة"
+
+msgid "Stage changed from {{from}} to {{to}}"
+msgstr "تغيرت المرحلة من {{from}} إلى {{to}}"
+
+msgid "stageClock"
+msgstr "مهلة المرحلة الحالية"
+
+msgid "stageWas"
+msgstr "تغيرت المرحلة من {{from}} إلى {{to}}"
+
+msgid "status"
+msgstr "الحالة"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "statusF"
+msgstr "الحالة"
+
+msgid "Storm / cyclone"
+msgstr "عاصفة / إعصار"
+
+msgid "Strengthen early detection: community and health-facility sensitisation on signal definitions, and timely IBS reporting."
+msgstr "عزّز الكشف المبكر: توعية المجتمع والمرافق بتعريفات الإشارات والإبلاغ في الوقت المناسب."
+
+msgid "Stuck"
+msgstr "Stuck"
+
+msgid "subheading"
+msgstr "عنوان فرعي"
+
+msgid "Subheading"
+msgstr "عنوان فرعي"
+
+msgid "subject"
+msgstr "الموضوع"
+
+msgid "Subject"
+msgstr "الموضوع"
+
+msgid "Suggested from: {{w}} – check and save"
+msgstr "مقترح من: {{w}} – تحقق واحفظ"
+
+msgid "suggestedActions"
+msgstr "الإجراءات الفورية المحددة مسبقًا (حدد لإنشائها)"
+
+msgid "suggestedFrom"
+msgstr "مقترح من: {{w}} – تحقق واحفظ"
+
+msgid "Suspected diphtheria"
+msgstr "اشتباه خناق"
+
+msgid "Suspected measles / rash illness"
+msgstr "اشتباه حصبة / مرض طفحي"
+
+msgid "Suspected meningitis"
+msgstr "اشتباه التهاب السحايا"
+
+msgid "Suspected mpox"
+msgstr "اشتباه جدري القردة"
+
+msgid "Suspected plague"
+msgstr "اشتباه طاعون"
+
+msgid "Suspected zoonosis (e.g. RVF, avian influenza)"
+msgstr "اشتباه مرض حيواني المنشأ (مثل حمى الوادي المتصدع، إنفلونزا الطيور)"
+
+msgid "Sync now"
+msgstr "مزامنة الآن"
+
+msgid "Sync requested"
+msgstr "طُلبت المزامنة"
+
+msgid "Sync requested: the connector will run within a minute."
+msgstr "طُلبت المزامنة: سيعمل الموصل خلال دقيقة."
+
+msgid "synthesisTitle"
+msgstr "تقرير تجميعي 7-1-7"
+
+msgid "synthIntro"
+msgstr "يلخّص هذا التقرير أداء 7-1-7 لـ {{n}} حدث(أحداث) صحة عامة ({{p}})، بما في ذلك التوقيت والمعوقات والممكّنات والإجراءات التصحيحية، لإثراء التخطيط والتمويل."
+
+msgid "tab717"
+msgstr "7-1-7"
+
+msgid "tabAi"
+msgstr "الذكاء الاصطناعي"
+
+msgid "tabContacts"
+msgstr "جهات الاتصال"
+
+msgid "tabDefinitions"
+msgstr "تعريفات الإشارات"
+
+msgid "tabEios"
+msgstr "EIOS"
+
+msgid "tabGeneral"
+msgstr "عام"
+
+msgid "tabHazards"
+msgstr "المخاطر والقطاعات"
+
+msgid "tabHistory"
+msgstr "السجل"
+
+msgid "tabIbs"
+msgstr "قواعد العتبات"
+
+msgid "tabRisk"
+msgstr "أدوات المخاطر"
+
+msgid "tabRules"
+msgstr "قواعد الإشعار"
+
+msgid "tabSla"
+msgstr "المهل"
+
+msgid "tabSources"
+msgstr "المصادر"
+
+msgid "tabTemplates"
+msgstr "قوالب البريد"
+
+msgid "tabUsers"
+msgstr "المستخدمون والأدوار"
+
+msgid "target"
+msgstr "الهدف"
+
+msgid "Target"
+msgstr "الهدف"
+
+msgid "Target end"
+msgstr "الهدف end"
+
+msgid "Target met"
+msgstr "تحقق الهدف"
+
+msgid "Target not met"
+msgstr "لم يتحقق الهدف"
+
+msgid "Target start"
+msgstr "الهدف start"
+
+msgid "Target timeframe"
+msgstr "الإطار الزمني"
+
+msgid "targetEnd"
+msgstr "الهدف end"
+
+msgid "targetMet"
+msgstr "تحقق الهدف"
+
+msgid "targetNotMet"
+msgstr "لم يتحقق الهدف"
+
+msgid "targetStart"
+msgstr "الهدف start"
+
+msgid "taxonomyHelp"
+msgstr "Annex A categories are loaded by default. إضافة national categories and map each to an Annex A category so results stay comparable."
+
+msgid "taxonomyTitle"
+msgstr "معوّق and enabler taxonomy (7-1-7 الكلiance, Annex A)"
+
+msgid "Technological"
+msgstr "تقني"
+
+msgid "template"
+msgstr "القالب"
+
+msgid "Template"
+msgstr "القالب"
+
+msgid "Template name"
+msgstr "اسم القالب"
+
+msgid "templateLang"
+msgstr "اللغة"
+
+msgid "templateName"
+msgstr "اسم القالب"
+
+msgid "Term"
+msgstr "المدى"
+
+msgid "termImmediate"
+msgstr "إجراءات for immediate implementation"
+
+msgid "termLong"
+msgstr "إجراءات for longer-term planning and funding"
+
+msgid "termQuestion"
+msgstr "فوري or long-term"
+
+msgid "test"
+msgstr "اختبار"
+
+msgid "Test"
+msgstr "اختبار"
+
+msgid "Test the credentials, then preview what would be imported:"
+msgstr "اختبار the credentials, then preview what would be imported:"
+
+msgid "Text colour"
+msgstr "لون النص"
+
+msgid "textColor"
+msgstr "لون النص"
+
+msgid "The credential is stored in the DHIS2 route only (not in the app configuration) and sent as an HTTP header to the source."
+msgstr "تُحفظ بيانات الاعتماد في مسار DHIS2 فقط (وليس في إعدادات التطبيق) وتُرسل كرأس HTTP إلى المصدر."
+
+msgid "The CSV needs at least the columns \"name\" and \"email\"."
+msgstr "يحتاج ملف CSV إلى العمودين «name» و«email» على الأقل."
+
+msgid "The earliest of these dates counts as notification. System notification timestamp: {{d}}."
+msgstr "أقرب هذه التواريخ يُعد إخطارًا. طابع وقت إخطار النظام: {{d}}."
+
+msgid "The early response completion date is the latest date among the applicable actions. Actions are also set automatically: ERA2 when the risk assessment is saved, and the matching action when an operational action is completed."
+msgstr "The early response completion date is the latest date among the applicable actions. إجراءات are also set automatically: ERA2 when the risk assessment is saved, and the matching action when an operational action is completed."
+
+msgid "The EIOS client secret and the DHIS2 token stay in the .env file on the server. They are never stored in DHIS2 or shown in the app."
+msgstr "يبقى سر عميل EIOS ورمز DHIS2 في ملف .env على الخادم. لا يُحفظان في DHIS2 ولا يُعرضان في التطبيق."
+
+msgid "The end date is before the start date."
+msgstr "تاريخ الانتهاء يسبق تاريخ البدء."
+
+msgid "The file has no rows."
+msgstr "الملف لا يحتوي على صفوف."
+
+msgid "The hazard is guessed from EIOS categories and the title; triage can correct it."
+msgstr "يُخمَّن الخطر من فئات EIOS والعنوان؛ يمكن تصحيحه في الفرز."
+
+msgid "The image is embedded in the message. Some email services (e.g. Gmail) block embedded images: an image link (URL) is more reliable."
+msgstr "The image is embedded in the message. Some email services (e.g. Gmail) block embedded images: an image link (الرابط) is more reliable."
+
+msgid "The key is sent once to DHIS2 and stored in the route's authentication. It is never shown again or saved in the app configuration. Leave empty to keep the current key."
+msgstr "يُرسل المفتاح مرة واحدة إلى DHIS2 ويُحفظ في مصادقة المسار. لن يُعرض مرة أخرى ولن يُحفظ في إعدادات التطبيق. اتركه فارغًا للإبقاء على المفتاح الحالي."
+
+msgid "The signal program is not installed yet. A configuration admin must install the metadata from Setup."
+msgstr "البرنامج غير مثبت بعد. يجب على مسؤول الإعدادات التثبيت من صفحة التثبيت."
+
+msgid "theme"
+msgstr "المحور"
+
+msgid "Theme"
+msgstr "المحور"
+
+msgid "These open signals look similar (same hazard, area and dates). What do you want to do?"
+msgstr "هذه الإشارات المفتوحة متشابهة (نفس الخطر والمنطقة والتواريخ). ماذا تريد أن تفعل؟"
+
+msgid "This report summarises 7-1-7 performance for {{n}} public health event(s) ({{p}}), including timeliness, bottlenecks, enablers and corrective actions, to inform planning and financing."
+msgstr "يلخّص هذا التقرير أداء 7-1-7 لـ {{n}} حدث(أحداث) صحة عامة ({{p}})، بما في ذلك التوقيت والمعوقات والممكّنات والإجراءات التصحيحية، لإثراء التخطيط والتمويل."
+
+msgid "This signal is restricted or confidential: enrichment is disabled (can be allowed in Configuration › AI)."
+msgstr "This signal is restricted or confidential: enrichment is disabled (can be allowed in الإعدادات › AI)."
+
+msgid "threshold"
+msgstr "العتبة"
+
+msgid "Threshold"
+msgstr "العتبة"
+
+msgid "Threshold rule disabled"
+msgstr "قاعدة معطلة"
+
+msgid "Threshold rules (IBS)"
+msgstr "قواعد العتبات"
+
+msgid "Threshold scan preview"
+msgstr "معاينة فحص العتبات"
+
+msgid "Threshold trigger"
+msgstr "تجاوز العتبة"
+
+msgid "Threshold type"
+msgstr "نوع العتبة"
+
+msgid "timeframe"
+msgstr "الإطار الزمني"
+
+msgid "timeline"
+msgstr "السجل الزمني"
+
+msgid "Timeline"
+msgstr "السجل الزمني"
+
+msgid "timeline717"
+msgstr "الخط الزمني 7-1-7"
+
+msgid "timeline717Help"
+msgstr "تُظهر الأشرطة المظللة نوافذ الأهداف: 7 أيام من الظهور للكشف، ويوم للإخطار، و7 أيام لإكمال الاستجابة المبكرة. مرّر فوق النقاط للتفاصيل."
+
+msgid "Timeliness"
+msgstr "المهل"
+
+msgid "title"
+msgstr "العنوان"
+
+msgid "Title"
+msgstr "العنوان"
+
+msgid "titleHint"
+msgstr "ملخص قصير"
+
+msgid "tl_action"
+msgstr "إجراءات"
+
+msgid "tl_enrich"
+msgstr "الإثراء"
+
+msgid "tl_link"
+msgstr "روابط / مصادر"
+
+msgid "tl_notify"
+msgstr "الرسائل"
+
+msgid "tl_other"
+msgstr "أخرى"
+
+msgid "tl_review"
+msgstr "المراجعة"
+
+msgid "tl_risk"
+msgstr "الخطورة"
+
+msgid "tl_s717"
+msgstr "7-1-7"
+
+msgid "tl_stage"
+msgstr "سير العمل"
+
+msgid "to"
+msgstr "إلى"
+
+msgid "To"
+msgstr "إلى"
+
+msgid "To be completed by the 7-1-7 focal point after the review meeting."
+msgstr "أضف استنتاجات أو استخدم «صياغة بالذكاء الاصطناعي»."
+
+msgid "today"
+msgstr "اليوم"
+
+msgid "Tool"
+msgstr "الأداة"
+
+msgid "Top priority"
+msgstr "أولوية عليا"
+
+msgid "Top-priority bottlenecks and corrective actions"
+msgstr "معوقات ذات أولوية عليا"
+
+msgid "topPriority"
+msgstr "أولوية عليا"
+
+msgid "topPriorityBottlenecks"
+msgstr "معوقات ذات أولوية عليا"
+
+msgid "Total bottlenecks"
+msgstr "المجموع bottlenecks"
+
+msgid "Total enablers"
+msgstr "المجموع enablers"
+
+msgid "Total events"
+msgstr "المجموع events"
+
+msgid "totalBottlenecks"
+msgstr "المجموع bottlenecks"
+
+msgid "totalEnablers"
+msgstr "المجموع enablers"
+
+msgid "totalEvents"
+msgstr "المجموع events"
+
+msgid "tpl_bulletin"
+msgstr "نشرة EWAR الأسبوعية (مسودة)"
+
+msgid "tpl_ear"
+msgstr "مراجعة الإجراءات المبكرة"
+
+msgid "tpl_executive"
+msgstr "التقرير التنفيذي"
+
+msgid "tpl_operational"
+msgstr "الملخص التشغيلي"
+
+msgid "tpl_performance"
+msgstr "الأداء: الخطر والموقع والأشخاص"
+
+msgid "tpl_qira"
+msgstr "تقرير QIRA"
+
+msgid "tpl_signal"
+msgstr "تقرير الإشارة"
+
+msgid "tpl_synthesis"
+msgstr "تقرير تجميعي 7-1-7"
+
+msgid "Transferred to event / incident management"
+msgstr "أحيلت لإدارة الحدث"
+
+msgid "transitionDone"
+msgstr "تم الحفظ. انتقلت الإشارة إلى {{stage}}."
+
+msgid "Transport accident / mass casualty"
+msgstr "حادث نقل / إصابات جماعية"
+
+msgid "trend"
+msgstr "الاتجاه"
+
+msgid "Trend"
+msgstr "الاتجاه"
+
+msgid "Trend by"
+msgstr "الاتجاه حسب"
+
+msgid "Trends in 7-1-7 performance"
+msgstr "اتجاهات 7-1-7"
+
+msgid "trends717"
+msgstr "اتجاهات 7-1-7"
+
+msgid "triage"
+msgstr "الفرز"
+
+msgid "Triage"
+msgstr "الفرز"
+
+msgid "Triage → verification (hours)"
+msgstr "الفرز ← التحقق (ساعات)"
+
+msgid "Triage outcome"
+msgstr "نتيجة الفرز"
+
+msgid "Triage signal"
+msgstr "فرز الإشارة"
+
+msgid "triaged"
+msgstr "تم الفرز"
+
+msgid "Triaged"
+msgstr "تم الفرز"
+
+msgid "triageHelpIbs"
+msgstr "لإشارات العتبة: هل هو خطأ إدخال؟ هل الموقع صحيح؟ هل القيمة متسقة مع الأسابيع السابقة؟"
+
+msgid "triageOutcome"
+msgstr "نتيجة الفرز"
+
+msgid "trigCreated"
+msgstr "إنشاء إشارة"
+
+msgid "trigDecision"
+msgstr "اتخاذ قرار"
+
+msgid "Trigger"
+msgstr "المشغّل"
+
+msgid "trigHighRisk"
+msgstr "خطورة عالية أو عالية جدًا"
+
+msgid "trigOverdue"
+msgstr "تأخر الإشارة"
+
+msgid "trigStage"
+msgstr "دخول مرحلة"
+
+msgid "type"
+msgstr "النوع"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "Unassigned"
+msgstr "غير مسندة"
+
+msgid "uncategorised"
+msgstr "غير مصنّف"
+
+msgid "Uncategorised"
+msgstr "غير مصنّف"
+
+msgid "underline"
+msgstr "تسطير"
+
+msgid "Underline"
+msgstr "تسطير"
+
+msgid "Unexplained deaths / cluster of illness"
+msgstr "وفيات غير مفسرة / تجمع حالات"
+
+msgid "unknown"
+msgstr "غير معروف"
+
+msgid "Unknown"
+msgstr "غير معروف"
+
+msgid "Unknown / under assessment"
+msgstr "غير معروف / قيد التقييم"
+
+msgid "Unreliable"
+msgstr "غير موثوق"
+
+msgid "Unusual animal deaths or abortions"
+msgstr "نفوق أو إجهاض حيواني غير معتاد"
+
+msgid "Unusual vector density"
+msgstr "كثافة نواقل غير معتادة"
+
+msgid "Unverified"
+msgstr "غير المؤكدة"
+
+msgid "unverifiedOnly"
+msgstr "غير المؤكدة"
+
+msgid "Upcoming reviews"
+msgstr "المراجعات القادمة"
+
+msgid "upcomingReviews"
+msgstr "المراجعات القادمة"
+
+msgid "Update early response actions"
+msgstr "تحديث early response actions"
+
+msgid "Upload image"
+msgstr "رفع image"
+
+msgid "url"
+msgstr "الرابط"
+
+msgid "URL"
+msgstr "الرابط"
+
+msgid "Use another existing DHIS2 route, e.g. one already configured on this server. Default: sig-ai."
+msgstr "Use another existing DHIS2 route, e.g. one already configured on this server. افتراضي: sig-ai."
+
+msgid "user"
+msgstr "المستخدم"
+
+msgid "User"
+msgstr "المستخدم"
+
+msgid "User groups"
+msgstr "مجموعات المستخدمين"
+
+msgid "userGroupsL"
+msgstr "مجموعات المستخدمين"
+
+msgid "username"
+msgstr "اسم المستخدم"
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "usernames, comma separated"
+msgstr "أسماء المستخدمين مفصولة بفواصل"
+
+msgid "usernamesHint"
+msgstr "أسماء المستخدمين مفصولة بفواصل"
+
+msgid "Users & roles"
+msgstr "المستخدمون والأدوار"
+
+msgid "usersIntro"
+msgstr "العضوية في مجموعات DHIS2 هذه تمنح الأدوار. النطاق الجغرافي يأتي من الوحدات التنظيمية لكل مستخدم."
+
+msgid "usersL"
+msgstr "المستخدمون المسجلون"
+
+msgid "Vaccination"
+msgstr "تطعيم"
+
+msgid "Value"
+msgstr "القيمة"
+
+msgid "Vector control"
+msgstr "مكافحة النواقل"
+
+msgid "verification"
+msgstr "التحقق"
+
+msgid "Verification"
+msgstr "التحقق"
+
+msgid "Verification → risk assessment (hours)"
+msgstr "التحقق ← التقييم (ساعات)"
+
+msgid "Verification method"
+msgstr "طريقة التحقق"
+
+msgid "Verification outcome"
+msgstr "نتيجة التحقق"
+
+msgid "verificationF"
+msgstr "التحقق"
+
+msgid "verified"
+msgstr "تم التحقق"
+
+msgid "Verified"
+msgstr "تم التحقق"
+
+msgid "Verified - true"
+msgstr "مؤكدة"
+
+msgid "Verified at"
+msgstr "تاريخ التحقق"
+
+msgid "Verified by"
+msgstr "تحقق بواسطة"
+
+msgid "Verified true"
+msgstr "المؤكدة"
+
+msgid "verifiedAt"
+msgstr "تاريخ التحقق"
+
+msgid "verifiedBy"
+msgstr "تحقق بواسطة"
+
+msgid "verifiedOnly"
+msgstr "المؤكدة"
+
+msgid "verifMethod"
+msgstr "طريقة التحقق"
+
+msgid "verifOutcome"
+msgstr "نتيجة التحقق"
+
+msgid "Verify signal"
+msgstr "التحقق من الإشارة"
+
+msgid "version"
+msgstr "الإصدار"
+
+msgid "Version"
+msgstr "الإصدار"
+
+msgid "Very high"
+msgstr "عالية جدًا"
+
+msgid "via route"
+msgstr "عبر المسار"
+
+msgid "viaRoute"
+msgstr "عبر المسار"
+
+msgid "View imported signals"
+msgstr "عرض imported signals"
+
+msgid "viewBoard"
+msgstr "لوحة"
+
+msgid "viewData"
+msgstr "فتح البيانات"
+
+msgid "viewList"
+msgstr "قائمة"
+
+msgid "viewMap"
+msgstr "خريطة"
+
+msgid "Village, site or place detail"
+msgstr "القرية أو الموقع"
+
+msgid "Viral haemorrhagic fever"
+msgstr "حمى نزفية فيروسية"
+
+msgid "vs {{p}}"
+msgstr "مقارنة بـ {{p}}"
+
+msgid "vsPeriod"
+msgstr "مقارنة بـ {{p}}"
+
+msgid "Warn at (% of target)"
+msgstr "تنبيه عند (% من الهدف)"
+
+msgid "WASH"
+msgstr "المياه والصرف الصحي والنظافة"
+
+msgid "Water and sanitation"
+msgstr "المياه والصرف الصحي"
+
+msgid "Water contamination"
+msgstr "تلوث المياه"
+
+msgid "weekly"
+msgstr "الإشارات أسبوعيًا"
+
+msgid "Weekly EWAR narrative (draft — verify before distribution)."
+msgstr "سرد أسبوعي لنظام الإنذار المبكر (مسودة — تحقق قبل التوزيع)."
+
+msgid "Weeks to scan"
+msgstr "عدد الأسابيع للفحص"
+
+msgid "weeksToScan"
+msgstr "عدد الأسابيع للفحص"
+
+msgid "What happened? (report as received)"
+msgstr "ماذا حدث؟ (كما ورد)"
+
+msgid "What is shared with external sources and the AI model"
+msgstr "ما يُشارك مع المصادر الخارجية ونموذج الذكاء الاصطناعي"
+
+msgid "When"
+msgstr "عند"
+
+msgid "When was it done?"
+msgstr "متى أُنجز؟"
+
+msgid "whenDone"
+msgstr "متى أُنجز؟"
+
+msgid "Which bottlenecks delayed action, and which enablers helped?"
+msgstr "أي المعوقات أخّرت العمل، وأي الممكّنات ساعدت؟"
+
+msgid "Which corrective actions are needed, who leads them and by when?"
+msgstr "ما الإجراءات التصحيحية اللازمة، ومن يقودها ومتى؟"
+
+msgid "Which long-term actions need planning or funding?"
+msgstr "ما الإجراءات طويلة الأجل التي تحتاج تخطيطًا أو تمويلًا؟"
+
+msgid "Which milestones were met or missed, and why?"
+msgstr "أي المعالم تحققت أو فاتت، ولماذا؟"
+
+msgid "WHO validity criteria: source, triangulation, epidemiology, clinical picture, consistency, spread."
+msgstr "معايير منظمة الصحة العالمية: المصدر، التثليث، الوبائيات، الصورة السريرية، الاتساق، الانتشار."
+
+msgid "whoCriteria"
+msgstr "معايير منظمة الصحة العالمية: المصدر، التثليث، الوبائيات، الصورة السريرية، الاتساق، الانتشار."
+
+msgid "Why is this action not applicable?"
+msgstr "لماذا لا ينطبق هذا الإجراء؟"
+
+msgid "Why reopen?"
+msgstr "لماذا إعادة الفتح؟"
+
+msgid "Workflow"
+msgstr "سير العمل"
+
+msgid "workload"
+msgstr "عبء العمل (الإجراءات المتخذة)"
+
+msgid "Workload (actions taken)"
+msgstr "عبء العمل (الإجراءات المتخذة)"
+
+msgid "Write 5-8 short bullet points (key findings and recommended actions) for a \"{{kind}}\" in {{lang}}, based only on these figures:"
+msgstr "اكتب 5–8 نقاط قصيرة (نتائج رئيسية وإجراءات موصى بها) لـ «{{kind}}» باللغة {{lang}}، استنادًا فقط إلى هذه الأرقام:"
+
+msgid "year"
+msgstr "سنة"
+
+msgid "Year"
+msgstr "سنة"
+
+msgid "Year-over-year change in events meeting the full target"
+msgstr "سنة-over-year change in events meeting the full target"
+
+msgid "yes"
+msgstr "نعم"
+
+msgid "Yes"
+msgstr "نعم"
+
+msgid "Yes (completed)"
+msgstr "Yes (completed)"
+
+msgid "You are a public health analyst writing for ministry leadership. Write concise, factual narrative from the figures provided. Do not invent numbers."
+msgstr "أنت محلل صحة عامة تكتب لقيادة الوزارة. اكتب نصًا موجزًا وواقعيًا من الأرقام المقدمة. لا تخترع أرقامًا."
+
+msgid "You belong to a signal user group"
+msgstr "أنت عضو في مجموعة إشارات"
+
+msgid "You do not have access to this page."
+msgstr "ليست لديك صلاحية الوصول إلى هذه الصفحة."
+
+msgid "your role cannot do this"
+msgstr "دورك لا يسمح بذلك"
+
+msgid "Metadata found"
+msgstr "تم العثور على البيانات الوصفية"
+
+msgid "Metadata not found"
+msgstr "لم يتم العثور على البيانات الوصفية"
+
+msgid "Metadata check denied by server"
+msgstr "رفض الخادم التحقق من البيانات الوصفية"
+
+msgid "Metadata check failed due to network or server error"
+msgstr "فشل التحقق من البيانات الوصفية بسبب الشبكة أو الخادم"
+
+msgid "Metadata response had an unexpected schema"
+msgstr "بنية استجابة البيانات الوصفية غير متوقعة"
+
+msgid "Metadata check failed"
+msgstr "فشل التحقق من البيانات الوصفية"
+
+msgid "Metadata check pending"
+msgstr "التحقق من البيانات الوصفية قيد الانتظار"
+
+msgid "Signal access"
+msgstr "صلاحية الوصول إلى الإشارات"
+
+msgid "Ask a DHIS2 administrator to assign your approved Signal user group, then reload this page."
+msgstr "اطلب من مسؤول DHIS2 إضافتك إلى مجموعة الإشارات المعتمدة، ثم أعد تحميل الصفحة."
+
+msgid "Assign selected org units"
+msgstr "إسناد الوحدات التنظيمية المحددة"
+
+msgid "Preview and select organisation units"
+msgstr "معاينة الوحدات التنظيمية واختيارها"
+
+msgid "Selected organisation units assigned."
+msgstr "تم إسناد الوحدات التنظيمية المحددة."
+
+msgid "Cases data incomplete"
+msgstr "بيانات الحالات غير مكتملة"
+
+msgid "The case list is not complete; no partial results are shown."
+msgstr "قائمة الحالات غير مكتملة؛ لن يتم عرض نتائج جزئية."
+
+msgid "Daily cases incomplete"
+msgstr "بيانات الحالات اليومية غير مكتملة"
+
+msgid "A complete, authorized case read is required to calculate daily cases."
+msgstr "يلزم إجراء قراءة كاملة ومصرح بها للحالات لحساب الحالات اليومية."
+
+msgid "The Cases program is not installed."
+msgstr "برنامج الحالات غير مثبت."
+
+msgid "Daily cases metadata"
+msgstr "البيانات الوصفية للحالات اليومية"
+
+msgid "The Tracker read is incomplete."
+msgstr "قراءة Tracker غير مكتملة."
+
+msgid "Reports unavailable"
+msgstr "التقارير غير متاحة"
+
+msgid "The Tracker read is incomplete. Refresh after scope and pagination errors are resolved before viewing or exporting official reports."
+msgstr "قراءة Tracker غير مكتملة. حدّث الصفحة بعد معالجة أخطاء النطاق وترقيم الصفحات قبل عرض التقارير الرسمية أو تصديرها."
+
+msgid "Configuration requires an administrator-approved role. Ask your DHIS2 administrator to review your access, then reload."
+msgstr "يتطلب الإعداد دورًا معتمدًا من المسؤول. اطلب من مسؤول DHIS2 مراجعة صلاحياتك ثم أعد تحميل الصفحة."
+
+msgid "You do not have access to create signals. Ask a DHIS2 administrator to review your approved Signal role, then refresh."
+msgstr "ليست لديك صلاحية إنشاء الإشارات. اطلب من مسؤول DHIS2 مراجعة دور الإشارات المعتمد لك ثم حدّث الصفحة."
+
+msgid "Your account is not in a Signal user group yet. Ask a DHIS2 administrator to review your approved Signal role, then refresh."
+msgstr "حسابك ليس ضمن مجموعة إشارات بعد. اطلب من مسؤول DHIS2 مراجعة دور الإشارات المعتمد لك ثم حدّث الصفحة."
+
+msgid "Open Setup to review metadata and organisation-unit readiness. Ask a DHIS2 administrator to assign your approved Signal user group. Then open Incoming reports and use New report. Triage is done on that queue. A report that passes triage becomes a signal."
+msgstr "افتح الإعداد لمراجعة البيانات الوصفية وجاهزية الوحدات التنظيمية. اطلب من مسؤول DHIS2 إضافتك إلى مجموعة الإشارات المعتمدة. بعد ذلك افتح التقارير الواردة واختر بلاغًا جديدًا. يجري الفرز في قائمة الانتظار، ويصبح البلاغ إشارة بعد اجتياز الفرز."
+
+msgid "Open Setup diagnostics"
+msgstr "فتح تشخيصات الإعداد"
+
+msgid "A confidential signal ({{key}}) needs your attention. Open it in DHIS2 to see the details:"
+msgstr "إشارة سرية ({{key}}) تحتاج إلى انتباهك. افتحها في DHIS2 للاطلاع على التفاصيل:"
+
+msgid "Add a bottleneck first, then link corrective actions to it."
+msgstr "أضف عائقًا أولًا، ثم اربط به الإجراءات التصحيحية."
+
+msgid "Add bottleneck or enabler"
+msgstr "إضافة عائق أو عامل تمكين"
+
+msgid "Another administrator is saving the configuration. Try again in a minute."
+msgstr "مسؤول آخر يحفظ الإعدادات الآن. حاول مرة أخرى بعد دقيقة."
+
+msgid "Bottleneck or enabler"
+msgstr "عائق أو عامل تمكين"
+
+msgid "Bottlenecks and enablers"
+msgstr "العوائق وعوامل التمكين"
+
+msgid "Category (7-1-7 taxonomy)"
+msgstr "الفئة (تصنيف 7-1-7)"
+
+msgid "Check these fields: {{fields}}"
+msgstr "تحقق من هذه الحقول: {{fields}}"
+
+msgid "Completed on"
+msgstr "اكتمل في"
+
+msgid "Configuration not saved: {{errors}}"
+msgstr "لم تُحفظ الإعدادات: {{errors}}"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Delete or relink its corrective actions first."
+msgstr "احذف إجراءاته التصحيحية أو اربطها بعائق آخر أولًا."
+
+msgid "Deleted."
+msgstr "تم الحذف."
+
+msgid "Discard changes"
+msgstr "تجاهل التغييرات"
+
+msgid "Discard your changes?"
+msgstr "هل تريد تجاهل تغييراتك؟"
+
+msgid "Early response complete: all seven actions are done or not applicable. Reassess the risk, or record the review and close."
+msgstr "اكتملت الاستجابة المبكرة: الإجراءات السبعة منجزة أو غير منطبقة. أعد تقييم المخاطر، أو سجّل المراجعة وأغلق."
+
+msgid "End date"
+msgstr "تاريخ الانتهاء"
+
+msgid "Export is disabled: not every signal could be loaded. Reload the page and try again."
+msgstr "التصدير معطّل: تعذّر تحميل جميع الإشارات. أعد تحميل الصفحة وحاول مرة أخرى."
+
+msgid "Give a reason."
+msgstr "اذكر السبب."
+
+msgid "Institution"
+msgstr "المؤسسة"
+
+msgid "Keep editing"
+msgstr "متابعة التحرير"
+
+msgid "Linked bottleneck"
+msgstr "العائق المرتبط"
+
+msgid "No bottlenecks or enablers recorded."
+msgstr "لا توجد عوائق أو عوامل تمكين مسجلة."
+
+msgid "No corrective actions recorded."
+msgstr "لا توجد إجراءات تصحيحية مسجلة."
+
+msgid "Not every signal could be loaded from the server. Lists show the signals that loaded; totals may be too low and exports are disabled until a complete reload succeeds."
+msgstr "تعذّر تحميل جميع الإشارات من الخادم. تعرض القوائم الإشارات التي تم تحميلها؛ قد تكون المجاميع أقل من الحقيقة، والتصدير معطّل حتى ينجح تحميل كامل."
+
+msgid "Opportunities"
+msgstr "الفرص"
+
+msgid "Partial data"
+msgstr "بيانات جزئية"
+
+msgid "Start date"
+msgstr "تاريخ البدء"
+
+msgid "The configuration was changed by {{user}} after you opened it. Reload the page and apply your changes again."
+msgstr "قام {{user}} بتغيير الإعدادات بعد أن فتحتها. أعد تحميل الصفحة وطبّق تغييراتك مرة أخرى."
+
+msgid "Timeframe"
+msgstr "الإطار الزمني"
+
+msgid "[Signal {{key}}] Confidential signal update"
+msgstr "[إشارة {{key}}] تحديث إشارة سرية"
+
+msgid "another user"
+msgstr "مستخدم آخر"
+
+msgid "Discarded and duplicate"
+msgstr "المستبعدة والمكررة"
+
+msgid "Open record"
+msgstr "فتح السجل"
+
+msgid "Public-health alerts"
+msgstr "تنبيهات الصحة العامة"
+
+msgid "Queues"
+msgstr "قوائم الانتظار"
+
+msgid "Review the count against expected morbidity or mortality."
+msgstr "قارن العدد بالمراضة أو الوفيات المتوقعة."
+
+msgid "The saved record is highlighted in this list."
+msgstr "السجل المحفوظ مميز في هذه القائمة."
+
+msgid "Verified events"
+msgstr "الأحداث المؤكدة"
+
+msgid "The new owner was not notified: {{e}}"
+msgstr "لم يتم إخطار المسؤول الجديد: {{e}}"
+
+msgid "Confidential signal"
+msgstr "إشارة سرية"
+
+msgid "QIRA rules replaced"
+msgstr "تم استبدال قواعد QIRA"
+
+msgid "Only the signal key and a link are sent, and only to the triage, assessor and manager groups and to named DHIS2 users. Contacts and other email addresses are not used."
+msgstr "يُرسل رمز الإشارة ورابط فقط، وفقط إلى مجموعات الفرز والتقييم والإدارة وإلى مستخدمي DHIS2 المحددين بالاسم. لا تُستخدم جهات الاتصال وعناوين البريد الإلكتروني الأخرى."
+
+msgid "Some saved QIRA scoring rules are not valid, so scoring uses the default QIRA rules. Ask an administrator to review Configuration → Risk."
+msgstr "بعض قواعد تقييم QIRA المحفوظة غير صالحة، لذا يستخدم التقييم قواعد QIRA الافتراضية. اطلب من المسؤول مراجعة الإعدادات ← المخاطر."
+
+msgid "Some saved QIRA scoring rules are not valid. They stay as saved, but scoring uses the default QIRA rules until they are fixed here."
+msgstr "بعض قواعد تقييم QIRA المحفوظة غير صالحة. تبقى كما حُفظت، لكن التقييم يستخدم قواعد QIRA الافتراضية حتى يتم تصحيحها هنا."
+
+msgid "A DHIS2 administrator creates one route per source in the Route Manager app, with the code and URL below and any credentials. This app only checks and runs them."
+msgstr "ينشئ مسؤول DHIS2 مسارًا لكل مصدر في تطبيق Route Manager، بالرمز والرابط أدناه وأي بيانات اعتماد. هذا التطبيق يتحقق منها ويشغّلها فقط."
+
+msgid "AI calls go through a DHIS2 route so the API key stays server-side. A DHIS2 administrator creates the route in the Route Manager app; this app never asks for or stores the key."
+msgstr "تمر طلبات الذكاء الاصطناعي عبر مسار DHIS2 حتى يبقى مفتاح API على الخادم. ينشئ مسؤول DHIS2 المسار في تطبيق Route Manager؛ ولا يطلب هذا التطبيق المفتاح أو يحفظه أبدًا."
+
+msgid "External enrichment sources (RSS, APIs). Every source runs through a DHIS2 route, which keeps credentials server-side."
+msgstr "مصادر الإثراء الخارجية (RSS وواجهات API). يمر كل مصدر عبر مسار DHIS2 يحفظ بيانات الاعتماد على الخادم."
+
+msgid "The only internet host the app loads from. Leave empty for maps without background tiles."
+msgstr "المضيف الوحيد على الإنترنت الذي يحمّل منه التطبيق. اتركه فارغًا لخرائط بلا خلفية."
+
+msgid "Check connections"
+msgstr "التحقق من الاتصالات"
+
+msgid "Check route"
+msgstr "التحقق من المسار"
+
+msgid "Map tile attribution"
+msgstr "إسناد مربعات الخريطة"
+
+msgid "Map tile server URL"
+msgstr "رابط خادم مربعات الخريطة"
+
+msgid "Not saved: {{key}} could not be updated, so this report was not marked as its duplicate. Check that you can edit {{key}}. ({{error}})"
+msgstr "لم يُحفظ: تعذّر تحديث {{key}}، لذا لم يُعلَّم هذا البلاغ كنسخة مكررة منه. تحقق من أنك تستطيع تعديل {{key}}. ({{error}})"
+
+msgid "Not every signal is loaded. Reload the page and try again."
+msgstr "لم يتم تحميل جميع الإشارات. أعد تحميل الصفحة وحاول مرة أخرى."
+
+msgid "The list field is not installed on this server yet. Import the updated metadata package first."
+msgstr "حقل القائمة غير مثبت على هذا الخادم بعد. استورد حزمة البيانات الوصفية المحدثة أولاً."
+
+msgid "{{d}} of {{n}} signals updated"
+msgstr "تم تحديث {{d}} من {{n}} إشارة"
+
+msgid "List field filled: {{n}} signals updated. Lists now page on the server."
+msgstr "تم ملء حقل القائمة: تم تحديث {{n}} إشارة. أصبحت القوائم تُقسَّم إلى صفحات على الخادم."
+
+msgid "Server-side list paging"
+msgstr "تقسيم القوائم إلى صفحات على الخادم"
+
+
+msgid "Off. After importing the updated metadata package, fill the list field once so lists load one page at a time. This writes to every signal that needs it ({{n}} now)."
+msgstr "غير مفعّل. بعد استيراد حزمة البيانات الوصفية المحدثة، املأ حقل القائمة مرة واحدة لتُحمَّل القوائم صفحة تلو الأخرى. يكتب ذلك في كل إشارة تحتاج إليه ({{n}} حالياً)."
+
+msgid "Fill list field"
+msgstr "ملء حقل القائمة"
+
+msgid "Paused: {{n}} signals have an out-of-date list field, for example after an edit outside this app. Lists use the loaded signals until you fill the list field again."
+msgstr "متوقف مؤقتاً: لدى {{n}} إشارة حقل قائمة غير محدث، مثلاً بعد تعديل خارج هذا التطبيق. تستخدم القوائم الإشارات المحمّلة حتى تملأ حقل القائمة مرة أخرى."
+
+msgid "On since {{at}}."
+msgstr "مفعّل منذ {{at}}."
+
+msgid "Country code and time zone set"
+msgstr "تم تحديد رمز البلد والمنطقة الزمنية"
+
+msgid "Until a time zone is set the browser time zone is used."
+msgstr "إلى أن يتم تحديد منطقة زمنية تُستخدم منطقة المتصفح الزمنية."
+
+msgid "Enrichment source routes created"
+msgstr "تم إنشاء مسارات مصادر الإثراء"
+
+msgid "Could not check routes with this account."
+msgstr "تعذر فحص المسارات بهذا الحساب."
+
+msgid "Server-side list paging (SIG List field filled)"
+msgstr "تقسيم القوائم على الخادم (تم ملء حقل SIG List)"
+
+msgid "Import the metadata, then an administrator fills the list field once in Configuration → General."
+msgstr "استورد البيانات الوصفية ثم يملأ المسؤول حقل القائمة مرة واحدة في الإعدادات ← عام."
+
+msgid "e.g. Africa/Cairo, Asia/Aden, UTC (empty: the browser time zone)"
+msgstr "مثال: Africa/Cairo أو Asia/Aden أو UTC (فارغ: منطقة المتصفح الزمنية)"
+
+msgid "No default rules could be created. Check the aggregate data set above."
+msgstr "تعذر إنشاء قواعد افتراضية. تحقق من مجموعة البيانات المجمعة أعلاه."
+
+msgid "{{n}} selected"
+msgstr "تم تحديد {{n}}"
+
+msgid "Reassign…"
+msgstr "إعادة التعيين…"
+
+msgid "Export selection"
+msgstr "تصدير التحديد"
+
+msgid "Clear selection"
+msgstr "مسح التحديد"
+
+msgid "Selected signals"
+msgstr "الإشارات المحددة"
+
+msgid "Select all on this page"
+msgstr "تحديد الكل في هذه الصفحة"
+
+msgid "Select {{key}}"
+msgstr "تحديد {{key}}"
+
+msgid "Reassign {{n}} signals"
+msgstr "إعادة تعيين {{n}} إشارة"
+
+msgid "{{n}} signals reassigned."
+msgstr "تمت إعادة تعيين {{n}} إشارة."
+
+msgid "The new owner was not notified for {{n}} signals."
+msgstr "لم يتم إشعار المالك الجديد لـ {{n}} إشارة."
+
+
+msgid "Leave empty to keep each signal’s priority."
+msgstr "اتركه فارغاً للإبقاء على أولوية كل إشارة."
+
+msgid "{{n}} signals were skipped: closed, already assigned to this owner, or changed since you selected them."
+msgstr "تم تخطي {{n}} إشارة: مغلقة أو معيّنة بالفعل لهذا المالك أو تغيّرت منذ تحديدها."
+
+msgid "Stopped after {{done}} of {{total}} signals: {{e}}. Those already written stay reassigned; try again to send the rest."
+msgstr "توقف بعد {{done}} من {{total}} إشارة: {{e}}. تبقى الإشارات المكتوبة معيّنة؛ حاول مرة أخرى لإرسال الباقي."
+
+msgid "None of the selected signals can be reassigned: they are closed or you may not reassign them."
+msgstr "لا يمكن إعادة تعيين أي من الإشارات المحددة: إما مغلقة أو لا يحق لك إعادة تعيينها."
+
+msgid "You can select at most {{n}} signals; the rest of this page was not selected."
+msgstr "يمكنك تحديد {{n}} إشارة كحد أقصى؛ لم يتم تحديد بقية هذه الصفحة."
+
+msgid "{{n}} selected signals are skipped: they are closed or you may not reassign them."
+msgstr "تم تخطي {{n}} إشارة محددة: إما مغلقة أو لا يحق لك إعادة تعيينها."
+
+msgid "CFR % (verified deaths/cases)"
+msgstr "نسبة الوفيات إلى الحالات المؤكدة"
+
+
+msgid "Dashboard counts use detected date, falling back to enrollment date, and active region, hazard group, hazard, method, verification and status filters."
+msgstr "تستخدم إحصاءات لوحة المعلومات تاريخ الاكتشاف، أو تاريخ التسجيل عند غيابه، مع مرشحات المنطقة ومجموعة المخاطر والخطر والطريقة والتحقق والحالة النشطة."
+
+msgid "Delivery failed for {{channels}}"
+msgstr "تعذّر التسليم عبر {{channels}}"
+
+msgid "DHIS2 inbox"
+msgstr "صندوق وارد DHIS2"
+
+msgid "Recipients without email addresses: {{n}}"
+msgstr "المستلمون بلا عنوان بريد إلكتروني: {{n}}"
+
+msgid "Excluded by confidentiality rules: {{n}}"
+msgstr "المستلمون المستبعدون بموجب قواعد السرية: {{n}}"
+
+msgid "eligible"
+msgstr "eligible"
+
+msgid "unmapped"
+msgstr "unmapped"
+
+msgid "valid"
+msgstr "valid"
+
+msgid "accepted"
+msgstr "مقبولة"
+
+msgid "indicators"
+msgstr "المؤشرات"
+
+msgid "rejected"
+msgstr "مرفوضة"
+
+msgid "rules"
+msgstr "القواعد"
+
+msgid "External AI provider in use"
+msgstr "مزوّد ذكاء اصطناعي خارجي قيد الاستخدام"
+
+msgid "AI requests are sent to {{provider}}, an external service outside this DHIS2 server. Only the shared facts are sent (no reporter details), but check that your data protection rules allow it."
+msgstr "تُرسل طلبات الذكاء الاصطناعي إلى {{provider}}، وهي خدمة خارجية خارج خادم DHIS2 هذا. تُرسل المعلومات المشتركة فقط (دون بيانات المُبلِّغ)، لكن تحقق من أن قواعد حماية البيانات لديك تسمح بذلك."
+
+msgid "Choose a provider first."
+msgstr "اختر مزوّدًا أولًا."
+
+msgid "No provider selected"
+msgstr "لم يتم اختيار مزوّد"
+
+msgid "Local servers keep data on your network. Hosted providers receive the shared facts outside DHIS2."
+msgstr "تحتفظ الخوادم المحلية بالبيانات داخل شبكتك. أما المزوّدون المستضافون فيتلقّون المعلومات المشتركة خارج DHIS2."
+
+msgid "Contacts were saved, but their sharing could not be limited to the SIG groups. Check the sharing of the dataStore key signal-mgmt/contacts."
+msgstr "تم حفظ جهات الاتصال، لكن تعذّر حصر مشاركتها في مجموعات SIG. تحقق من مشاركة مفتاح dataStore ‏signal-mgmt/contacts."
+
+msgid "An IANA time zone such as UTC or Europe/Geneva (empty: the browser time zone)"
+msgstr "منطقة زمنية بصيغة IANA مثل UTC أو Europe/Geneva (فارغ: المنطقة الزمنية للمتصفح)"
+
+msgid "Neighbouring countries"
+msgstr "الدول المجاورة"
+
+msgid "Comma-separated names used by enrichment searches for cross-border context. Empty: no neighbour search."
+msgstr "أسماء مفصولة بفواصل تستخدمها عمليات بحث الإثراء للسياق العابر للحدود. فارغ: لا بحث عن الدول المجاورة."
+
+msgid "Restricted and confidential signals: the title, report and reporter details are stored so that only the triage, risk assessment and manager groups can read them."
+msgstr "الإشارات المقيدة والسرية: يُخزَّن العنوان والتقرير وبيانات المُبلِّغ بحيث لا تقرؤها إلا مجموعات الفرز وتقييم المخاطر والمديرين."
+
+msgid "This signal is restricted. Its title, report and reporter details are visible only to the triage, risk assessment and manager groups."
+msgstr "هذه الإشارة مقيدة. لا يظهر عنوانها وتقريرها وبيانات المُبلِّغ إلا لمجموعات الفرز وتقييم المخاطر والمديرين."
+
+msgid "Restricted source details"
+msgstr "تفاصيل المصادر المقيدة"
+
+msgid "restricted report"
+msgstr "تقرير مقيد"
+
+msgid "Moving reporter details and restricted content to the \"Restricted details\" stage…"
+msgstr "نقل بيانات المُبلِّغين والمحتوى المقيد إلى مرحلة \"التفاصيل المقيدة\"…"
+
+msgid "Some signals could not be migrated. The metadata was not finalised; fix the errors above and run the install again."
+msgstr "تعذّر ترحيل بعض الإشارات. لم تُستكمل البيانات الوصفية؛ أصلح الأخطاء أعلاه وأعد التثبيت."
+
+msgid "Access rules not applied"
+msgstr "لم تُطبَّق قواعد الوصول"
+
+msgid "Reporter details and restricted signals in the \"Restricted details\" stage"
+msgstr "بيانات المُبلِّغين والإشارات المقيدة في مرحلة \"التفاصيل المقيدة\""
+
+msgid "Run Install / update metadata: it moves existing reporter details and restricted content."
+msgstr "شغّل تثبيت / تحديث البيانات الوصفية: ينقل بيانات المُبلِّغين والمحتوى المقيد الموجودة."
+
+msgid "Configuration and app state protected by data store sharing"
+msgstr "الإعدادات وحالة التطبيق محمية بمشاركة مخزن البيانات"
+
+msgid "Run Install / update metadata to apply the sharing."
+msgstr "شغّل تثبيت / تحديث البيانات الوصفية لتطبيق المشاركة."

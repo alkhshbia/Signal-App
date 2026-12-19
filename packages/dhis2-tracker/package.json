@@ -1,0 +1,28 @@
+{
+  "name": "dhis2-tracker",
+  "version": "1.0.1",
+  "description": "DHIS2 Tracker import helpers and ID-map utilities for App Platform apps.",
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "dhis2",
+    "tracker",
+    "events"
+  ],
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "dependencies": {
+    "dhis2-data": "workspace:1.0.1"
+  },
+  "scripts": {
+    "test": "node --test src/*.test.js"
+  },
+  "type": "module"
+}

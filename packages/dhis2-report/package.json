@@ -1,0 +1,30 @@
+{
+  "name": "dhis2-report",
+  "version": "1.0.0",
+  "description": "CSV, PDF, Word and print export helpers for DHIS2 apps.",
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "dhis2",
+    "pdf",
+    "docx",
+    "csv",
+    "export"
+  ],
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./pdf": "./src/pdf.js",
+    "./docx": "./src/docx.js",
+    "./csv": "./src/csv.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test src/*.test.js"
+  },
+  "type": "module"
+}

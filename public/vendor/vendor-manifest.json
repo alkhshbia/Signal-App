@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "generatedFor": "SM-03",
+  "notice": "Browser assets are copied from the listed official npm package archives. SHA-256 values are for the shipped files. Source maps are excluded and stale sourceMappingURL comments were removed from jsPDF and Leaflet. Re-scan the complete candidate and release ZIP before release.",
+  "reviewer": "Independent review pending",
+  "assets": [
+    {
+      "name": "jspdf",
+      "version": "4.2.1",
+      "origin": "https://registry.npmjs.org/jspdf/-/jspdf-4.2.1.tgz",
+      "packageIntegrity": "sha512-YyAXyvnmjTbR4bHQRLzex3CuINCDlQnBqoSYyjJwTP2x9jDLuKDzy7aKUl0hgx3uhcl7xzg32agn5vlie6HIlQ==",
+      "license": "MIT",
+      "licenseFile": "jspdf.LICENSE",
+      "files": {
+        "jspdf.umd.min.js": "97cff153c9765f25b5bafb6938f33239fb98f3211759e1aa56ff9a5186c81649",
+        "jspdf.LICENSE": "dc388ec35ff463288cdde3588a36fd4ed12a45deff053243b37309acc9ef583b"
+      },
+      "scan": "Candidate dependency and ZIP scan pending. Baseline scan found jsPDF-related matches."
+    },
+    {
+      "name": "html2canvas",
+      "version": "1.4.1",
+      "origin": "https://registry.npmjs.org/html2canvas/-/html2canvas-1.4.1.tgz",
+      "packageShasum": "7cef1888311b5011d507794a066041b14669a543",
+      "license": "MIT",
+      "licenseFile": "html2canvas.LICENSE",
+      "files": {
+        "html2canvas.min.js": "e87e550794322e574a1fda0c1549a3c70dae5a93d9113417a429016838eab8cb",
+        "html2canvas.LICENSE": "86200ce4e92d9a22c41c8647a55f7a5fddff304ff89b4d36ecc699ed8c123d2c"
+      },
+      "scan": "Candidate dependency and ZIP scan pending."
+    },
+    {
+      "name": "leaflet",
+      "version": "1.9.4",
+      "origin": "https://registry.npmjs.org/leaflet/-/leaflet-1.9.4.tgz",
+      "packageShasum": "23fae724e282fa25745aff82ca4d394748db7d8d",
+      "license": "BSD-2-Clause",
+      "licenseFile": "leaflet.LICENSE",
+      "files": {
+        "leaflet.js": "dc71f8a6880bc3ca1bd9fa8dc5f1af48c702dc510b0a78240a07c5feed7ce935",
+        "leaflet.css": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
+        "images/layers-2x.png": "066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf",
+        "images/layers.png": "1dbbe9d028e292f36fcba8f8b3a28d5e8932754fc2215b9ac69e4cdecf5107c6",
+        "images/marker-icon-2x.png": "00179c4c1ee830d3a108412ae0d294f55776cfeb085c60129a39aa6fc4ae2528",
+        "images/marker-icon.png": "574c3a5cca85f4114085b6841596d62f00d7c892c7b03f28cbfa301deb1dc437",
+        "images/marker-shadow.png": "264f5c640339f042dd729062cfc04c17f8ea0f29882b538e3848ed8f10edb4da",
+        "leaflet.LICENSE": "53e8dc25862014e4324741ca18fbe3611e11d42ef69f59f86ea8c5389647d4cb"
+      },
+      "scan": "Candidate dependency and ZIP scan pending."
+    }
+  ]
+}

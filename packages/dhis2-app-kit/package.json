@@ -1,0 +1,54 @@
+{
+  "name": "dhis2-app-kit",
+  "version": "1.1.2",
+  "description": "Umbrella kit re-exporting dhis2-* workspace packages for DHIS2 App Platform apps.",
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "dhis2",
+    "app-platform",
+    "app-runtime",
+    "datastore"
+  ],
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "sideEffects": [
+    "**/*.css",
+    "**/*.module.css"
+  ],
+  "exports": {
+    ".": "./src/index.js",
+    "./api": "./src/api.js",
+    "./hooks": "./src/hooks.js",
+    "./components": "./src/components.js",
+    "./utils/time": "./src/time.js",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "dhis2-data": "workspace:1.0.1",
+    "dhis2-tracker": "workspace:1.0.1",
+    "dhis2-rules": "workspace:1.0.0",
+    "dhis2-scoring": "workspace:1.0.0",
+    "dhis2-notify": "workspace:1.0.0",
+    "dhis2-report": "workspace:1.0.0",
+    "dhis2-i18n-kit": "workspace:1.0.0",
+    "dhis2-permissions": "workspace:1.0.0",
+    "dhis2-ui-kit": "workspace:1.0.0"
+  },
+  "peerDependencies": {
+    "@dhis2/app-runtime": "^3.0.0",
+    "@dhis2/d2-i18n": "^1.1.0",
+    "@dhis2/ui": "^9.0.0 || ^10.0.0",
+    "prop-types": "^15.8.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "files": [
+    "src",
+    "d2.config.js",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test src/*.test.js"
+  },
+  "type": "module"
+}

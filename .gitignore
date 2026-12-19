@@ -1,9 +1,11 @@
-node_modules/
+# DHIS2 Platform
+node_modules
+.d2
+src/locales
+src/catalogs/
 build/
-.d2/
-*.zip
-.env
-connector/.env
-connector/lib/
+
+# Built distribution archives (copied to docs/artifacts)
+signal-management-*.zip
+
 .DS_Store
-src/locales/

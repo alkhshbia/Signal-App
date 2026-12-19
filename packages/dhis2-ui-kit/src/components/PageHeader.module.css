@@ -1,0 +1,22 @@
+.pageHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacers-dp12, 12px);
+    margin-bottom: var(--spacers-dp16, 16px);
+}
+
+.pageTitle {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--colors-grey900, #212934);
+}
+
+.pageActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacers-dp8, 8px);
+}

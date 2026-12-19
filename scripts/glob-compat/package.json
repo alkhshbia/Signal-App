@@ -1,0 +1,15 @@
+{
+    "name": "glob",
+    "version": "7.2.3-compat.1",
+    "private": true,
+    "description": "Build-time glob 7 API adapter backed by patched glob 14.0.6 (GHSA-c6wh-w8c3-cv3g).",
+    "license": "BSD-3-Clause",
+    "main": "index.js",
+    "files": [
+        "index.js"
+    ],
+    "dependencies": {
+        "glob14": "npm:glob@14.0.6",
+        "minimatch11": "npm:minimatch@^11.0.5"
+    }
+}

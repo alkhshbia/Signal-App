@@ -1,0 +1,189 @@
+.wrap {
+    margin-bottom: var(--spacers-dp8, 8px);
+}
+
+/* —— Checkpoint table (top) —— */
+.tableBlock {
+    margin: 0 0 16px;
+    border: 1px solid var(--colors-grey300, #e8edf2);
+    border-radius: 3px;
+    background: var(--colors-white, #fff);
+    overflow: hidden;
+}
+
+.tableTitle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 12px 14px 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--colors-grey900, #212934);
+}
+
+.clockIcon {
+    font-size: 14px;
+    line-height: 1;
+    color: var(--colors-grey600, #6c7787);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.table thead th {
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    color: var(--colors-grey700, #4a5768);
+    border-bottom: 1px solid var(--colors-grey300, #e8edf2);
+    background: var(--colors-grey050, #f9fafb);
+}
+
+.table thead th:first-child {
+    width: 180px;
+}
+
+.table tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--colors-grey200, #f3f5f7);
+    vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.rowClick {
+    cursor: pointer;
+}
+
+.rowClick:hover td {
+    background: var(--colors-grey050, #f9fafb);
+}
+
+.rowClick:focus-visible {
+    outline: 2px solid #2c6bed;
+    outline-offset: -2px;
+}
+
+.rowLocked {
+    cursor: default;
+}
+
+.when {
+    font-size: 13px;
+    color: var(--colors-grey700, #4a5768);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.event {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.dot {
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--colors-grey900, #212934);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.empty {
+    padding: 16px 14px;
+    font-size: 13px;
+    color: var(--colors-grey600, #6c7787);
+}
+
+/* —— Pill calendar chart —— */
+.chartBlock {
+    border: 1px solid var(--colors-grey300, #e8edf2);
+    border-radius: 3px;
+    background: var(--colors-white, #fff);
+    padding: 12px 12px 8px;
+}
+
+.chartTitle {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--colors-grey700, #4a5768);
+}
+
+.svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.axisLabel {
+    font-size: 11px;
+    fill: #6c7787;
+}
+
+.todayLabel {
+    font-size: 11px;
+    font-weight: 700;
+    fill: #c62828;
+}
+
+.pillText {
+    font-size: 11px;
+    font-weight: 700;
+    fill: #fff;
+    pointer-events: none;
+}
+
+.pillHit {
+    cursor: pointer;
+}
+
+.pillHit:focus {
+    outline: none;
+}
+
+.pillHit:focus rect {
+    stroke: #212934;
+    stroke-width: 2;
+}
+
+.tip {
+    margin-top: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+    color: var(--colors-grey900, #212934);
+    background: var(--colors-grey100, #f3f5f7);
+    border-radius: 3px;
+    border-left: 3px solid #1565c0;
+}
+
+.hint {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: var(--colors-grey600, #6c7787);
+}
+
+@media (max-width: 640px) {
+    .table thead th:first-child {
+        width: 120px;
+    }
+}

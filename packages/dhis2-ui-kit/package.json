@@ -1,0 +1,39 @@
+{
+  "name": "dhis2-ui-kit",
+  "version": "1.0.0",
+  "description": "Shared DHIS2 UI primitives: PageHeader, LoadingMask, EmptyState, toast hooks.",
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "dhis2",
+    "ui",
+    "react"
+  ],
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "sideEffects": [
+    "**/*.css",
+    "**/*.module.css"
+  ],
+  "exports": {
+    ".": "./src/index.js",
+    "./components": "./src/components/index.js",
+    "./hooks": "./src/hooks/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@dhis2/app-runtime": "^3.0.0",
+    "@dhis2/d2-i18n": "^1.1.0",
+    "@dhis2/ui": "^9.0.0 || ^10.0.0",
+    "prop-types": "^15.8.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "scripts": {
+    "test": "node --test src/**/*.test.js"
+  },
+  "type": "module"
+}

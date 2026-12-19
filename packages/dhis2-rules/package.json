@@ -1,0 +1,26 @@
+{
+  "name": "dhis2-rules",
+  "version": "1.0.0",
+  "description": "Threshold / IBS evaluation engine for DHIS2 aggregate weekly rules.",
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "dhis2",
+    "threshold",
+    "ibs",
+    "rules"
+  ],
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test src/*.test.js"
+  },
+  "type": "module"
+}
