@@ -1,6 +1,7 @@
 // UI strings in English, French and Arabic. Missing keys fall back to English, then to the key.
 import { OPTION_LABELS_EN } from './ids.js';
 import { EN as EN2, FR as FR2, AR as AR2 } from './i18n2.js';
+import { EN as EN3, FR as FR3, AR as AR3 } from './i18n3.js';
 
 const en = {
   appTitle: 'Signal management', appSubtitle: 'All-hazard, multisectoral signals: intake, triage, verification, risk assessment and response',
@@ -25,8 +26,8 @@ const en = {
   q1: 'Q1. Is the signal true?', q2: 'Q2. Has a credible source reported it (or two independent sources)?', q3: 'Q3. Does it meet at least one signal definition?', whoCriteria: 'WHO validity criteria: source, triangulation, epidemiology, clinical picture, consistency, spread.',
   verifOutcome: 'Verification outcome', verifMethod: 'Verification method', verifiedBy: 'Verified by', verifiedAt: 'Verified at', requestSector: 'Request confirmation from another sector (notify)',
   raTool: 'Tool', computedRisk: 'Computed risk', decidedRisk: 'Decided risk', override: 'Override justification', confidence: 'Confidence', justification: 'Justification', nextReview: 'Next review date', ihr: 'Consider IHR notification', participatingSectors: 'Participating sectors', drivenBy: 'Driven by: {d}', suggestedActions: 'Predefined immediate actions for this risk level (tick to create)', preVerification: 'Pre-verification assessment',
-  actionType: 'Action type', description: 'Description', responsible: 'Responsible team / person', due: 'Due', status: 'Status', completed: 'Completed', mandatory: 'Mandatory for early response', noActions: 'No early actions yet.', allActionsDone: 'All mandatory actions are complete. Reassess to decide Monitor or Close.',
-  closeReason: 'Closure reason', finalClass: 'Final classification', earWell: 'Early action review: what went well', earBottlenecks: 'Early action review: bottlenecks', reopenReason: 'Why reopen?', closeDisabled: 'Close needs a Close decision or all mandatory actions completed.',
+  actionType: 'Action type', description: 'Description', responsible: 'Responsible team / person', due: 'Due', status: 'Status', completed: 'Completed', allActionsDone: 'All mandatory actions are complete. Reassess to decide Monitor or Close.',
+  closeReason: 'Closure reason', reopenReason: 'Why reopen?', closeDisabled: 'Close needs a Close decision or all mandatory actions completed.',
   milestones: '7-1-7 milestones', emergence: 'Emergence (onset)', detected: 'Detected', notified: 'Notified', responseStart: 'Response started', responseDone: 'Early response completed', closed: 'Closed', interval: 'Interval', target: 'Target', actual: 'Actual',
   stageClock: 'Current stage clock', elapsed: 'Elapsed', remaining: 'Remaining', noClock: 'No clock in this stage',
   relatedNone: 'No linked signals.', linkKey: 'Signal key to link', linkType: 'Link type', relDuplicate: 'Duplicate of', relRelated: 'Related to',
@@ -71,8 +72,8 @@ const fr = {
   q1: 'Q1. Le signal est-il vrai ?', q2: 'Q2. Une source crédible l’a-t-elle rapporté (ou deux sources indépendantes) ?', q3: 'Q3. Répond-il à au moins une définition de signal ?', whoCriteria: 'Critères OMS : source, triangulation, épidémiologie, tableau clinique, cohérence, propagation.',
   verifOutcome: 'Résultat de la vérification', verifMethod: 'Méthode de vérification', verifiedBy: 'Vérifié par', verifiedAt: 'Vérifié le', requestSector: 'Demander la confirmation d’un autre secteur (notifier)',
   raTool: 'Outil', computedRisk: 'Risque calculé', decidedRisk: 'Risque retenu', override: 'Justification de la modification', confidence: 'Confiance', justification: 'Justification', nextReview: 'Prochaine revue', ihr: 'Envisager une notification RSI', participatingSectors: 'Secteurs participants', drivenBy: 'Déterminé par : {d}', suggestedActions: 'Actions immédiates prédéfinies pour ce niveau de risque (cocher pour créer)', preVerification: 'Évaluation avant vérification',
-  actionType: 'Type d’action', description: 'Description', responsible: 'Équipe / personne responsable', due: 'Échéance', status: 'Statut', completed: 'Terminé le', mandatory: 'Obligatoire pour la riposte précoce', noActions: 'Aucune action précoce.', allActionsDone: 'Toutes les actions obligatoires sont terminées. Réévaluez pour décider Suivi ou Fermeture.',
-  closeReason: 'Motif de fermeture', finalClass: 'Classification finale', earWell: 'Revue : ce qui a bien fonctionné', earBottlenecks: 'Revue : goulots d’étranglement', reopenReason: 'Pourquoi rouvrir ?', closeDisabled: 'La fermeture exige une décision « Fermer » ou toutes les actions obligatoires terminées.',
+  actionType: 'Type d’action', description: 'Description', responsible: 'Équipe / personne responsable', due: 'Échéance', status: 'Statut', completed: 'Terminé le', allActionsDone: 'Toutes les actions obligatoires sont terminées. Réévaluez pour décider Suivi ou Fermeture.',
+  closeReason: 'Motif de fermeture', reopenReason: 'Pourquoi rouvrir ?', closeDisabled: 'La fermeture exige une décision « Fermer » ou toutes les actions obligatoires terminées.',
   milestones: 'Jalons 7-1-7', emergence: 'Émergence (début)', detected: 'Détecté', notified: 'Notifié', responseStart: 'Riposte commencée', responseDone: 'Riposte précoce terminée', closed: 'Fermé', interval: 'Intervalle', target: 'Cible', actual: 'Réel',
   stageClock: 'Délai de l’étape en cours', elapsed: 'Écoulé', remaining: 'Restant', noClock: 'Pas de délai à cette étape',
   relatedNone: 'Aucun signal lié.', linkKey: 'Clé du signal à lier', linkType: 'Type de lien', relDuplicate: 'Doublon de', relRelated: 'Lié à',
@@ -114,8 +115,8 @@ const ar = {
   q1: 'س1. هل الإشارة صحيحة؟', q2: 'س2. هل أبلغ عنها مصدر موثوق (أو مصدران مستقلان)؟', q3: 'س3. هل تستوفي تعريفًا واحدًا على الأقل؟', whoCriteria: 'معايير منظمة الصحة العالمية: المصدر، التثليث، الوبائيات، الصورة السريرية، الاتساق، الانتشار.',
   verifOutcome: 'نتيجة التحقق', verifMethod: 'طريقة التحقق', verifiedBy: 'تحقق بواسطة', verifiedAt: 'تاريخ التحقق', requestSector: 'طلب تأكيد من قطاع آخر (إشعار)',
   raTool: 'الأداة', computedRisk: 'الخطورة المحسوبة', decidedRisk: 'الخطورة المعتمدة', override: 'مبرر التعديل', confidence: 'مستوى الثقة', justification: 'المبرر', nextReview: 'موعد المراجعة', ihr: 'النظر في الإخطار بموجب اللوائح الصحية الدولية', participatingSectors: 'القطاعات المشاركة', drivenBy: 'العوامل الحاسمة: {d}', suggestedActions: 'الإجراءات الفورية المحددة مسبقًا (حدد لإنشائها)', preVerification: 'تقييم قبل التحقق',
-  actionType: 'نوع الإجراء', description: 'الوصف', responsible: 'الفريق / الشخص المسؤول', due: 'الموعد', status: 'الحالة', completed: 'تاريخ الإنجاز', mandatory: 'إلزامي للاستجابة المبكرة', noActions: 'لا توجد إجراءات بعد.', allActionsDone: 'اكتملت كل الإجراءات الإلزامية. أعد التقييم لتقرير المتابعة أو الإغلاق.',
-  closeReason: 'سبب الإغلاق', finalClass: 'التصنيف النهائي', earWell: 'مراجعة: ما الذي نجح', earBottlenecks: 'مراجعة: العوائق', reopenReason: 'لماذا إعادة الفتح؟', closeDisabled: 'يتطلب الإغلاق قرار إغلاق أو اكتمال كل الإجراءات الإلزامية.',
+  actionType: 'نوع الإجراء', description: 'الوصف', responsible: 'الفريق / الشخص المسؤول', due: 'الموعد', status: 'الحالة', completed: 'تاريخ الإنجاز', allActionsDone: 'اكتملت كل الإجراءات الإلزامية. أعد التقييم لتقرير المتابعة أو الإغلاق.',
+  closeReason: 'سبب الإغلاق', reopenReason: 'لماذا إعادة الفتح؟', closeDisabled: 'يتطلب الإغلاق قرار إغلاق أو اكتمال كل الإجراءات الإلزامية.',
   milestones: 'معالم 7-1-7', emergence: 'الظهور (البدء)', detected: 'الكشف', notified: 'الإخطار', responseStart: 'بدء الاستجابة', responseDone: 'اكتمال الاستجابة المبكرة', closed: 'الإغلاق', interval: 'الفاصل', target: 'الهدف', actual: 'الفعلي',
   stageClock: 'مهلة المرحلة الحالية', elapsed: 'المنقضي', remaining: 'المتبقي', noClock: 'لا مهلة في هذه المرحلة',
   relatedNone: 'لا توجد إشارات مرتبطة.', linkKey: 'رمز الإشارة', linkType: 'نوع الربط', relDuplicate: 'تكرار لـ', relRelated: 'مرتبطة بـ',
@@ -154,7 +155,7 @@ const optFr = {
   verifMethod: { PHONE: 'Appel téléphonique', FIELD_VISIT: 'Visite de terrain', LAB: 'Laboratoire', OFFICIAL: 'Confirmation officielle', CROSS_SECTOR: 'Confirmation intersectorielle', DATA_CHECK: 'Contrôle des données (IBS)', OTHER: 'Autre' },
   raTool: { QIRA: 'QIRA', BASIC: 'Outil simple à 3 questions', RRA: 'Évaluation rapide des risques', JRA: 'Évaluation conjointe des risques' },
   decision: { EARLY_ACTION: 'Action précoce', MONITOR: 'Suivi', CLOSE: 'Fermer - aucune action' },
-  actionStatus: { PLANNED: 'Planifiée', IN_PROGRESS: 'En cours', COMPLETED: 'Terminée', CANCELLED: 'Annulée' },
+  actionStatus: { PLANNED: 'Planifiée', IN_PROGRESS: 'En cours', BLOCKED: 'Bloquée', COMPLETED: 'Terminée', CANCELLED: 'Annulée' },
   actionType: { INVESTIGATION: 'Investigation', SAMPLING: 'Prélèvement', CASE_MGMT: 'Prise en charge', IPC: 'PCI', VACCINATION: 'Vaccination', VECTOR: 'Lutte antivectorielle', WASH: 'EHA', RISK_COMM: 'Communication sur les risques', ANIMAL: 'Contrôle animal', DECON: 'Décontamination', FOOD_RECALL: 'Rappel alimentaire', EVACUATION: 'Évacuation / abri', COORDINATION: 'Coordination', RRT: 'Déploiement EIR', OTHER: 'Autre' },
   discardReason: { NOT_HEALTH: 'Sans intérêt de santé publique', NOT_TRUE: 'Pas un événement réel', DUPLICATE: 'Doublon', OUT_OF_AREA: 'Hors zone', DATA_ERROR: 'Erreur de saisie', OTHER: 'Autre' },
   closeReason: { CONTROLLED: 'Événement maîtrisé', NO_RISK: 'Plus de risque', TRANSFERRED: 'Transféré à la gestion d’événement', FALSE_ALARM: 'Fausse alerte', DUPLICATE: 'Doublon', DATA_ERROR: 'Erreur de données', HISTORICAL: 'Signal historique', RULE_DISABLED: 'Règle de seuil désactivée', ADMIN: 'Fermeture administrative', OTHER: 'Autre' },
@@ -179,13 +180,14 @@ const optAr = {
   triageOutcome: { ADVANCE: 'الانتقال إلى التحقق', DUPLICATE: 'مكررة', NOT_RELEVANT: 'غير ذات صلة', MORE_INFO: 'تحتاج معلومات', DATA_ERROR: 'خطأ بيانات' },
   verifOutcome: { TRUE: 'مؤكدة', FALSE: 'غير صحيحة', INSUFFICIENT: 'معلومات غير كافية' },
   decision: { EARLY_ACTION: 'إجراء مبكر', MONITOR: 'متابعة', CLOSE: 'إغلاق' },
-  actionStatus: { PLANNED: 'مخطط', IN_PROGRESS: 'قيد التنفيذ', COMPLETED: 'مكتمل', CANCELLED: 'ملغى' },
+  actionStatus: { PLANNED: 'مخطط', IN_PROGRESS: 'قيد التنفيذ', BLOCKED: 'معطل', COMPLETED: 'مكتمل', CANCELLED: 'ملغى' },
   closeReason: { CONTROLLED: 'تمت السيطرة', NO_RISK: 'لا خطر', TRANSFERRED: 'أحيلت لإدارة الحدث', FALSE_ALARM: 'إنذار كاذب', DUPLICATE: 'مكررة', DATA_ERROR: 'خطأ بيانات', HISTORICAL: 'تاريخية', RULE_DISABLED: 'قاعدة معطلة', ADMIN: 'إغلاق إداري', OTHER: 'أخرى' },
   origin: { MANUAL: 'إدخال يدوي', EIOS: 'EIOS (مقال مثبت)', IBS: 'قاعدة عتبة', CONNECTOR: 'موصل آخر', IMPORT: 'استيراد جماعي' },
 };
 
 // Additional labels: existing keys keep their wording.
 for (const [d, x] of [[en, EN2], [fr, FR2], [ar, AR2]]) for (const k of Object.keys(x)) if (!(k in d)) d[k] = x[k];
+Object.assign(en, EN3); Object.assign(fr, FR3); Object.assign(ar, AR3);
 const DICTS = { en, fr, ar };
 const OPT = { fr: optFr, ar: optAr };
 let lang = 'en';
@@ -197,6 +199,8 @@ export function setLang(l) {
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
 }
 export function getLang() { return lang; }
+// Run fn with labels in another language, for a message to someone else. The screen does not change.
+export function setLangFor(l, fn) { const keep = lang; lang = DICTS[l] ? l : keep; try { return fn(); } finally { lang = keep; } }
 export function setCustomLabels(map) { customLabels = map || {}; }
 export function t(key, vars) {
   let s = (DICTS[lang] && DICTS[lang][key]) || en[key] || key;

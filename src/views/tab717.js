@@ -3,49 +3,49 @@
 import { h, field, select, input, textarea, checkbox, formValues, missingRequired, toast, modal, fmtDate, fmtDateTime, emptyState, badge, localDateInput, utcStamp } from '../ui.js';
 import { t, optLabel, getLang } from '../i18n.js';
 import { can, isOpen } from '../store.js';
+import { rec717, k717, responseAttrs, saveEra, eraEvidence, canRecordEra } from '../era-record.js';
+import { tasksOf, tasksForEra, unlinkedTasks, isTaskOpen, byUrgency, eraNumber, isLead, noticeProblem } from '../tasks.js';
+import { personName, loadPeople } from '../task-notices.js';
+import { taskTable, taskForm, eraOptions } from './tasks.js';
+export { rec717, k717 };
 import { OPTION_CODES } from '../ids.js';
 import { kv, section } from '../components.js';
 import { saveSingleton, saveEvent, deleteEvent } from '../workflow.js';
-import { ERAS, eraLabel, ACTION_TO_ERA, compute717, validateMilestones, taxonomy, categoryLabel, themeOf, JEE_AREAS, daysBetween, dayOf } from '../s717.js';
+import { eraLabel, compute717, validateMilestones, taxonomy, categoryLabel, themeOf, JEE_AREAS, daysBetween, dayOf } from '../s717.js';
 
 const opts = (set, codes) => (codes || OPTION_CODES[set]).map(x => ({ value: x, label: optLabel(set, x) }));
-export const rec717 = (sig) => ((sig.events || []).filter(e => e.stage === 's717').slice(-1)[0] || { v: {} }).v;
-export const k717 = (sig) => compute717(sig, rec717(sig));
+const STATUS_TXT = { met: () => '✓ ' + t('met'), missed: () => '✕ ' + t('missed'), pending: () => '… ' + t('inProgressS'), overdue: () => '✕ ' + t('s_overdue'), missing: () => '⚠ ' + t('s_missing'), notApplicable: () => t('s_notApplicable'), na: () => '—', historical: () => t('historical'), invalid: () => '⚠ ' + t('invalidData') };
+export const text717 = (st) => (STATUS_TXT[st] || STATUS_TXT.na)();
+export function mark717(st) { return h('span', { class: 'badge m-' + st }, text717(st)); }
 
-// Derived attributes from the ERAs: response start = earliest completed ERA, response done = completion milestone.
-export function responseAttrs(sig, recValues) {
-  const k = compute717(sig, recValues);
-  const at = (d) => d ? d + 'T12:00:00.000' : '';
-  return { responseStartAt: at(k.initiation), responseDoneAt: at(k.completion) };
+// The response card's second line: progress, what is left to review, and the deadline.
+export function responseProgress(k) {
+  const r = k.response_;
+  if (k.historical || k.allNotApplicable) return '';
+  return [t('eraProgress', { a: r.achieved, n: r.applicable }), r.pendingReview ? t('eraToReview', { n: r.pendingReview }) : '', r.deadline ? t('dueOn', { d: fmtDate(r.deadline) }) : ''].filter(Boolean).join(' · ');
 }
-// Set an ERA automatically (risk assessment -> ERA2, completed action -> mapped ERA) when it is still "not yet done".
-export async function autoEra(sig, n, date, why) {
-  const rec = rec717(sig);
-  if (rec['era' + n + 'Status'] === 'DONE' || rec['era' + n + 'Status'] === 'NA') return sig;
-  const values = { ['era' + n + 'Status']: 'DONE', ['era' + n + 'Date']: date || localDateInput() };
-  const merged = { ...rec, ...values };
-  return saveSingleton(sig, 's717', values, { attrs: responseAttrs(sig, merged), logAction: 'ERA_AUTO', logReason: `ERA${n} ${eraLabel(n, true)} = ${values['era' + n + 'Date']} (${why})` });
-}
+const parts = (list) => list.map(x => t('part_' + x)).join(', ');
 
-const STATUS_TXT = { met: () => '✓ ' + t('met'), missed: () => '✕ ' + t('missed'), pending: () => '… ' + t('notReached'), na: () => '—', historical: () => t('historical'), invalid: () => '⚠ ' + t('invalidData') };
-export function mark717(st) { return h('span', { class: 'badge m-' + st }, (STATUS_TXT[st] || STATUS_TXT.na)()); }
-
-export function tab717(sig, root, refresh) {
+export function tab717(sig, root, refresh, { task: openTask } = {}) {
   const rec = rec717(sig); const k = compute717(sig, rec);
-  const edit = can('assess') || can('action') || can('triage');
+  const edit = canRecordEra();
   const bes = (sig.events || []).filter(e => e.stage === 'bottleneck');
   const cas = (sig.events || []).filter(e => e.stage === 'corrective');
-  const hist = (sig.events || []).filter(e => e.stage === 'log' && ['MILESTONE', 'ERA_UPDATE', 'ERA_AUTO', 'REVIEW_UPDATE'].includes(e.v.logAction)).reverse();
-  const card = (title, st, days, target, unit) => h('div', { class: 'k717 k-' + st }, h('div', { class: 'k717-t' }, title), h('div', { class: 'k717-v' }, days === null || days === undefined ? '—' : `${days} ${days === 1 ? t('day') : t('days')}`), h('div', { class: 'k717-s' }, `${t('target')} ≤ ${target} ${unit}`, ' ', mark717(st)));
+  const hist = (sig.events || []).filter(e => e.stage === 'log' && (['MILESTONE', 'ERA_UPDATE', 'ERA_AUTO', 'REVIEW_UPDATE', 'ACTION_ADDED', 'ACTION_UPDATED', 'ACTION_ASSIGNED', 'ACTION_REOPENED', 'COPIED'].includes(e.v.logAction))).reverse();
+  const nDays = (n) => `${n} ${n === 1 ? t('day') : t('days')}`;
+  const card = (title, x, unit, extra, big) => h('div', { class: 'k717 k-' + x.status }, h('div', { class: 'k717-t' }, title), h('div', { class: 'k717-v' }, big || (x.days === null || x.days === undefined ? '—' : nDays(x.days))), h('div', { class: 'k717-s' }, `${t('target')} ≤ ${x.target} ${unit}`, ' ', mark717(x.status)), extra ? h('div', { class: 'k717-s' }, extra) : null);
   const issues = k.issues.map(i => t('issue_' + i.split(':')[0], { n: i.split(':')[1] || '' }));
+  const r = k.response_;
   return h('div', null,
     h('div', { class: 'k717-row' },
-      card(t('s717Detection'), k.detection_.status, k.detection_.days, k.detection_.target, t('days')),
-      card(t('s717Notification'), k.notification_.status, k.notification_.days, k.notification_.target, t('day')),
-      card(t('s717Response'), k.response_.status, k.response_.days, k.response_.target, t('days')),
-      h('div', { class: 'k717 k-' + k.full }, h('div', { class: 'k717-t' }, t('full717')), h('div', { class: 'k717-v' }, mark717(k.full)), h('div', { class: 'k717-s' }, k.complete ? '✓ ' + t('dataComplete') : '⚠ ' + t('dataIncomplete')))),
+      card(t('s717Detection'), k.detection_, t('days')),
+      card(t('s717Notification'), k.notification_, t('day')),
+      card(t('s717Response'), r, t('days'), [responseProgress(k), r.byNotification ? h('div', null, t('byNotification')) : null], r.days === null && r.running !== null && ['pending', 'overdue'].includes(r.status) ? t('dayRunning', { n: Math.max(0, r.running) }) : null),
+      h('div', { class: 'k717 k-' + k.full }, h('div', { class: 'k717-t' }, t('full717')), h('div', { class: 'k717-v' }, mark717(k.full)),
+        k.misses.length ? h('div', { class: 'k717-s' }, '✕ ' + t('knownMisses', { list: parts(k.misses) })) : null,
+        h('div', { class: 'k717-s' }, k.complete ? '✓ ' + t('dataComplete') : '⚠ ' + t('stillMissing', { list: parts(k.missing) })))),
+    eraChecklist(sig, k, edit, refresh, openTask),
     issues.length ? h('div', { class: 'notice warn' }, '⚠ ' + issues.join(' · ')) : null,
-    k.incompleteEras.length && isOpen(sig) ? h('div', { class: 'notice warn' }, t('erasIncomplete', { list: k.incompleteEras.map(n => 'ERA' + n).join(', ') })) : null,
     h('div', { class: 'grid2' },
       h('div', null,
         section(t('milestones'), h('table', { class: 'table compact' },
@@ -56,12 +56,6 @@ export function tab717(sig, root, refresh) {
             h('tr', null, h('td', null, t('notified')), h('td', null, fmtDate(k.notification) || '—', h('div', { class: 'sub' }, [rec.notifDistrict ? `${t('district')}: ${fmtDate(rec.notifDistrict)}` : '', rec.notifRegion ? `${t('region')}: ${fmtDate(rec.notifRegion)}` : '', rec.notifNational ? `${t('national')}: ${fmtDate(rec.notifNational)}` : ''].filter(Boolean).join(' · '))), h('td', { class: 'small' }, rec.msNotificationNarr || '')),
             h('tr', null, h('td', null, t('responseDone')), h('td', null, fmtDate(k.completion) || '—'), h('td', { class: 'small' }, rec.msResponseNarr || '')))),
           edit ? h('button', { class: 'btn', onclick: () => milestoneForm(sig, rec, refresh) }, '✎ ' + t('editMilestones')) : null),
-        section(t('eraTitle'), h('table', { class: 'table compact era-table' },
-          h('thead', null, h('tr', null, h('th', null, '#'), h('th', null, t('action')), h('th', null, t('status')), h('th', null, t('date')), h('th', null, t('daysFromNotif')))),
-          h('tbody', null, k.eras.map(e => h('tr', null, h('td', null, 'ERA' + e.n), h('td', null, eraLabel(e.n), e.status === 'NA' && e.reason ? h('div', { class: 'sub' }, t('naRationale') + ': ' + e.reason) : null),
-            h('td', null, badge(optLabel('eraStatus', e.status), 'era-' + e.status.toLowerCase())), h('td', null, fmtDate(e.date)), h('td', { class: 'cell ' + ({ met: 'c-met', missed: 'c-missed', notdone: 'c-notdone', na: 'c-na' })[e.cell] }, e.status === 'NA' ? 'N/A' : e.days !== null ? String(e.days) : t('notDone')))))),
-          h('p', { class: 'sub' }, t('eraHelp')),
-          edit ? h('button', { class: 'btn btn-primary', onclick: () => eraForm(sig, rec, refresh) }, '✎ ' + t('editEras')) : null),
         section(t('reviewAndStatus'), h('div', { class: 'kv-grid' },
           kv(t('reviewHeld'), rec.reviewHeld === 'true' ? t('yes') : rec.reviewHeld === 'false' ? t('no') : '—'), kv(t('reviewDate'), fmtDate(rec.reviewDate)),
           kv(t('eventEnd'), fmtDate(rec.eventEndDate)), kv(t('lastOnset'), fmtDate(rec.lastOnset)), kv(t('casesConfirmed'), rec.casesConfirmed),
@@ -71,7 +65,7 @@ export function tab717(sig, root, refresh) {
         beSection(sig, bes, 'BOTTLENECK', edit, refresh),
         beSection(sig, bes, 'ENABLER', edit, refresh),
         caSection(sig, cas, bes, edit, refresh),
-        section(t('milestoneHistory'), hist.length ? h('ul', { class: 'plain small' }, hist.slice(0, 30).map(e => h('li', null, h('span', { class: 'muted' }, fmtDateTime(e.createdAt) + ' · ' + (e.v.logUser || '') + ' · '), e.v.logReason))) : h('p', { class: 'muted' }, '—')))));
+        section(t('milestoneHistory'), hist.length ? h('ul', { class: 'plain small' }, hist.slice(0, 30).map(e => h('li', null, h('span', { class: 'muted' }, fmtDateTime(e.createdAt) + ' · ' + (e.v.logUser || '') + ' · '), /^ACTION_/.test(e.v.logAction) ? t('src_TASK') + ' · ' : '', e.v.logReason))) : h('p', { class: 'muted' }, '—')))));
 }
 
 // ---- Milestones (REQ-MS-01..03) ----
@@ -121,47 +115,91 @@ function milestoneForm(sig, rec, refresh) {
   check();
 }
 
-// ---- Seven early response actions (REQ-ER-01, 02) ----
-// Suggestions from the work already recorded: first risk assessment -> ERA2; completed operational actions -> mapped ERA.
-function eraSuggestions(sig) {
-  const sug = {};
-  const firstRisk = (sig.events || []).find(e => e.stage === 'risk'); if (firstRisk) sug[2] = { date: dayOf(firstRisk.createdAt), why: t('riskAssessment') };
-  for (const e of (sig.events || []).filter(x => x.stage === 'action' && x.v.actStatus === 'COMPLETED' && x.v.actCompleted)) {
-    const n = ACTION_TO_ERA[e.v.actType]; if (!n) continue;
-    if (!sug[n] || e.v.actCompleted < sug[n].date) sug[n] = { date: e.v.actCompleted, why: optLabel('actionType', e.v.actType) };
-  }
-  return sug;
+// ---- Early response checklist: seven actions (ERA), their tasks, and the tasks linked to none ----
+const expanded = new Map(); // signal id -> the rows left open, kept while the app is open
+const showUnassigned = new Set();
+const STATE_CLASS = { ACHIEVED: 'era-done', OPEN: 'era-not_done', PENDING: 'era-pending', NA: 'era-na' };
+
+function eraChecklist(sig, k, edit, refresh, openTask) {
+  const all = tasksOf(sig); const lead = isLead(sig); const canAdd = can('action') && isOpen(sig);
+  if (!expanded.has(sig.id)) expanded.set(sig.id, new Set());
+  const open = expanded.get(sig.id); const target = openTask && all.find(x => x.event === openTask);
+  if (target && eraNumber(target)) open.add(eraNumber(target));
+  const box = h('div'); const tableOpts = { refresh, highlight: openTask };
+  const draw = () => {
+    const loose = unlinkedTasks(sig).sort(byUrgency()), unassigned = all.filter(x => isTaskOpen(x) && !x.v.actAssignee).sort(byUrgency()), notices = lead ? all.filter(noticeProblem) : [];
+    const toggle = (n) => { if (!open.delete(n)) open.add(n); draw(); const b = box.querySelector(`[data-era="${n}"]`); if (b) b.focus(); };
+    box.replaceChildren(section(t('eraChecklist'),
+      h('p', { class: 'sub' }, t('eraChecklistHelp')),
+      k.allDone && isOpen(sig) ? h('div', { class: 'notice ok' }, t('allActionsDone')) : null,
+      notices.length ? h('div', { class: 'notice warn' }, t('noticesAttention', { n: notices.length })) : null,
+      h('div', { class: 'table-wrap' }, h('table', { class: 'table era-table' },
+        h('thead', null, h('tr', null, ['#', t('action'), t('status'), t('achievedOn'), t('assignedTo'), t('openTasksN'), ''].map(x => h('th', null, x)))),
+        h('tbody', null, k.eras.flatMap(e => {
+          const tasks = tasksForEra(sig, e.n).sort(byUrgency()), todo = tasks.filter(isTaskOpen);
+          const names = [...new Set((todo.length ? todo : tasks).map(x => x.v.actAssignee).filter(Boolean))].map(personName);
+          const isOpenRow = open.has(e.n), review = e.state === 'PENDING' || e.state === 'OPEN';
+          return [h('tr', { class: 'era-row' }, h('td', null, h('strong', null, 'ERA' + e.n)), h('td', null, eraLabel(e.n)), h('td', null, badge(t('era_' + e.state), STATE_CLASS[e.state])),
+            h('td', null, e.state === 'ACHIEVED' ? fmtDate(e.date) : '—', e.days !== null ? h('div', { class: 'sub' + (e.cell === 'missed' ? ' danger' : '') }, e.days < 0 ? t('beforeNotif') : t('dayN', { n: e.days })) : null),
+            h('td', null, names.join(', ') || '—'), h('td', null, String(todo.length)),
+            h('td', { class: 'era-btns' }, edit && review ? h('button', { class: 'btn', onclick: () => achieveForm(sig, e, tasks, refresh) }, t('recordAchievement')) : null,
+              h('button', { class: 'btn', 'data-era': e.n, 'aria-expanded': String(isOpenRow), 'aria-label': `${t('details')} ERA${e.n}`, onclick: () => toggle(e.n) }, (isOpenRow ? '▾ ' : '▸ ') + t('details')))),
+          isOpenRow ? h('tr', { class: 'era-detail' }, h('td', { colspan: 7 }, eraDetail(sig, e, tasks, edit, canAdd, refresh, tableOpts))) : null];
+        })))),
+      canAdd ? h('button', { class: 'btn btn-primary', onclick: () => taskForm(sig, null, refresh) }, '+ ' + t('doAddAction')) : null,
+      h('h4', null, `${t('unlinkedActions')} (${loose.length})`), h('p', { class: 'sub' }, t('unlinkedHelp')), loose.length ? taskTable(sig, loose, { ...tableOpts, showEra: true }) : null,
+      lead && unassigned.length ? [h('button', { class: 'btn', 'aria-expanded': String(showUnassigned.has(sig.id)), onclick: () => { if (!showUnassigned.delete(sig.id)) showUnassigned.add(sig.id); draw(); } }, t('unassignedTasks', { n: unassigned.length })), showUnassigned.has(sig.id) ? taskTable(sig, unassigned, { ...tableOpts, showEra: true }) : null] : null));
+  };
+  draw();
+  loadPeople().then(() => { if (box.isConnected) draw(); if (target) { const row = document.getElementById('task-' + openTask); if (row) row.scrollIntoView({ block: 'center' }); } });
+  return box;
 }
-function eraForm(sig, rec, refresh) {
-  const sug = eraSuggestions(sig);
-  const rows = ERAS.map(e => {
-    const s0 = rec['era' + e.n + 'Status']; const sg = !s0 || s0 === 'NOT_DONE' ? sug[e.n] : null;
-    const st = sg ? 'DONE' : (s0 || 'NOT_DONE');
-    const radios = h('div', { class: 'radios' }, OPTION_CODES.eraStatus.map(code => h('label', { class: 'check' }, h('input', { type: 'radio', name: 'era' + e.n + 'Status', value: code, checked: st === code }), optLabel('eraStatus', code))));
-    const date = input('era' + e.n + 'Date', rec['era' + e.n + 'Date'] || (sg ? sg.date : ''), 'date', { max: localDateInput() });
-    const reason = input('era' + e.n + 'Reason', rec['era' + e.n + 'Reason'] || '', 'text', { placeholder: t('naRationaleHint') });
-    const sync = () => { const v = radios.querySelector('input:checked').value; date.disabled = v !== 'DONE'; reason.hidden = v !== 'NA'; if (v === 'DONE' && !date.value) date.value = localDateInput(); };
-    radios.addEventListener('change', sync); setTimeout(sync);
-    return h('tr', null, h('td', null, h('strong', null, `${e.n}. `), eraLabel(e.n), sg ? h('div', { class: 'sub suggest' }, '✨ ' + t('suggestedFrom', { w: sg.why })) : null), h('td', null, radios, reason), h('td', null, date));
-  });
-  modal({ title: t('editEras') + ' · ' + sig.a.key, wide: true, body: h('div', null, h('p', { class: 'sub' }, t('eraFormHelp')),
-    h('table', { class: 'table compact' }, h('thead', null, h('tr', null, h('th', null, t('action')), h('th', null, t('status')), h('th', null, t('whenDone')))), h('tbody', null, rows))),
-  onSubmit: async (form, err) => {
-    const fd = new FormData(form); const values = {}; const changes = [];
-    for (const e of ERAS) {
-      const st = fd.get('era' + e.n + 'Status') || 'NOT_DONE'; const d = st === 'DONE' ? (fd.get('era' + e.n + 'Date') || '') : ''; const r = st === 'NA' ? (fd.get('era' + e.n + 'Reason') || '').trim() : '';
-      if (st === 'DONE' && !d) { err(`ERA${e.n}: ${t('date')}?`); return false; }
-      if (st === 'NA' && !r) { err(`ERA${e.n}: ${t('naRationale')}?`); return false; }
-      values['era' + e.n + 'Status'] = st; values['era' + e.n + 'Date'] = d; values['era' + e.n + 'Reason'] = r;
-      const before = `${rec['era' + e.n + 'Status'] || 'NOT_DONE'} ${rec['era' + e.n + 'Date'] || ''}`.trim(), after = `${st} ${d}`.trim();
-      if (before !== after) changes.push(`ERA${e.n}: ${before} → ${after}`);
-    }
-    const notif = dayOf(sig.a.notifiedAt);
-    const early = ERAS.filter(e => values['era' + e.n + 'Date'] && notif && daysBetween(notif, values['era' + e.n + 'Date']) < 0).map(e => 'ERA' + e.n);
-    await saveSingleton(sig, 's717', values, { attrs: responseAttrs(sig, { ...rec, ...values }), logAction: 'ERA_UPDATE', logReason: changes.join('; ') || '—' });
-    const k = compute717(sig, { ...rec, ...values });
-    toast(k.allDone ? t('erasAllDone') : t('saved') + (early.length ? ` · ⚠ ${early.join(', ')} ${t('beforeNotification')}` : ''), early.length ? 'warn' : 'ok'); refresh(); return true;
+
+// What stands behind a row: how it was recorded, and what other records suggest but nobody has confirmed.
+function eraDetail(sig, e, tasks, edit, canAdd, refresh, tableOpts) {
+  const review = e.state === 'PENDING' || e.state === 'OPEN', m = e.meta || {};
+  const evidence = review ? eraEvidence(sig, e.n, tasks, x => optLabel('actionType', x.v.actType)) : [];
+  const bes = (sig.events || []).filter(x => x.stage === 'bottleneck' && x.v.beEra === 'ERA' + e.n);
+  return h('div', null,
+    e.problem ? h('div', { class: 'notice warn' }, t('eraProb_' + e.problem), e.date ? ' ' + t('savedDate', { d: fmtDate(e.date) }) : '') : null,
+    e.state === 'NA' ? h('p', null, `${t('naRationale')}: ${e.reason}`) : null,
+    m.at ? h('p', { class: 'sub' }, [t('recordedBy', { at: fmtDateTime(m.at), user: personName(m.by) || '—' }), m.src ? t('src_' + m.src) : '', m.note].filter(Boolean).join(' · ')) : null,
+    e.n === 3 && review ? h('p', { class: 'sub' }, t('era3Hint')) : null,
+    evidence.length ? h('div', { class: 'notice' }, h('strong', null, t('evidenceFound')), h('ul', null, evidence.map(x => h('li', null, [x.label, fmtDate(x.date), x.note].filter(Boolean).join(' · '))))) : null,
+    tasks.length ? taskTable(sig, tasks, tableOpts) : h('p', { class: 'sub' }, t('noTasksEra')),
+    bes.length ? h('ul', { class: 'plain small' }, bes.map(x => h('li', null, badge(optLabel('beKind', x.v.beKind), 'b-muted'), ' ', x.v.beDescription))) : null,
+    h('div', { class: 'btn-row' },
+      edit && e.state === 'ACHIEVED' ? h('button', { class: 'btn', onclick: () => achieveForm(sig, e, tasks, refresh) }, t('changeAchievement')) : null,
+      edit && e.state === 'PENDING' ? h('button', { class: 'btn', onclick: () => stateForm(sig, e, 'OPEN', refresh) }, t('markOpen')) : null,
+      edit && review ? h('button', { class: 'btn', onclick: () => stateForm(sig, e, 'NA', refresh) }, t('markNA')) : null,
+      edit && !review ? h('button', { class: 'btn', onclick: () => stateForm(sig, e, 'OPEN', refresh) }, t('reopenEra')) : null,
+      canAdd ? h('button', { class: 'btn', onclick: () => taskForm(sig, null, refresh, { era: 'ERA' + e.n }) }, '+ ' + t('addTask')) : null));
+}
+
+const doneMsg = (k) => toast(k.allDone ? t('allActionsDone') : t('saved'));
+// "Record achievement": the actual date, apart from the entry date, with a task, an assessment or a note behind it.
+function achieveForm(sig, e, tasks, refresh) {
+  const evidence = eraEvidence(sig, e.n, tasks, x => optLabel('actionType', x.v.actType));
+  const linked = [...evidence, ...tasks.filter(x => !evidence.some(y => y.id === x.event)).map(x => ({ type: 'TASK', id: x.event, label: optLabel('actionType', x.v.actType), date: '', note: optLabel('actionStatus', x.v.actStatus) }))];
+  const date = input('date', e.date || '', 'date', { max: localDateInput() });
+  const src = select('src', linked.map(x => ({ value: x.id, label: [x.label, fmtDate(x.date)].filter(Boolean).join(' · ') })), (e.meta || {}).id || '');
+  src.options[0].textContent = t('evidenceNone');
+  const hint = h('div', { class: 'hint' }); src.addEventListener('change', () => { const x = linked.find(y => y.id === src.value); hint.textContent = x ? x.note : ''; if (x && x.date && !date.value) date.value = x.date; });
+  modal({ title: `${t('recordAchievement')} · ERA${e.n}`, body: h('div', null, h('p', null, eraLabel(e.n)), e.n === 3 ? h('p', { class: 'notice' }, t('era3Hint')) : null,
+    field(t('achievementDate'), date, { required: true, hint: t('achievementDateHint') }), linked.length ? [field(t('evidence'), src), hint] : null, field(t('src_NOTE'), textarea('note', '', 2)),
+    e.state === 'ACHIEVED' ? field(t('changeReason'), textarea('reason', '', 2), { required: true }) : null),
+  onSubmit: async (form) => {
+    const v = formValues(form); const x = linked.find(y => y.id === v.src);
+    doneMsg(k717(await saveEra(sig, e.n, { state: 'ACHIEVED', date: v.date, reason: v.reason, source: x ? { type: x.type, id: x.id, label: x.label, note: v.note } : { type: v.note ? 'NOTE' : 'MANUAL', note: v.note } })));
+    refresh(); return true;
   } });
+}
+function stateForm(sig, e, state, refresh) {
+  const needs = state === 'NA' || e.state === 'ACHIEVED' || e.state === 'NA';
+  const save = async (reason) => { doneMsg(k717(await saveEra(sig, e.n, { state, reason }))); refresh(); return true; };
+  if (!needs) return save('').catch(x => toast(x.message, 'error'));
+  return modal({ title: `${t(state === 'NA' ? 'markNA' : 'reopenEra')} · ERA${e.n}`, body: h('div', null, h('p', null, eraLabel(e.n)), field(state === 'NA' ? t('naRationale') : t('changeReason'), textarea('reason', '', 3), { required: true, hint: state === 'NA' ? t('naRationaleHint') : '' })),
+    onSubmit: (form) => save(formValues(form).reason) });
 }
 
 function reviewForm(sig, rec, refresh) {
@@ -184,7 +222,7 @@ function beSection(sig, bes, kind, edit, refresh) {
   const title = kind === 'ENABLER' ? t('enablers') : t('bottlenecks');
   return section(`${title} (${list.length})`,
     list.length ? h('table', { class: 'table compact' }, h('thead', null, h('tr', null, h('th', null, t('description')), h('th', null, t('interval')), h('th', null, t('category')), kind === 'BOTTLENECK' ? h('th', null, 'JEE') : null, h('th', null, '★'), h('th', null, ''))),
-      h('tbody', null, list.map(e => h('tr', null, h('td', null, e.v.beDescription), h('td', null, intervalBadge(e.v.beInterval)), h('td', { class: 'small' }, categoryLabel(e.v.beCategory, kind), h('div', { class: 'sub' }, themeOf(e.v.beCategory))),
+      h('tbody', null, list.map(e => h('tr', null, h('td', null, e.v.beDescription), h('td', null, intervalBadge(e.v.beInterval)), h('td', { class: 'small' }, categoryLabel(e.v.beCategory, kind), h('div', { class: 'sub' }, themeOf(e.v.beCategory)), beLink(sig, e) ? h('div', { class: 'sub' }, '↳ ' + beLink(sig, e)) : null),
         kind === 'BOTTLENECK' ? h('td', null, e.v.beJee || '') : null, h('td', null, e.v.beTop === 'true' ? h('span', { class: 'star on', title: t('topPriority') }, '★') : '☆'),
         h('td', null, edit ? [h('button', { class: 'link', onclick: () => beForm(sig, kind, e, refresh) }, t('edit')), ' ', h('button', { class: 'link danger', onclick: () => confirmDelete(sig, e, refresh, 'BE_DELETED', e.v.beDescription) }, t('remove'))] : null))))) : h('p', { class: 'muted' }, '—'),
     edit ? h('button', { class: kind === 'ENABLER' ? 'btn btn-ok' : 'btn btn-primary', onclick: () => beForm(sig, kind, null, refresh) }, '+ ' + (kind === 'ENABLER' ? t('addEnabler') : t('addBottleneck'))) : null);
@@ -197,10 +235,17 @@ function categorySelect(kind, value) {
   for (const g of Object.values(byTheme)) s.appendChild(h('optgroup', { label: g.label }, g.items.map(x => h('option', { value: x.code, selected: x.code === value }, kind === 'ENABLER' ? x.enabler : x.bottleneck))));
   return s;
 }
+function beLink(sig, e) { const x = tasksOf(sig).find(y => y.event === e.v.beTask); return [/^ERA/.test(e.v.beEra || '') ? e.v.beEra : '', x ? `${optLabel('actionType', x.v.actType)}: ${x.v.actDescription || ''}`.slice(0, 80) : ''].filter(Boolean).join(' · '); }
 function beForm(sig, kind, ev, refresh) {
   const v0 = ev ? ev.v : {};
+  const iv = select('beInterval', opts('interval717'), v0.beInterval), era = select('beEra', eraOptions().slice(0, 7), v0.beEra);
+  const task = h('select', { name: 'beTask' });
+  const fill = () => { const keep = task.value || v0.beTask; task.replaceChildren(h('option', { value: '' }, '—'), ...tasksOf(sig).filter(x => !era.value || x.v.actEra === era.value).map(x => h('option', { value: x.event, selected: x.event === keep }, `${optLabel('actionType', x.v.actType)}: ${x.v.actDescription || ''}`.slice(0, 90)))); };
+  const links = h('div', { class: 'form-grid' }, field(t('beEraL'), era), field(t('beTaskL'), task));
+  const sync = () => { links.hidden = iv.value !== 'RESPONSE'; }; // only the early response interval is made of ERAs
+  era.addEventListener('change', fill); iv.addEventListener('change', sync); fill(); sync();
   modal({ title: (ev ? t('edit') : kind === 'ENABLER' ? t('addEnabler') : t('addBottleneck')) + ' · ' + sig.a.key, body: h('div', null,
-    field(t('interval717'), select('beInterval', opts('interval717'), v0.beInterval), { required: true }),
+    field(t('interval717'), iv, { required: true }), links,
     field(kind === 'ENABLER' ? t('enablerDescription') : t('bottleneckDescription'), textarea('beDescription', v0.beDescription, 3), { required: true }),
     h('div', { class: 'form-grid' }, field(t('category'), categorySelect(kind, v0.beCategory)),
       kind === 'BOTTLENECK' ? field(t('jeeArea'), select('beJee', JEE_AREAS.map(j => ({ value: j.code, label: `${j.code} – ${j.label}` })), v0.beJee)) : h('div')),
@@ -208,7 +253,8 @@ function beForm(sig, kind, ev, refresh) {
   onSubmit: async (form, err) => {
     const miss = missingRequired(form); if (miss.length) { err(t('missingInfo') + ': ' + miss.join(', ')); return false; }
     const v = formValues(form);
-    const values = { beKind: kind, beInterval: v.beInterval, beDescription: v.beDescription, beCategory: v.beCategory, beJee: kind === 'BOTTLENECK' ? v.beJee : '', beTop: v.beTop ? 'true' : 'false' };
+    const values = { beKind: kind, beInterval: v.beInterval, beDescription: v.beDescription, beCategory: v.beCategory, beJee: kind === 'BOTTLENECK' ? v.beJee : '', beTop: v.beTop ? 'true' : 'false',
+      beEra: v.beInterval === 'RESPONSE' ? v.beEra : '', beTask: v.beInterval === 'RESPONSE' ? v.beTask : '' };
     await saveEvent(sig, 'bottleneck', ev, values, { logAction: ev ? 'BE_UPDATED' : 'BE_ADDED', logReason: `${optLabel('beKind', kind)} · ${optLabel('interval717', v.beInterval)} · ${categoryLabel(v.beCategory, kind)}` });
     toast(t('saved')); refresh(); return true;
   } });

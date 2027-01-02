@@ -26,18 +26,18 @@ What you can do depends on the DHIS2 user groups you belong to. Your geography c
 
 | User group | Can |
 |---|---|
-| SIG - Signal reporters | Create signals, view dashboards |
-| SIG - Triage and verification | Create, triage, verify, assess, assign, notify, see confidential fields |
-| SIG - Risk assessors and response | Create, assess risk, record early actions, close, notify, see confidential fields |
-| SIG - Signal managers | Everything above, plus reopen, admin close and run threshold scans |
-| SIG - Signal viewers | Read-only dashboards and reports |
-| SIG - Configuration admins | Configuration and setup |
+| Signal app - Signal reporters | Create signals, view dashboards |
+| Signal app - Triage and verification | Create, triage, verify, assess, assign, notify, see confidential fields |
+| Signal app - Risk assessors and response | Create, assess risk, record early response actions, add and assign tasks, close, notify, see confidential fields |
+| Signal app - Signal managers | Everything above, plus reopen, admin close and run threshold scans |
+| Signal app - Signal viewers | Read-only dashboards and reports |
+| Signal app - Configuration admins | Configuration and setup |
 
 Superusers can do everything.
 
 ## 2. Finding your way around
 
-The top bar has **Signals**, **+ New signal**, **Dashboard**, **Reports**, **Configuration** and **Setup**. The language selector at the top right switches between English, French and Arabic.
+The top bar has **Signals**, **My actions**, **+ New signal**, **Dashboard**, **Reports**, **Configuration** and **Setup**. The language selector at the top right switches between English, French and Arabic.
 
 ### Signals list, board and map
 
@@ -105,7 +105,7 @@ Each signal goes through these stages:
 | Triage | Does it meet a signal definition, is it a duplicate, or should it be discarded? |
 | Verification | Is it true? |
 | Risk assessment | QIRA or the basic tool gives a risk level and a decision |
-| Early action | Actions are recorded until the mandatory ones are complete |
+| Early action | Tasks are assigned and the seven early response actions are recorded, in the **7-1-7** tab |
 | Monitoring | Reviewed at an interval that depends on the risk |
 | Closed | Closed with a reason |
 
@@ -168,15 +168,11 @@ Every assessment is kept as a version in the **Risk register**.
 
 ![Risk assessment history](screenshots/signal-risk-history.jpg)
 
-### Early actions
+### Early action
 
-**+ Add early action** records:
-- the action type, description, responsible team or person and sector;
-- a due date, the status and the completion date.
+Everything about the early response is in the **7-1-7** tab: see [7-1-7 for an event](#5-7-1-7-for-an-event). Old links to the Early Actions tab open it.
 
-Action types marked `*` are mandatory for the decided risk level. When all mandatory actions are complete, the app asks you to reassess and decide **Monitor** or **Close**.
-
-![Early actions](screenshots/signal-early-actions.jpg)
+When you assess the risk for the first time, fill in **Initial assessment completed on** only if the epidemiological analysis and the initial risk assessment are complete. That date records ERA2. Later assessments never change it.
 
 ### Monitoring and closure
 
@@ -190,15 +186,48 @@ The **7-1-7** tab follows the 7-1-7 Alliance and RTSL guidance. The three target
 - **Notification**: within 1 day of detection.
 - **Early response completed**: within 7 days of notification.
 
-**What the tab shows:**
-- One card per interval: the actual number of days, the target, and *Met*, *Missed*, *Pending* or *Invalid* (an *Invalid* interval is negative, which means a data error).
+**The four cards** show the days, the target and the result. The early response card also shows the progress and the deadline, for example "3 of 5 applicable actions achieved · Due 30 Dec".
+
+| Early response | Meaning |
+|---|---|
+| In progress | Not finished, up to day 7 after the notification |
+| Overdue | Not finished, and day 7 has passed |
+| Met / Missed | All seven actions are reviewed: finished by day 7, or later |
+| Not applicable | All seven actions are not applicable |
+| Notification date missing | The days cannot be counted |
+
+Days are calendar days and the same day counts as 0. An early response finished before the notification shows *Completed by notification* and counts as 0. **Full 7-1-7** is met only when all three targets are met; it lists known misses and missing data.
+
+### Early response checklist
+
+Each of the seven early response actions (ERA 1–7) has a row with its status, achievement date, responsible people and open tasks. **Details** shows its tasks and the records behind it.
+
+- **Pending review:** nobody has decided yet. The result is not final while a row is pending.
+- **Applicable and open:** it is needed and not achieved yet.
+- **Achieved:** click **Record achievement** and enter the day it really happened. You can link a task or an assessment, or add a note.
+- **Not applicable:** needs a reason.
+
+Finishing a task never marks an action as achieved. In particular, collecting a sample is not laboratory confirmation (ERA3). Changing or reopening a recorded action needs a reason, and every change is in the history.
+
+### Tasks
+
+**Add early action**, at the top or from a row, records the action type, description, the early response action it supports, the assignee, the due date, the team and the sector. The early response action is suggested from the type. Tasks with no link are listed under **Unlinked actions**.
+
+- **Assignee:** one DHIS2 user. They get one email when the task is assigned to them, with a link to it. If the email cannot be sent, the assignment is kept and the reason shows on the task, with **Send again**.
+- **Status:** Planned, In progress, Blocked (what blocks it and the next step) or Completed (the date and the outcome).
+- **Reopening** a completed task needs a reason, from the signal owner or a manager.
+- **Reminders** go to the assignee when a task is due soon and when it becomes overdue. The signal owner is told when a task becomes overdue or blocked.
+
+**My actions** lists your open tasks across signals: overdue first, then due soon, then blocked. If you own signals, it also shows their tasks without an assignee and the ones that need follow-up.
+
+### Milestones, bottlenecks and review
+
 - The **milestones**: emergence (onset), detected, notified (district, regional or national) and early response completed. Each has a date, a narrative and the source of the date.
-- The **seven early response actions** (ERA 1–7): status, date and reason. Many are filled in automatically from the risk assessment and the completed actions.
-- **Bottlenecks** and **enablers**: a description, the interval they affected and a category from the Annex A taxonomy (mapped to JEE areas). Star the most important ones.
+- **Bottlenecks** and **enablers**: a description, the interval they affected and a category from the Annex A taxonomy (mapped to JEE areas). One that affected the early response can be linked to an early response action and a task. Star the most important ones.
 - **Corrective actions** for each bottleneck: immediate or long-term, responsible person and institution, dates, and status.
 - The **early action review**: whether a review was held, and when.
 
-Changes to milestones are written to the signal's audit log.
+Changes are written to the signal's audit log.
 
 ![7-1-7 tab](screenshots/signal-717.jpg)
 

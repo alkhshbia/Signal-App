@@ -21,7 +21,7 @@ import { IDS } from './lib/ids.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ARGS = new Set(process.argv.slice(2));
-const NS = 'signal-mgmt';
+const NS = 'signal-app';
 const VERSION = '1.2.0';
 
 // ---- env (.env next to the script, then process env wins) ----

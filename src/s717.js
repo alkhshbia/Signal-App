@@ -21,7 +21,8 @@ export const ERAS = [
 ];
 export const eraLabel = (n, short) => { const e = ERAS[n - 1]; const L = getLang(); return short ? (e.short[L] || e.short.en) : (e[L] || e.en); };
 
-// Operational action types that, when completed, set the matching early response action (7-1-7 as a by-product of normal work).
+// Which ERA an action type usually supports. Only a suggestion for the task form: a task never sets or dates an ERA,
+// and a collected sample (SAMPLING) is not laboratory confirmation (ERA3).
 export const ACTION_TO_ERA = { INVESTIGATION: 1, RRT: 1, SAMPLING: 3, CASE_MGMT: 4, IPC: 4, VACCINATION: 5, VECTOR: 5, WASH: 5, ANIMAL: 5, DECON: 5, FOOD_RECALL: 5, EVACUATION: 5, RISK_COMM: 6, COORDINATION: 7 };
 
 // Annex A taxonomy (7-1-7 Alliance Data Reporting Indicator Guidance): each bottleneck has a paired enabler; same code.
@@ -94,45 +95,87 @@ export function daysBetween(a, b) {
 }
 const today = () => localDateInput(new Date());
 
+// ---- One early response action (ERA) ----
+const isCalendarDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(String(d || '')) && !isNaN(Date.parse(d + 'T00:00:00Z')) && new Date(d + 'T00:00:00Z').toISOString().slice(0, 10) === d;
+// Evidence and provenance per ERA, kept as JSON in the 7-1-7 record: { "2": { src, id, note, at, by, review } }
+export function parseEraMeta(text) { try { const o = JSON.parse(text || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch { return {}; } }
+// States: PENDING (nobody has reviewed it, or what is saved is not usable), OPEN (applicable, not met), ACHIEVED, NA.
+export function eraState({ status, date, reason, meta, today: now }) {
+  if (meta && meta.review) return { state: 'PENDING', problem: 'review' };
+  if (status === 'NA') return String(reason || '').trim() ? { state: 'NA', problem: null } : { state: 'PENDING', problem: 'noReason' };
+  if (status === 'DONE') {
+    if (!isCalendarDate(date)) return { state: 'PENDING', problem: 'noDate' };
+    if (now && date > now) return { state: 'PENDING', problem: 'futureDate' };
+    return { state: 'ACHIEVED', problem: null };
+  }
+  return { state: status === 'NOT_DONE' ? 'OPEN' : 'PENDING', problem: null };
+}
+export function eraOf(rec, n, now = today()) {
+  const r = rec || {};
+  const row = { status: r['era' + n + 'Status'] || '', date: r['era' + n + 'Date'] || '', reason: r['era' + n + 'Reason'] || '', meta: parseEraMeta(r.eraMeta)[n] || {} };
+  return { ...row, ...eraState({ ...row, today: now }) };
+}
+export function addDays(date, n) { const d = new Date(date + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+
 // ---- Event-level computation ----
+// The one 7-1-7 calculation, used by the signal page, the dashboards, the reports and the exports.
+// Response: completion is the latest achievement date among the applicable ERAs, and exists only when all seven are
+// reviewed and every applicable one is achieved. Tasks do not count. response_.status is one of
+//   met / missed        completed within / after the target
+//   pending / overdue   still open, within / past the target
+//   missing             no notification date, so no elapsed days
+//   notApplicable       all seven are documented as not applicable
+//   historical          loaded from history, not scored
+// Work finished before the notification counts as zero days (response_.byNotification).
 // rec: values of the 7-1-7 record event (may be {}), sig: signal with attributes in sig.a
-export function compute717(sig, rec = {}) {
+export function compute717(sig, rec = {}, { now = today() } = {}) {
   const a = sig.a || {}; const t = cfg().sla || {};
   const T = { det: t.detectionD || 7, not: Math.max(1, Math.round((t.notificationH || 24) / 24)), res: t.responseD || 7 };
   const historical = a.historical === 'true';
   const emergence = a.onset || null, detection = dayOf(a.detectedAt), notification = dayOf(a.notifiedAt);
-  const eras = ERAS.map(e => {
-    const st = rec['era' + e.n + 'Status'] || 'NOT_DONE', date = rec['era' + e.n + 'Date'] || '', reason = rec['era' + e.n + 'Reason'] || '';
-    const days = st === 'DONE' && date && notification ? daysBetween(notification, date) : null;
-    return { n: e.n, status: st, date, reason, days, cell: st === 'NA' ? 'na' : st === 'DONE' && date ? (days !== null && days <= T.res ? 'met' : days !== null ? 'missed' : 'met') : 'notdone' };
+  const eras = ERAS.map(({ n }) => {
+    const e = eraOf(rec, n, now);
+    const days = e.state === 'ACHIEVED' ? daysBetween(notification, e.date) : null;
+    const cell = e.state === 'NA' ? 'na' : e.state !== 'ACHIEVED' ? 'notdone' : days === null ? 'achieved' : days <= T.res ? 'met' : 'missed';
+    return { n, state: e.state, problem: e.problem, status: e.status || 'PENDING', date: e.date, reason: e.reason, meta: e.meta, days, cell };
   });
-  const applicable = eras.filter(e => e.status !== 'NA');
-  const done = applicable.filter(e => e.status === 'DONE' && e.date);
-  const allDone = applicable.length > 0 && done.length === applicable.length;
-  const completion = allDone ? done.map(e => e.date).sort().slice(-1)[0] : null;
-  const initiation = done.length ? done.map(e => e.date).sort()[0] : null;
-  const det = emergence && detection ? daysBetween(emergence, detection) : null;
-  const not = detection && notification ? daysBetween(detection, notification) : null;
-  const res = notification && completion ? daysBetween(notification, completion) : null;
-  const status = (v, lim, started, runningDays) => historical ? 'historical' : v !== null && v < 0 ? 'invalid' : v !== null ? (v <= lim ? 'met' : 'missed') : !started ? 'na' : (runningDays !== null && runningDays > lim ? 'missed' : 'pending');
+  const achieved = eras.filter(e => e.state === 'ACHIEVED'), pendingReview = eras.filter(e => e.state === 'PENDING');
+  const applicable = eras.filter(e => e.state === 'ACHIEVED' || e.state === 'OPEN');
+  const allDone = !pendingReview.length && achieved.length === applicable.length;
+  const allNotApplicable = eras.every(e => e.state === 'NA');
+  const dates = achieved.map(e => e.date).sort();
+  const completion = allDone && dates.length ? dates[dates.length - 1] : null;
+  const initiation = dates[0] || null;
+  const interval = (from, to, target, runs) => {
+    const days = daysBetween(from, to); const running = runs && days === null ? daysBetween(from, now) : null;
+    const status = historical ? 'historical' : days !== null ? (days < 0 ? 'invalid' : days <= target ? 'met' : 'missed') : running !== null ? (running > target ? 'missed' : 'pending') : 'na';
+    return { days, target, status };
+  };
+  const res = { days: null, target: T.res, status: 'pending', deadline: notification ? addDays(notification, T.res) : null, running: null, byNotification: false, achieved: achieved.length, applicable: applicable.length, pendingReview: pendingReview.length };
+  if (completion && notification) { const d = daysBetween(notification, completion); res.byNotification = d < 0; res.days = Math.max(0, d); }
+  else if (notification) res.running = daysBetween(notification, now);
+  res.status = historical ? 'historical' : allNotApplicable ? 'notApplicable' : !notification ? 'missing' : completion ? (res.days <= T.res ? 'met' : 'missed') : res.running > T.res ? 'overdue' : 'pending';
   const r = {
-    historical, emergence, detection, notification, completion, initiation, eras, allDone,
-    detection_: { days: det, target: T.det, status: status(det, T.det, false, null) },
-    notification_: { days: not, target: T.not, status: status(not, T.not, !!detection, detection ? daysBetween(detection, today()) : null) },
-    response_: { days: res, target: T.res, status: status(res, T.res, !!notification, notification ? daysBetween(notification, today()) : null) },
+    historical, emergence, detection, notification, completion, initiation, eras, allDone, allNotApplicable,
+    detection_: interval(emergence, detection, T.det, false), notification_: interval(detection, notification, T.not, true), response_: res,
     initiationDays: notification && initiation ? daysBetween(notification, initiation) : null,
     reviewHeld: rec.reviewHeld === 'true', reviewDate: rec.reviewDate || '',
     eventEnd: rec.eventEndDate || '', lastOnset: rec.lastOnset || ''
   };
-  r.full = historical ? 'historical' : [r.detection_, r.notification_, r.response_].some(x => x.status === 'invalid') ? 'invalid' : [r.detection_, r.notification_, r.response_].every(x => x.status === 'met') ? 'met' : [r.detection_, r.notification_, r.response_].some(x => x.status === 'missed') ? 'missed' : 'pending';
-  // KPI 1: complete 7-1-7 data = all milestone dates and each ERA done (with date) or not applicable (with reason)
-  r.complete = !!(emergence && detection && notification) && eras.every(e => (e.status === 'DONE' && e.date) || (e.status === 'NA'));
+  const parts = { detection: r.detection_, notification: r.notification_, response: r.response_ };
+  const named = (test) => Object.keys(parts).filter(k => test(parts[k].status));
+  // What is already missed, and what is still needed before the result is final.
+  r.misses = named(s => s === 'missed' || s === 'overdue');
+  r.missing = [...(emergence ? [] : ['emergence']), ...(detection ? [] : ['detection']), ...(notification ? [] : ['notification']), ...(allDone ? [] : ['response'])];
+  r.full = historical ? 'historical' : named(s => s === 'invalid').length ? 'invalid' : r.misses.length ? 'missed' : named(s => s === 'met').length === 3 ? 'met' : allNotApplicable && !r.missing.length ? 'notApplicable' : 'pending';
+  // KPI 1: complete 7-1-7 data = all milestone dates, and each ERA achieved (with date) or not applicable (with reason)
+  r.complete = !r.missing.length;
   // Out-of-sequence checks (REQ-MS-02): emergence <= detection <= notification <= ERA dates
   r.issues = [];
-  if (emergence && detection && daysBetween(emergence, detection) < 0) r.issues.push('detectionBeforeEmergence');
-  if (detection && notification && daysBetween(detection, notification) < 0) r.issues.push('notificationBeforeDetection');
-  for (const e of done) if (notification && daysBetween(notification, e.date) < 0) r.issues.push('eraBeforeNotification:' + e.n);
-  r.incompleteEras = !historical && notification ? eras.filter(e => e.status === 'NOT_DONE').map(e => e.n) : [];
+  if (daysBetween(emergence, detection) < 0) r.issues.push('detectionBeforeEmergence');
+  if (daysBetween(detection, notification) < 0) r.issues.push('notificationBeforeDetection');
+  for (const e of achieved) if (e.days !== null && e.days < 0) r.issues.push('eraBeforeNotification:' + e.n);
+  r.incompleteEras = !historical && notification ? eras.filter(e => e.state === 'OPEN' || e.state === 'PENDING').map(e => e.n) : [];
   return r;
 }
 
@@ -156,7 +199,7 @@ export async function loadStageEvents(stageKey, { force } = {}) {
   for (;;) {
     const r = await get(`/tracker/events?program=${IDS.program}&programStage=${IDS.stages[stageKey]}&orgUnitMode=ACCESSIBLE&fields=event,trackedEntity,enrollment,orgUnit,occurredAt,createdAt,updatedAt,createdBy[username],dataValues[dataElement,value]&page=${page}&pageSize=1000`);
     const list = r.events || r.instances || [];
-    out.push(...list.map(ev => ({ ...ev, stage: STAGE_KEY[IDS.stages[stageKey]] || stageKey, v: Object.fromEntries((ev.dataValues || []).map(d => [DE_KEY[d.dataElement] || d.dataElement, d.value])) })));
+    out.push(...list.map(ev => ({ ...ev, createdAt: ev.occurredAt || ev.createdAt, stage: STAGE_KEY[IDS.stages[stageKey]] || stageKey, v: Object.fromEntries((ev.dataValues || []).map(d => [DE_KEY[d.dataElement] || d.dataElement, d.value])) })));
     if (list.length < 1000 || page > 30) break; page++;
   }
   cache.set(stageKey, out);
@@ -170,7 +213,8 @@ export function isEvent(sig, recBySig) { return sig.a.historical !== 'true' && (
 export function kpis(rows, bes = [], cas = []) {
   const n = rows.length;
   const withData = rows.filter(r => r.k.complete).length;
-  const elig = (key) => rows.filter(r => ['met', 'missed'].includes(r.k[key].status));
+  // an open response past its deadline counts as not met, like one completed late; the two are also given apart
+  const elig = (key) => rows.filter(r => ['met', 'missed', 'overdue'].includes(r.k[key].status));
   const met = (key) => rows.filter(r => r.k[key].status === 'met').length;
   const det = elig('detection_'), not = elig('notification_'), res = elig('response_');
   const fullElig = rows.filter(r => ['met', 'missed'].includes(r.k.full));
@@ -181,7 +225,7 @@ export function kpis(rows, bes = [], cas = []) {
     events: n, withData, kpi1: withData,
     detection: { met: met('detection_'), n: det.length, pct: pct(met('detection_'), det.length) },
     notification: { met: met('notification_'), n: not.length, pct: pct(met('notification_'), not.length) },
-    response: { met: met('response_'), n: res.length, pct: pct(met('response_'), res.length) },
+    response: { met: met('response_'), n: res.length, pct: pct(met('response_'), res.length), late: rows.filter(r => r.k.response_.status === 'missed').length, overdue: rows.filter(r => r.k.response_.status === 'overdue').length },
     full: { met: rows.filter(r => r.k.full === 'met').length, n: fullElig.length, pct: pct(rows.filter(r => r.k.full === 'met').length, fullElig.length) },
     review: { met: reviewed, n, pct: pct(reviewed, n) },
     corrective: { met: caDone, n: cas.length, pct: pct(caDone, cas.length) },
@@ -200,5 +244,5 @@ export function periodKey(sig, gran) {
   if (gran === 'quarter') return d.slice(0, 4) + 'Q' + (Math.floor((+d.slice(5, 7) - 1) / 3) + 1);
   return d.slice(0, 4);
 }
-export const CELL_CLASS = { met: 'c-met', missed: 'c-missed', notdone: 'c-notdone', na: 'c-na', pending: 'c-notdone', historical: 'c-na', invalid: 'c-invalid' };
+export const CELL_CLASS = { met: 'c-met', missed: 'c-missed', notdone: 'c-notdone', na: 'c-na', pending: 'c-notdone', historical: 'c-na', invalid: 'c-invalid', achieved: 'c-achieved', overdue: 'c-missed', missing: 'c-notdone', notApplicable: 'c-na' };
 export function isFuture(d) { const x = parseUtc(d); return x && x > new Date(); }

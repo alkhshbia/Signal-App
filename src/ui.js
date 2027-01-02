@@ -1,5 +1,5 @@
 // Minimal DOM helpers (no framework, nothing loaded from the internet).
-import { t } from './i18n.js';
+import { t, getLang } from './i18n.js';
 
 export function h(tag, attrs, ...children) {
   const el = document.createElement(tag);
@@ -40,11 +40,11 @@ export function parseUtc(v) {
 export function utcStamp(d = new Date()) { return d.toISOString().slice(0, 23); }
 export function fmtDate(v) {
   const d = parseUtc(v); if (!d) return '';
-  return new Intl.DateTimeFormat(document.documentElement.lang || 'en', { timeZone: TZ, year: 'numeric', month: 'short', day: '2-digit' }).format(d);
+  return new Intl.DateTimeFormat(getLang(), { timeZone: TZ, year: 'numeric', month: 'short', day: '2-digit' }).format(d);
 }
 export function fmtDateTime(v) {
   const d = parseUtc(v); if (!d) return '';
-  return new Intl.DateTimeFormat(document.documentElement.lang || 'en', { timeZone: TZ, year: 'numeric', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(d);
+  return new Intl.DateTimeFormat(getLang(), { timeZone: TZ, year: 'numeric', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(d);
 }
 export function localDateInput(v) { // yyyy-mm-dd in display zone
   const d = parseUtc(v) || new Date();
@@ -93,7 +93,7 @@ export function modal({ title, body, submitLabel, onSubmit, danger = false, wide
   submit.addEventListener('click', () => form.requestSubmit());
   document.addEventListener('keydown', onKey);
   document.body.appendChild(overlay);
-  const first = form.querySelector('input,select,textarea'); if (first) setTimeout(() => first.focus(), 30);
+  const first = form.querySelector('input,select,textarea'); if (first) setTimeout(() => { if (!form.contains(document.activeElement)) first.focus(); }, 30); // not while the user is already typing
   return overlay;
 }
 

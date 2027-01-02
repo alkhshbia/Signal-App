@@ -102,7 +102,6 @@ export function mapItem(item, conf = {}) {
     method: 'CONNECTOR', source: 'EIOS', origin: 'EIOS',
     reliability: 'UNKNOWN',
     detectedAt: pinnedAt || isoOrEmpty(item.processedOnDate) || isoOrEmpty(new Date()),
-    sourceDetection: item.pubDate ? String(item.pubDate).slice(0, 10) : '',
     place: clip(places.join('; ') || countries.join(', '), 230),
     extUrl: clip(item.link || '', 1000),
     extPinnedAt: pinnedAt,
@@ -171,7 +170,7 @@ export function buildSignalPayload(draft, ctx) {
     key: makeKey(ctx.countryCode, rand), title: draft.title, stage: 'RAW', method: draft.method, hazardGroup: hg, hazard: draft.hazard,
     leadSector: (ctx.leadSector || {})[hg] || 'HUMAN', source: draft.source, confidentiality: 'OPEN',
     detectedAt: draft.detectedAt || now, stageEnteredAt: now, sourceCount: 1,
-    origin: draft.origin, extId: draft.extId, extUrl: draft.extUrl, extPinnedAt: draft.extPinnedAt, extBoards: draft.extBoards, externalRef: draft.articleId
+    origin: draft.origin, extId: draft.extId, extUrl: draft.extUrl, extPinnedAt: draft.extPinnedAt, extBoards: draft.extBoards
   };
   const attributes = Object.entries(attrs).filter(([k, v]) => IDS.attributes[k] && v !== '' && v !== null && v !== undefined).map(([k, v]) => ({ attribute: IDS.attributes[k], value: String(v) }));
   const dv = (o) => Object.entries(o).filter(([k, v]) => IDS.des[k] && v !== '' && v !== null && v !== undefined).map(([k, v]) => ({ dataElement: IDS.des[k], value: String(v) }));
@@ -181,7 +180,7 @@ export function buildSignalPayload(draft, ctx) {
     payload: { trackedEntities: [{ trackedEntity: te, trackedEntityType: IDS.tet, orgUnit: ctx.orgUnit,
       enrollments: [{ enrollment: en, program: IDS.program, orgUnit: ctx.orgUnit, status: 'ACTIVE', enrolledAt: now, occurredAt: now.slice(0, 10), attributes,
         events: [
-          ev('intake', { report: draft.report, reliability: draft.reliability, sourceDetection: draft.sourceDetection, place: draft.place, reporterOrg: 'EIOS' }),
+          ev('intake', { report: draft.report, reliability: draft.reliability, place: draft.place, reporterOrg: 'EIOS' }),
           ev('log', { logFrom: '', logTo: 'RAW', logAction: 'CREATED', logReason: `EIOS import (article ${draft.articleId})`, logUser: ctx.username || 'eios-connector' })
         ] }] }] }
   };

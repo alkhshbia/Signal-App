@@ -1,4 +1,4 @@
-// Configuration lives in the DHIS2 dataStore (namespace signal-mgmt). Every save keeps a revision.
+// Configuration lives in the DHIS2 dataStore (namespace signal-app). Every save keeps a revision.
 import { dsGet, dsSet } from './api.js';
 import { OPTION_CODES } from './ids.js';
 import { DEFAULT_EIOS } from './eios-core.js';

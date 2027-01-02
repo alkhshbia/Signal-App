@@ -1,12 +1,13 @@
 import { h, mount, input, toast, emptyState } from '../ui.js';
 import { t } from '../i18n.js';
-import { S, loadSession, can } from '../store.js';
+import { S, loadSession, loadSignals, can } from '../store.js';
 import { cfg, saveConfig } from '../config.js';
 import { IDS } from '../ids.js';
 import { get, post, API } from '../api.js';
 import { smtpConfigured, sendEmail } from '../notify.js';
 import { seedRules } from '../ibs.js';
-import { applyAccessRules, accessStatus, transitionalMetadata, needsMigration, migrateRestricted } from '../access.js';
+import { applyAccessRules, accessStatus } from '../access.js';
+import { planCopy, runCopy, copySettings } from '../copy-signals.js';
 
 // The program must be assigned to org units before signals can be enrolled there.
 // Re-importing metadata clears the assignment, so this runs after every install and is also offered as a button.
@@ -23,7 +24,7 @@ export async function renderSetup(root) {
   const smtp = await smtpConfigured();
   let ouAssigned = false, ouTotal = 0; try { const p = await get(`/programs/${IDS.program}?fields=organisationUnits~size`); ouAssigned = p.organisationUnits; ouTotal = (await get('/organisationUnits?fields=id&pageSize=1')).pager.total; } catch {}
   let dataOk = false; try { const ds = await get(`/dataSets/${cfg().ibsDataSet}?fields=id`); dataOk = !!ds.id; } catch {}
-  const acc = S.programInstalled ? await accessStatus() : { datastore: false, restrictedStage: false, intakeClean: false };
+  const acc = S.programInstalled ? await accessStatus() : { datastore: false, restrictedStage: false };
   const inGroup = S.roles.size > 0 && !S.superuser ? true : (S.me.userGroups || []).some(g => Object.values(IDS.userGroups).includes(g.id));
   const checks = [
     [t('checkProgram'), S.programInstalled, null],
@@ -34,7 +35,7 @@ export async function renderSetup(root) {
     [t('checkData') + ` (${cfg().ibsDataSet})`, dataOk, '#/admin/ibs'],
     ['IBS rules', (cfg().ibsRules || []).length > 0, '#/admin/ibs'],
     [t('checkAccessDs'), acc.datastore, null],
-    [t('checkRestricted'), acc.restrictedStage && acc.intakeClean, null]
+    [t('checkRestricted'), acc.restrictedStage, null]
   ];
   const log = h('pre', { class: 'report small', hidden: true });
   const testTo = input('to', S.me.email || '', 'email', { placeholder: 'name@example.org' });
@@ -51,14 +52,6 @@ export async function renderSetup(root) {
           const md = JSON.parse(JSON.stringify((await import('../metadata.json')).default));
           const importMd = (m) => post('/metadata?importStrategy=CREATE_AND_UPDATE&atomicMode=ALL&identifier=UID', m).catch(err => err.body || { status: 'ERROR', message: err.message });
           const say = (x) => { log.textContent += '\n' + x; };
-          // Signals recorded before 1.3.0 keep reporter details in shared stages: move them to "Restricted details" first.
-          if (S.programInstalled && await needsMigration()) {
-            say('Moving reporter details and restricted content to the "Restricted details" stage…');
-            const tr = await importMd(transitionalMetadata(md)); const trr = tr.response || tr;
-            if (trr.status !== 'OK' && trr.status !== 'WARNING') throw new Error('Transitional metadata import failed: ' + (trr.message || trr.status));
-            await assignAllOus();
-            await migrateRestricted(say);
-          }
           const res = await importMd(md);
           const rep = res.response || res;
           const errs = (rep.typeReports || []).flatMap(tr => (tr.objectReports || []).flatMap(o => (o.errorReports || []).map(x => `${tr.klass.split('.').pop()}: ${x.message}`)));
@@ -78,6 +71,30 @@ export async function renderSetup(root) {
       h('button', { class: 'btn', disabled: !S.programInstalled, onclick: async () => { try { const n = await assignAllOus(); toast(t('ousAssigned', { n })); } catch (e) { toast(e.message, 'error'); } } }, t('assignOus')),
       h('button', { class: 'btn', disabled: !S.programInstalled || !(S.superuser || can('configure')), onclick: async () => { log.hidden = false; log.textContent = ''; try { await applyAccessRules(x => { log.textContent += x + '\n'; }); toast(t('accessApplied')); } catch (e) { toast(e.message, 'error'); } } }, '🔒 ' + t('applyAccess')),
       h('button', { class: 'btn', onclick: async () => { for (const k of ['managers', 'admins']) await post(`/userGroups/${IDS.userGroups[k]}/users/${S.me.id}`).catch(() => {}); toast(t('saved')); } }, t('addMeToGroups')), log),
+    S.programInstalled ? copyCard() : null,
     h('div', { class: 'card' }, h('h3', null, t('emailTest')), h('div', { class: 'filter-row' }, h('label', { class: 'inline' }, t('emailTo'), testTo),
       h('button', { class: 'btn', onclick: async () => { try { await sendEmail([testTo.value], '[Signal management] Test', `Test email from the Signal management app (${location.host}) at ${new Date().toISOString()}.`); toast(t('notifySent', { n: 1 })); } catch (e) { toast(t('notifyFailed', { e: e.message }), 'error'); } } }, '✉ ' + t('test')))));
+}
+
+// Optional: bring the signals of the program that versions up to 1.3.0 used into this one. Check first, then copy.
+function copyCard() {
+  const out = h('div'); const withSettings = h('input', { type: 'checkbox' });
+  const check = h('button', { class: 'btn', onclick: async () => {
+    check.disabled = true; out.replaceChildren(h('p', { class: 'loading' }, t('loading')));
+    try {
+      const p = await planCopy();
+      if (!p) { out.replaceChildren(h('p', { class: 'muted' }, t('copyNone'))); return; }
+      const log = h('pre', { class: 'report small', hidden: true });
+      const run = h('button', { class: 'btn btn-primary', disabled: !p.items.length, onclick: async () => {
+        run.disabled = true; log.hidden = false; log.textContent = '';
+        try {
+          if (withSettings.checked) { await copySettings(S.me.username); log.textContent += t('saved') + '\n'; }
+          const r = await runCopy(p, (x) => { log.textContent += x + '\n'; });
+          toast(t('copyDone', { n: r.copied, failed: r.failed }), r.failed ? 'warn' : 'ok', 9000); await loadSignals();
+        } catch (e) { log.textContent += e.message; }
+      } }, t('copyRun', { n: p.items.length }));
+      out.replaceChildren(h('p', null, t('copyPlan', p.counts)), h('label', { class: 'check' }, withSettings, t('copySettings')), h('div', { class: 'btn-row' }, run), log);
+    } catch (e) { out.replaceChildren(h('p', { class: 'form-error' }, e.message)); } finally { check.disabled = false; }
+  } }, t('copyCheck'));
+  return h('div', { class: 'card' }, h('h3', null, t('copyTitle')), h('p', { class: 'sub' }, t('copyHelp')), check, out);
 }

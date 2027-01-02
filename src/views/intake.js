@@ -80,7 +80,7 @@ export function renderIntake(root) {
       const who = [data.reporterName, data.reporterPhone, data.reporterOrg].filter(Boolean).join(' / ');
       const restrictedNew = ['RESTRICTED', 'CONFIDENTIAL'].includes(data.confidentiality);
       await addEvents(full, [{ stage: 'sourceReport', values: { srcChannel: data.source, srcText: restrictedNew ? MASKED_REPORT : `${data.title}\n\n${data.report}` } },
-        ...(who || restrictedNew ? [{ stage: 'restricted', values: { rdKind: 'SOURCE', srcReporter: who, ...(restrictedNew ? { rdTitle: data.title, rdReport: data.report } : {}) } }] : [])], { sourceCount: (Number(full.a.sourceCount) || 1) + 1 }, 'SOURCE_ADDED', `${optLabel('source', data.source)}: ${data.title}`);
+        ...(who || restrictedNew ? [{ stage: 'restricted', values: { rdKind: 'SOURCE', reporterName: who, ...(restrictedNew ? { rdTitle: data.title, rdReport: data.report } : {}) } }] : [])], { sourceCount: (Number(full.a.sourceCount) || 1) + 1 }, 'SOURCE_ADDED', `${optLabel('source', data.source)}: ${data.title}`);
       toast(t('attached', { key: target.a.key })); location.hash = '#/signal/' + target.id; return true;
     } });
   });

@@ -1,1 +1,1 @@
-export const userGroups = { reporters: 'SIG - Signal reporters', triage: 'SIG - Triage and verification', assessors: 'SIG - Risk assessors and response', managers: 'SIG - Signal managers', viewers: 'SIG - Signal viewers', admins: 'SIG - Configuration admins' };
+export const userGroups = { reporters: 'Signal app - Signal reporters', triage: 'Signal app - Triage and verification', assessors: 'Signal app - Risk assessors and response', managers: 'Signal app - Signal managers', viewers: 'Signal app - Signal viewers', admins: 'Signal app - Configuration admins' };

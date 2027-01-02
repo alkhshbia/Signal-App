@@ -1,6 +1,6 @@
 {
   "name": "signal-management",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "All-hazard signal management for DHIS2: event-based surveillance, risk assessment, 7-1-7, EIOS connector",
   "license": "BSD-3-Clause",
   "private": true,
@@ -10,7 +10,8 @@
     "deploy": "d2-app-scripts deploy",
     "metadata": "node tools/gen-metadata.mjs",
     "connector": "sh tools/build-connector.sh",
-    "check": "esbuild src/main.js --bundle --format=esm --outfile=/tmp/signal-check.js --log-level=warning"
+    "check": "esbuild src/main.js --bundle --format=esm --outfile=/tmp/signal-check.js --log-level=warning",
+    "test": "node --test \"test/*.test.mjs\""
   },
   "devDependencies": {
     "@dhis2/cli-app-scripts": "^12.12.1",

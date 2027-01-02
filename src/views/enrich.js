@@ -47,7 +47,7 @@ function enrichmentCard(sig, e, latest, refresh) {
   const res = (src.results || []).map(r => ({ ...r, url: /^https?:\/\//i.test(r.url || '') ? r.url : '#' }));
   const cite = (txt) => { const span = h('span'); String(txt || '').split(/(\[\d+\])/).forEach(p => { const m = p.match(/^\[(\d+)\]$/); if (m && res[+m[1] - 1]) span.appendChild(h('a', { href: res[+m[1] - 1].url, target: '_blank', rel: 'noopener noreferrer', class: 'cite', title: res[+m[1] - 1].title }, p)); else span.appendChild(document.createTextNode(p)); }); return span; };
   const body = h('div', null,
-    h('div', { class: 'sub' }, `${fmtDateTime(e.createdAt)} · ${e.v.enrUser || ''} · ${e.v.enrModel || t('noAi')} · ${t('query')}: ${e.v.enrQuery || ''}`),
+    h('div', { class: 'sub' }, `${fmtDateTime(e.createdAt)} · ${(e.createdBy || {}).username || ''} · ${e.v.enrModel || t('noAi')} · ${t('query')}: ${e.v.enrQuery || ''}`),
     e.v.enrStatus && e.v.enrStatus.startsWith('AI_ERROR') ? h('div', { class: 'notice warn' }, e.v.enrStatus) : null,
     sum ? h('div', { class: 'ai-box' }, h('div', { class: 'ai-label' }, '✨ ' + t('aiGenerated')),
       sum.summary ? h('p', null, cite(sum.summary)) : null,

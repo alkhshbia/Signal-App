@@ -240,3 +240,15 @@ body.pdf-capture .tabs, body.pdf-capture .filters { display: none; }
 .alert.error { background: #fdecec; color: #a12121; padding: .5rem .75rem; border-radius: 6px; }
 tr.row-error td { background: #fff5f5; }
 ol.steps { padding-inline-start: 1.25rem; } ol.steps li { margin-bottom: .6rem; } ol.steps pre { margin: .35rem 0 0; white-space: pre-wrap; }
+
+/* ---- Merged 7-1-7 tab: early response checklist and tasks ---- */
+.k717.k-overdue { border-inline-start-color: #c62828; } .k717.k-missing { border-inline-start-color: #f9a825; }
+.badge.m-overdue { background: #ffebee; color: #b71c1c; } .badge.m-missing { background: #fff8e1; color: #8d6e00; } .badge.m-notApplicable { background: #eceff1; color: #546e7a; }
+.k717 .k717-v .badge { font-size: 1rem; white-space: normal; }
+.c-achieved { background: #1565c0 !important; color: #fff; }
+.badge.era-pending { background: #e3f2fd; color: #0d47a1; } .a-blocked { background: var(--bad-bg); color: var(--bad); }
+.era-table .era-btns { white-space: nowrap; text-align: end; } .era-table .era-btns .btn { margin-inline-start: .3rem; }
+.era-detail > td { background: var(--bg); padding: .8rem 1rem; } .era-detail .notice ul { margin: .3rem 0 0; padding-inline-start: 1.2rem; }
+.warn-text { color: var(--warn); } .row-target td { background: var(--warn-bg); } .inline-label { align-self: center; margin-inline-start: .6rem; }
+@media (max-width: 760px) { .era-table .era-btns { white-space: normal; } }
+[hidden] { display: none !important; }

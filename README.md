@@ -29,9 +29,10 @@ This is an all-hazard, multisectoral **event-based surveillance signal managemen
   Each stage has a time target. Signals can be viewed as a Board, a List or a Map.
 - **Duplicates and related signals.** Signals linked by key, or with the same hazard and place within 7 days, are suggested.
 - **7-1-7.** Aligned with the 7-1-7 Alliance and RTSL guidance:
-  - milestones and early response actions (ERA 1–7),
+  - milestones, and one checklist for the seven early response actions (ERA 1–7) with their tasks,
   - bottlenecks and enablers (Annex A taxonomy, JEE areas),
   - corrective actions and reviews.
+- **Tasks:** one accountable DHIS2 user per task, an email when it is assigned, reminders, and a **My actions** page.
 - **Dashboards:**
   - overview and 7-1-7 performance,
   - bottlenecks and corrective actions,
@@ -54,7 +55,7 @@ This is an all-hazard, multisectoral **event-based surveillance signal managemen
 - DHIS2 2.41 or later. Tested on 2.43.
 - A superuser, or a user with metadata rights, to run the one-time metadata install from the app's **Setup** page. The install creates:
   - a tracked entity type, tracker program, option sets, user groups and program indicators;
-  - the data store namespace `signal-mgmt`.
+  - the data store namespace `signal-app`.
 - Email notifications need SMTP set up in **System Settings → Email**.
 
 ## Install
@@ -77,6 +78,7 @@ See the [Configuration guide](docs/configuration-guide.md) for the full setup.
 | `connector/` | EIOS → DHIS2 connector (Node.js 18+, runs on a server every minute) |
 | `public/` | Static files served with the app: `vendor/` (jsPDF, html2canvas and Leaflet, with their licences), the app icon, and the connector package built into `public/connector/` |
 | `metadata/` | DHIS2 metadata package (same as `src/metadata.json`) |
+| `test/` | Automatic checks (`npm test`), and a browser run against a throwaway DHIS2 (`test/e2e/`) |
 | `docs/` | User manual, configuration guide, presentation and screenshots |
 
 ## Development
@@ -85,8 +87,9 @@ See the [Configuration guide](docs/configuration-guide.md) for the full setup.
 npm install          # DHIS2 App Platform tooling (@dhis2/cli-app-scripts), React for the entry point
 npm start            # development server against a DHIS2 instance (App Platform)
 npm run build        # build/bundle/Signal-management-<version>.zip, with the connector package
+npm test             # rules: 7-1-7 calculation, tasks, emails, reminders and the copy of earlier signals
 npm run check        # quick bundle check: catches import and syntax errors
-npm run metadata     # regenerate src/metadata.json and src/ids.js from tools/model.mjs
+npm run metadata     # regenerate src/metadata.json, src/ids.js and the metadata package from tools/model.mjs
 ```
 
 The app is built with the DHIS2 App Platform. Its screens are plain DOM modules; it does not use the DHIS2 UI library.

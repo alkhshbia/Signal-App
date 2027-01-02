@@ -71,31 +71,42 @@ Decide these before configuring:
 
 ![Setup and readiness](screenshots/setup.jpg)
 
+### Coming from version 1.3.0
+
+Version 1.4.0 uses its own program, user groups, settings and connections. The earlier ones stay as they are, and another app can keep using them. After installing:
+
+1. Run **Setup → Install / update metadata**, then **Assign program to all org units**.
+2. Add the users to the **Signal app - …** groups. Membership of the earlier SIG groups does not carry over.
+3. Optional: **Setup → Copy signals from the earlier program**. **Check what would be copied** changes nothing and shows the numbers. The copy only reads the earlier program, and running it again skips the signals already copied. It can copy the settings too; automatic notifications and the EIOS import are then off until you turn them on.
+4. Review what the copy could not decide: tasks listed under **Unlinked actions**, and early response dates that an earlier version had set automatically. Those rows wait for review, with the saved date shown.
+5. Set up the AI and open-source connections again: each app has its own, and the keys cannot be read back.
+6. Update the EIOS connector if you use it (see its README).
+
 ### What the metadata creates
 
 | Object | Count | Notes |
 |---|---|---|
 | Tracked entity type | 1 | *Signal* |
-| Tracker program | 1 | *Signal management (all-hazard)*, UID `mmrtjwGq9pg` |
+| Tracker program | 1 | *Signal app (all-hazard, 7-1-7)*, UID `qxyOBAhonfI` |
 | Program stages | 15 | Intake, Source report, **Restricted details**, IBS trigger, Triage, Verification, Risk assessment, Early action, Closure, Workflow log, 7-1-7 record, 7-1-7 bottleneck / enabler, 7-1-7 corrective action, Open-source enrichment, Notification log |
-| Tracked entity attributes | 37 | Key, title, stage, hazard, risk, owner, dates, origin system, external ID (unique)… |
-| Data elements | 138 | Stage data |
-| Option sets / options | 26 / 177 | Hazards, stages, outcomes, 7-1-7 statuses… |
+| Tracked entity attributes | 35 | Key, title, stage, hazard, risk, owner, dates, origin system, external ID (unique)… |
+| Data elements | 137 | Stage data |
+| Option sets / options | 27 / 186 | Hazards, stages, outcomes, 7-1-7 statuses… |
 | Relationship types | 2 | *is duplicate of*, *is related to* |
 | User groups | 6 | See [Users and roles](#3-users-and-roles) |
 | Program indicators | 8 | Signals received, verified true, 7-1-7 detection, notification and response (with dates / met) |
 
-The app also uses the data store namespace **`signal-mgmt`**:
+The app also uses the data store namespace **`signal-app`**:
 
 | Key | Holds |
 |---|---|
 | `config` | All settings on the Configuration page |
 | `config-history` | Previous versions of `config`, which can be restored |
-| `notify-state` | Which overdue reminders were already sent |
+| `notify-state` | Which overdue and task reminders were already sent |
 | `ibs-state` | Result of the last threshold scan |
 | `eios-state` | EIOS connector status and run history |
 
-Each key has its own DHIS2 sharing: only **SIG - Configuration admins** can change the configuration. The full access model, which DHIS2 enforces, is in [SECURITY.md](../SECURITY.md).
+Each key has its own DHIS2 sharing: only **Signal app - Configuration admins** can change the configuration. The full access model, which DHIS2 enforces, is in [SECURITY.md](../SECURITY.md).
 
 ## 3. Users and roles
 
@@ -103,12 +114,12 @@ Roles come from membership of the six DHIS2 user groups. Each user's geography c
 
 | Group | Role in the app |
 |---|---|
-| SIG - Signal reporters | Create signals; view dashboards |
-| SIG - Triage and verification | Triage, verify, assess, assign, notify; see confidential fields |
-| SIG - Risk assessors and response | Assess risk, record early actions, close, notify; see confidential fields |
-| SIG - Signal managers | All of the above, plus reopen, admin close and threshold scans |
-| SIG - Signal viewers | Dashboards and reports only |
-| SIG - Configuration admins | Configuration and Setup |
+| Signal app - Signal reporters | Create signals; view dashboards |
+| Signal app - Triage and verification | Triage, verify, assess, assign, notify; see confidential fields |
+| Signal app - Risk assessors and response | Assess risk, record early response actions, add and assign tasks, close, notify; see confidential fields |
+| Signal app - Signal managers | All of the above, plus reopen, admin close and threshold scans |
+| Signal app - Signal viewers | Dashboards and reports only |
+| Signal app - Configuration admins | Configuration and Setup |
 
 **Where to manage members:**
 - in **Configuration → Users**: type a username and click **Add user to group**, or **Remove**;
@@ -119,10 +130,11 @@ These roles are enforced by DHIS2 sharing on the program stages, data store entr
 - only configuration admins can save the configuration or change user group membership.
 
 Each user also needs:
+- to assign tasks by email: the DHIS2 authorities `F_SEND_EMAIL` and `F_USER_VIEW`. Without them the assignment is kept and the person gets a DHIS2 message instead;
 - an email address in their DHIS2 profile to receive email (the Users tab shows *no email* when it is missing);
 - the **Signal management** app in a user role.
 
-**Service account for the EIOS connector.** Give it only what it needs: the reporter group, plus read and write on the `signal-mgmt` data store namespace. Use the national org unit for data capture.
+**Service account for the EIOS connector.** Give it only what it needs: the reporter group, plus read and write on the `signal-app` data store namespace. Use the national org unit for data capture.
 
 ![Users](screenshots/config-users.jpg)
 
@@ -405,22 +417,24 @@ The full steps are in [`connector/README.md`](../connector/README.md). In short:
 - [ ] National bottleneck categories mapped to Annex A (**7-1-7**)
 - [ ] Contacts imported, templates translated, notification rules tested (**Contacts**, **Email templates**, **Notification rules**)
 - [ ] Test email received (**Setup**)
-- [ ] Users added to the SIG groups, each with an email address (**Users**)
+- [ ] Users added to the Signal app groups, each with an email address (**Users**)
 - [ ] Optional: AI connection tested, sources created, EIOS connector online
 - [ ] Training signals created and removed, or marked with "TEST"
 
 ## 8. Backup, history and troubleshooting
 
 **Backup:**
-- Configuration lives in the data store `signal-mgmt`. Export it with the **Data Store Manager** app before big changes.
+- Configuration lives in the data store `signal-app`. Export it with the **Data Store Manager** app before big changes.
 - **Configuration → History** can restore any saved version.
 - Signal data is ordinary tracker data. Back it up with your normal DHIS2 database backups.
 
 | Problem | Check |
 |---|---|
 | "Program not installed" or empty app | Run **Setup → Install / update metadata** |
-| Users can't see signals | User in a SIG group, and the signal's org unit within the user's capture or search org units; program assigned to the org units |
+| Users can't see signals | User in a Signal app group, and the signal's org unit within the user's capture or search org units; program assigned to the org units |
 | No emails | SMTP in System Settings; test email in Setup; the user has an email address; **Send automatic notifications** is on; the rule is enabled |
+| A task shows *Not emailed* or *could not be sent* | The reason is on the task. Fix it, then click **Send again**; the assignment itself is already saved |
+| Reminders arrive late | They are checked when someone in the triage, risk assessment or manager groups opens the app |
 | IBS scan finds nothing | Data set and data element chosen, data entered for the week, minimum cases and baseline weeks not too strict; try **Preview** |
 | AI test returns 401 | The key is wrong or was erased; paste it again in **Configuration → AI** and click **Save connection** |
 | AI test returns 500 or times out | The provider is slow; the route timeout is set to 60 s when the connection is saved from this tab |

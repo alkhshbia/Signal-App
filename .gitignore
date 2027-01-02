@@ -7,3 +7,4 @@ connector/.env
 connector/lib/
 .DS_Store
 src/locales/
+i18n/

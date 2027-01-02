@@ -1,6 +1,6 @@
 // Email notifications: templates with {{placeholders}}, recipients from user groups, registered users,
 // manual contacts and typed addresses; sent through DHIS2 (/api/email/notification), optional DHIS2 inbox copy.
-import { get, post, dsGet, dsSet, APP_URL, API } from './api.js';
+import { get, post, dsGet, dsSet, withLock, APP_URL, API } from './api.js';
 const API_BASE = () => API;
 import { IDS } from './ids.js';
 import { cfg, hazardGroupOf } from './config.js';
@@ -108,7 +108,9 @@ async function auto(trigger, sig, ctx) {
 onWorkflowEvent(auto);
 
 // Overdue reminders: sent once per stage entry, checked when a coordinator opens the app (no server cron in DHIS2 apps).
-export async function checkOverdue(signals) {
+// The lock is shared with the task reminders, which keep their state in the same entry.
+export async function checkOverdue(signals) { return (await withLock('notify-state', () => overduePass(signals), { owner: S.me.username })).value || 0; }
+async function overduePass(signals) {
   const rules = (cfg().rules || []).filter(r => r.enabled && r.trigger === 'OVERDUE');
   if (!rules.length || !cfg().autoNotify) return 0;
   const state = (await dsGet('notify-state', {})) || {};

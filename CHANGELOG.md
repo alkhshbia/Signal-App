@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.4.0
+
+- **One 7-1-7 tab.** Early Actions is merged into it. Old links open the checklist.
+- **Early response checklist:** each of the seven actions is pending review, open, achieved (with the date it really happened) or not applicable (with a reason). Finishing a task, saving a draft or reassessing the risk never sets or changes a date. ERA2 is set only by the completion date stated in the first full assessment.
+- **Early response result:** in progress, overdue, met, missed, not applicable, or notification date missing. The signal, dashboards, reports and exports use one calculation. Reports show open-overdue apart from completed-late.
+- **Tasks:** a named DHIS2 assignee, a link to an early response action, blocked and completed details, reopening with a reason. The "Mandatory for early response" box is gone.
+- **My actions**, one email per assignment, and reminders for tasks that are due soon, overdue or blocked.
+- **Bottlenecks** can be linked to an early response action and a task.
+- **Its own DHIS2 program**, user groups (`Signal app - …`), data store (`signal-app`) and routes (`sga-*`). The program of version 1.3.0 is never changed. Twelve repeated or unused fields are left out: 35 attributes and 137 data elements in all.
+- **Setup → Copy signals from the earlier program** (optional, safe to run again). Dates that an earlier version set automatically wait for review.
+- **EIOS connector:** must be updated to feed the new program.
+- **Automatic checks:** `npm test`, and a browser run in `test/e2e/`.
+
 ## 1.3.0
 
 Changes requested by the DHIS2 App Hub review.

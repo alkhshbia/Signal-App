@@ -8,7 +8,7 @@ import { cfg, hazardGroupOf } from '../config.js';
 import { section, stageBadge, slaBadge, riskBadge, barChart } from '../components.js';
 import { compute717, kpis, loadStageEvents, clearStageCache, isEvent, median, periodKey, ERAS, eraLabel, categoryLabel, themeOf, taxonomy, daysBetween, dayOf, CELL_CLASS } from '../s717.js';
 import { vbars, hbars, lines, sparkline, donut, mapSvg, loadGeo, COLORS, PALETTE } from '../charts.js';
-import { intervalBadge, caStatusBadge, mark717 } from './tab717.js';
+import { intervalBadge, caStatusBadge, mark717, text717 } from './tab717.js';
 import { originOf } from '../components.js';
 import { elementToPdf } from '../report/pdf.js';
 
@@ -134,14 +134,14 @@ export function kpiTable(rows, cas) {
   return { tbl, periods, byP, exportCsv };
 }
 export function eventGrid(rows, { limit = 200 } = {}) {
-  const cellTxt = (st, days) => st === 'na' ? 'N/A' : st === 'notdone' ? t('notDone') : st === 'invalid' ? '⚠ ' + days : days === null || days === undefined ? '—' : String(days);
+  const cellTxt = (st, days) => st === 'achieved' ? '✓' : st === 'na' ? 'N/A' : st === 'notdone' ? t('notDone') : st === 'invalid' ? '⚠ ' + days : days === null || days === undefined ? '—' : String(days);
   return h('table', { class: 'table compact grid717' },
     h('thead', null, h('tr', null, h('th', null, '#'), h('th', null, t('incident')), h('th', null, t('createdOn')), h('th', null, t('detect7')), h('th', null, t('notify1')), ...ERAS.map(e => h('th', { title: eraLabel(e.n) }, 'ERA' + e.n)), h('th', null, t('respond7')))),
     h('tbody', null, rows.slice(0, limit).map((r, i) => h('tr', null, h('td', null, String(i + 1)), h('td', null, incident(r.sig)), h('td', null, fmtDate(r.sig.enrolledAt)),
       h('td', { class: 'cell ' + CELL_CLASS[r.k.detection_.status] }, cellTxt(r.k.detection_.status === 'na' ? 'notdone' : r.k.detection_.status, r.k.detection_.days)),
       h('td', { class: 'cell ' + CELL_CLASS[r.k.notification_.status] }, cellTxt(r.k.notification_.status === 'na' ? 'notdone' : r.k.notification_.status, r.k.notification_.days)),
       ...r.k.eras.map(e => h('td', { class: 'cell ' + CELL_CLASS[e.cell] }, cellTxt(e.cell, e.days))),
-      h('td', { class: 'cell ' + CELL_CLASS[r.k.response_.status === 'pending' ? 'notdone' : r.k.response_.status] }, r.k.response_.days !== null ? String(r.k.response_.days) : t('notDone'))))));
+      h('td', { class: 'cell ' + CELL_CLASS[r.k.response_.status] }, r.k.response_.days !== null ? String(r.k.response_.days) : text717(r.k.response_.status))))));
 }
 export function gridLegend() { return h('div', { class: 'legend' }, [['c-met', t('targetMet')], ['c-missed', t('targetNotMet')], ['c-notdone', t('notDone')], ['c-na', t('notApplicable')]].map(([c, l]) => h('span', null, h('i', { class: c }), l))); }
 
@@ -158,6 +158,7 @@ function k717(sc) {
       h('div', { class: 'ktile teal' }, h('div', null, t('eventsWithReview')), h('strong', null, String(K.review.met)), h('span', null, ` / ${K.events} (${K.review.pct ?? 0}%)`))),
     section(t('perfSummary'), h('div', { class: 'stat-row' }, card(t('detectionMet'), K.detection, COLORS.detection), card(t('notificationMet'), K.notification, COLORS.notification), card(t('responseMet'), K.response, COLORS.response), card(t('allTargetsMet'), K.full, COLORS.full)),
       vbars([{ label: t('kDetection'), value: K.detection.pct, color: COLORS.detection }, { label: t('kNotification'), value: K.notification.pct, color: COLORS.notification }, { label: t('kResponse'), value: K.response.pct, color: COLORS.response }, { label: t('allTargets'), value: K.full.pct, color: COLORS.full }], { pct: true, title: t('perfSummary') }),
+      K.response.late || K.response.overdue ? h('p', { class: 'sub' }, t('responseSplit', { late: K.response.late, open: K.response.overdue })) : null,
       h('p', { class: 'sub' }, t('mediansLine', { d: K.median.detection ?? '—', n: K.median.notification ?? '—', r: K.median.response ?? '—' }))),
     section(t('trends717'), trendP.length ? lines([{ name: t('kDetection'), color: COLORS.detection, points: trend('detection') }, { name: t('kNotification'), color: COLORS.notification, points: trend('notification') }, { name: t('kResponse'), color: COLORS.response, points: trend('response') }, { name: t('allTargets'), color: COLORS.full, points: trend('full') }], { pct: true, labels: trendP }) : h('p', { class: 'muted' }, '—')),
     section(t('kpiTitle'), h('div', { class: 'table-wrap' }, kt.tbl), h('div', { class: 'btn-row' }, h('button', { class: 'btn btn-ok', onclick: kt.exportCsv }, '⬇ CSV'))),
@@ -169,18 +170,19 @@ function k717(sc) {
 // ---- B7 exports (7-1-7 Alliance reporting structure) ----
 function eventCols(r) {
   const s = r.sig, k = r.k, rec = D.recBySig.get(s.id) || {};
-  const eraCols = k.eras.flatMap(e => [e.status === 'NA' ? 'N/A' : e.status === 'DONE' ? (e.days ?? '') : 'Not Done', e.date || (e.status === 'NA' ? 'N/A' : '')]);
+  const eraCols = k.eras.flatMap(e => [e.state === 'NA' ? 'N/A' : e.state === 'ACHIEVED' ? (e.days ?? '') : e.state === 'PENDING' ? 'Pending review' : 'Not Done', e.state === 'NA' ? 'N/A' : e.state === 'ACHIEVED' ? e.date : '']);
   return [s.a.key, optLabel('hazard', s.a.hazard), optLabel('hazardGroup', s.a.hazardGroup), isOpen(s) ? 'Open' : 'Closed', s.a.verifiedAt ? 'Confirmed' : 'Unverified', ouName(ouAncestor(s.orgUnit, 2)), ouName(ouAncestor(s.orgUnit, 3)), dayOf(s.enrolledAt), dayOf(s.raw && s.raw.updatedAt) || '',
-    s.a.cases || '', rec.casesConfirmed || '', s.a.deaths || '', k.emergence || '', k.detection_.days ?? '', k.detection || '', k.notification_.days ?? '', k.notification || '', ...eraCols, k.response_.days ?? (k.notification ? 'Not Done' : ''), k.completion || '',
+    s.a.cases || '', rec.casesConfirmed || '', s.a.deaths || '', k.emergence || '', k.detection_.days ?? '', k.detection || '', k.notification_.days ?? '', k.notification || '', ...eraCols, k.response_.days ?? (k.notification ? 'Not Done' : ''), k.completion || '', RESPONSE_STATUS[k.response_.status], k.response_.deadline || '', k.response_.byNotification ? 'Yes' : '',
     rec.eventEndDate && k.emergence ? daysBetween(k.emergence, rec.eventEndDate) : '', dayOf(s.a.closedAt) || '', k.reviewHeld ? 'Yes' : 'No', k.reviewDate];
 }
-const EVENT_HEAD = ['Event ID', 'Event type', 'Hazard group', 'Status', 'Verification status', 'Region', 'District', 'Created', 'Edited', 'Suspected', 'Confirmed', 'Deaths', 'Emergence date', 'Detect 7Days', 'Detect date', 'Notify 1Day', 'Notify date', ...ERAS.flatMap(e => ['ERA' + e.n, 'ERA' + e.n + ' Date']), 'Respond 7Days', 'Respond date', 'Days to end of outbreak', 'Close date', 'Early action review', 'Review date'];
+const RESPONSE_STATUS = { met: 'Met', missed: 'Missed (completed late)', pending: 'In progress', overdue: 'Overdue (still open)', missing: 'Notification date missing', notApplicable: 'Not applicable', historical: 'Historical' };
+const EVENT_HEAD = ['Event ID', 'Event type', 'Hazard group', 'Status', 'Verification status', 'Region', 'District', 'Created', 'Edited', 'Suspected', 'Confirmed', 'Deaths', 'Emergence date', 'Detect 7Days', 'Detect date', 'Notify 1Day', 'Notify date', ...ERAS.flatMap(e => ['ERA' + e.n, 'ERA' + e.n + ' Date']), 'Respond 7Days', 'Respond date', 'Response status', 'Response due', 'Completed by notification', 'Days to end of outbreak', 'Close date', 'Early action review', 'Review date'];
 function exportEvents(rows) { csv('7-1-7-events', [['S/N', ...EVENT_HEAD], ...rows.map((r, i) => [i + 1, ...eventCols(r)])]); }
 function exportBe(sc, kind) {
   const rowsBySig = new Map(sc.rows.map(r => [r.sig.id, r]));
   const list = D.bes.filter(b => sc.ids.has(b.trackedEntity) && (b.v.beKind || 'BOTTLENECK') === kind);
-  csv(kind === 'ENABLER' ? '7-1-7-enablers' : '7-1-7-bottlenecks', [['S/N', kind === 'ENABLER' ? 'Enabler' : 'Bottleneck', '7-1-7 Interval', 'Thematic Area', 'Category', 'JEE Technical Area', 'Top priority', ...EVENT_HEAD],
-    ...list.map((b, i) => { const s = sigById(b.trackedEntity); const r = rowsBySig.get(b.trackedEntity) || { sig: s, k: compute717(s, D.recBySig.get(s.id) || {}) }; return [i + 1, b.v.beDescription, optLabel('interval717', b.v.beInterval), themeOf(b.v.beCategory), categoryLabel(b.v.beCategory, kind), b.v.beJee || '', b.v.beTop === 'true' ? 'Yes' : '', ...eventCols(r)]; })]);
+  csv(kind === 'ENABLER' ? '7-1-7-enablers' : '7-1-7-bottlenecks', [['S/N', kind === 'ENABLER' ? 'Enabler' : 'Bottleneck', '7-1-7 Interval', 'Thematic Area', 'Category', 'JEE Technical Area', 'Top priority', 'Early response action', ...EVENT_HEAD],
+    ...list.map((b, i) => { const s = sigById(b.trackedEntity); const r = rowsBySig.get(b.trackedEntity) || { sig: s, k: compute717(s, D.recBySig.get(s.id) || {}) }; return [i + 1, b.v.beDescription, optLabel('interval717', b.v.beInterval), themeOf(b.v.beCategory), categoryLabel(b.v.beCategory, kind), b.v.beJee || '', b.v.beTop === 'true' ? 'Yes' : '', b.v.beEra || '', ...eventCols(r)]; })]);
 }
 function exportCa(sc) {
   const list = D.cas.filter(c => sc.ids.has(c.trackedEntity));

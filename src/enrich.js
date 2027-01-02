@@ -57,7 +57,7 @@ export function enrichBlockedReason(sig) {
 
 // ---- Fetchers ----
 const enc2 = (s) => encodeURIComponent(encodeURIComponent(s)); // DHIS2 routes decode the query once before forwarding
-const routeCode = (src) => 'sig-src-' + src.id;
+const routeCode = (src) => 'sga-src-' + src.id;
 async function routeFetch(src, fullUrl) {
   const u = new URL(fullUrl.replace(/\{[^}]+\}/g, ''));
   const route = await findRoute(routeCode(src)); if (!route) throw new Error('route missing – ask an admin to create source connections');
@@ -166,7 +166,7 @@ export async function ensureSourceRoutes() {
   const out = [];
   for (const src of sources().filter(s => s.mode === 'route' && s.url)) {
     const u = new URL(src.url.replace(/\{[^}]+\}/g, 'x')); const url = `${u.protocol}//${u.host}/**`;
-    const body = { name: 'Signal management – source ' + src.name, code: routeCode(src), url, disabled: false, responseTimeoutSeconds: 30, sharing: routeSharing() };
+    const body = { name: 'Signal app – source ' + src.name, code: routeCode(src), url, disabled: false, responseTimeoutSeconds: 30, sharing: routeSharing() };
     try {
       const ex = await findRoute(routeCode(src));
       if (ex) { // a route with a stored credential is left untouched (an update would erase the secret)

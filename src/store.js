@@ -24,7 +24,7 @@ export async function loadSession() {
 
 const ROLE_FOR = {
   create: ['reporters', 'triage', 'assessors', 'managers'], triage: ['triage', 'managers'], verify: ['triage', 'managers'],
-  assess: ['assessors', 'managers', 'triage'], action: ['assessors', 'managers'], close: ['assessors', 'managers'],
+  assess: ['assessors', 'managers', 'triage'], action: ['assessors', 'managers'], myActions: ['triage', 'assessors', 'managers'], close: ['assessors', 'managers'],
   reopen: ['managers'], adminClose: ['managers'], assign: ['triage', 'managers'], notify: ['triage', 'assessors', 'managers'],
   configure: ['admins'], scan: ['managers', 'admins'], viewConfidential: ['triage', 'assessors', 'managers'], dashboard: ['reporters', 'triage', 'assessors', 'managers', 'viewers', 'admins']
 };
@@ -73,8 +73,12 @@ export async function loadSignal(id) {
   const te = await get(`/tracker/trackedEntities/${id}?program=${IDS.program}&fields=trackedEntity,orgUnit,createdAt,attributes[attribute,value],enrollments[enrollment,program,orgUnit,enrolledAt,occurredAt,status,events[event,programStage,occurredAt,createdAt,createdBy[username,firstName,surname],updatedAt,status,dataValues[dataElement,value]]],relationships[relationship,relationshipType,from[trackedEntity[trackedEntity]],to[trackedEntity[trackedEntity]]]`);
   const sig = toSignal(te);
   const en = (te.enrollments || []).find(e => e.program === IDS.program) || {};
-  sig.events = (en.events || []).map(ev => ({ ...ev, stage: STAGE_KEY[ev.programStage], v: Object.fromEntries((ev.dataValues || []).map(d => [DE_KEY[d.dataElement] || d.dataElement, d.value])) }))
+  // History is shown and ordered by when it happened: a copied record was created in this program later.
+  sig.events = (en.events || []).map(ev => ({ ...ev, createdAt: ev.occurredAt || ev.createdAt, stage: STAGE_KEY[ev.programStage], v: Object.fromEntries((ev.dataValues || []).map(d => [DE_KEY[d.dataElement] || d.dataElement, d.value])) }))
     .sort((x, y) => String(x.createdAt || x.occurredAt).localeCompare(String(y.createdAt || y.occurredAt)));
+  // In a copied signal, whoever ran the copy created every record. Show the person in the log line of that moment instead.
+  const copied = sig.events.find(e => e.stage === 'log' && e.v.logAction === 'COPIED');
+  if (copied) for (const e of sig.events) if (e !== copied && String(e.createdAt) < String(copied.createdAt)) { const at = parseUtc(e.createdAt); const near = sig.events.find(l => l.stage === 'log' && l.v.logUser && Math.abs(parseUtc(l.createdAt) - at) < 60000); e.createdBy = near ? { username: near.v.logUser, firstName: near.v.logUser, surname: '' } : null; }
   sig.relationships = te.relationships || [];
   const i = S.signals.findIndex(s => s.id === id);
   if (i > -1) S.signals[i] = { ...S.signals[i], ...sig, events: undefined }; else S.signals.push(sig);

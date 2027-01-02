@@ -7,6 +7,7 @@ import { OPTION_CODES } from '../ids.js';
 import { cfg, hazardGroupOf } from '../config.js';
 import { perfData, scoped, groupPerf, peopleStats, metricValues } from './performance.js';
 import { compute717, kpis, ERAS, eraLabel, categoryLabel, themeOf, periodKey, daysBetween, dayOf } from '../s717.js';
+import { text717 } from './tab717.js';
 import { vbars, hbars, lines, mapSvg, loadGeo, svgToPng, COLORS, PALETTE } from '../charts.js';
 import { buildDocx } from '../report/docx.js';
 import { blocksToPdf } from '../report/pdf.js';
@@ -25,6 +26,7 @@ function filterText(f) {
     f.verification !== 'all' && t(f.verification === 'verified' ? 'verifiedOnly' : 'unverifiedOnly'), f.status !== 'all' && t(f.status === 'open' ? 'openOnly' : 'closedOnly')].filter(Boolean).join(' · ') || t('allData');
 }
 const banner = (kind, title, f) => ({ type: 'banner', kicker: `${(cfg().reportOrg || 'SIGNAL MANAGEMENT').toUpperCase()} · ${country().toUpperCase()} · ${t('tpl_' + kind).toUpperCase()}`, title, subtitle: `${filterText(f)} · ${t('generated')} ${fmtDateTime(new Date())}` });
+const fill717 = (st) => ({ pending: 'notdone', missing: 'notdone', overdue: 'missed', notApplicable: 'na', na: 'notdone' })[st] || st;
 const cellK = (st, txt) => ({ text: txt, fill: FILL[st] || '', color: FILLTXT[st] || '', align: 'center' });
 
 // ---------- Template builders (return report model) ----------
@@ -41,6 +43,7 @@ async function executive(D, f) {
     K.full.n ? t('msgFull', { p: K.full.pct, m: K.full.met, n: K.full.n }) : t('msgNoFull'),
     K.detection.n ? t('msgIntervals', { d: K.detection.pct ?? '—', no: K.notification.pct ?? '—', r: K.response.pct ?? '—' }) : null,
     byHaz.length ? t('msgTopHazards', { list: byHaz.slice(0, 3).map(g => `${optLabel('hazard', g.key)} (${g.n})`).join(', ') }) : null,
+    K.response.late || K.response.overdue ? t('responseSplit', { late: K.response.late, open: K.response.overdue }) : null,
     hi.length ? t('msgHighRisk', { n: hi.length }) : t('msgNoHighRisk'),
     topB.length ? t('msgTopBottleneck', { b: categoryLabel(topB[0][0], 'BOTTLENECK') || t('uncategorised'), n: topB[0][1] }) : null,
     sc.cas.length ? t('msgCorrective', { p: K.corrective.pct ?? 0, o: caOver.length }) : null
@@ -99,10 +102,10 @@ async function operational(D, f) {
 }
 
 function gridTable(rows) {
-  const ct = (st, d) => st === 'na' ? 'N/A' : st === 'notdone' ? t('notDone') : st === 'invalid' ? '⚠ ' + d : d === null || d === undefined ? '—' : String(d);
+  const ct = (st, d) => st === 'achieved' ? '✓' : st === 'na' ? 'N/A' : st === 'notdone' ? t('notDone') : st === 'invalid' ? '⚠ ' + d : d === null || d === undefined ? '—' : String(d);
   return { type: 'table', head: [t('incident'), t('detect7'), t('notify1'), ...ERAS.map(e => 'ERA' + e.n), t('respond7')], widths: [0.22, ...Array(10).fill(0.078)], zebra: false,
     rows: rows.map(r => [{ text: `${r.sig.a.key}\n${optLabel('hazard', r.sig.a.hazard)}`, size: 8 }, cellK(r.k.detection_.status === 'na' ? 'notdone' : r.k.detection_.status, ct(r.k.detection_.status === 'na' ? 'notdone' : r.k.detection_.status, r.k.detection_.days)), cellK(r.k.notification_.status === 'na' ? 'notdone' : r.k.notification_.status, ct(r.k.notification_.status === 'na' ? 'notdone' : r.k.notification_.status, r.k.notification_.days)),
-      ...r.k.eras.map(e => cellK(e.cell, ct(e.cell, e.days))), cellK(r.k.response_.status === 'pending' || r.k.response_.status === 'na' ? 'notdone' : r.k.response_.status, r.k.response_.days ?? t('notDone'))]) };
+      ...r.k.eras.map(e => cellK(e.cell, ct(e.cell, e.days))), cellK(fill717(r.k.response_.status), r.k.response_.days ?? text717(r.k.response_.status))]) };
 }
 
 async function synthesis(D, f) {
@@ -159,16 +162,15 @@ async function ear(D, f) {
   if (!R.sig) return { title: t('tpl_ear'), blocks: [{ type: 'p', text: t('pickSignal') }] };
   const s = await oneSignal(R.sig); const rec = ((s.events || []).filter(e => e.stage === 's717').slice(-1)[0] || { v: {} }).v; const k = compute717(s, rec);
   const bes = (s.events || []).filter(e => e.stage === 'bottleneck'), cas = (s.events || []).filter(e => e.stage === 'corrective');
-  const mk = (st) => ({ met: '✓ ' + t('met'), missed: '✕ ' + t('missed'), pending: '… ' + t('notReached'), na: '—', historical: t('historical') })[st];
   return { title: `${s.a.key} — ${t('tpl_ear')}`, blocks: [
     banner('ear', `${t('earTitle')}: ${s.a.title || optLabel('hazard', s.a.hazard)}`, { verification: 'all', status: 'all' }),
     { type: 'table', rows: [[{ text: t('key'), bold: true }, s.a.key, { text: t('hazard'), bold: true }, optLabel('hazard', s.a.hazard)], [{ text: t('location'), bold: true }, ouLabel(s.orgUnit), { text: t('risk'), bold: true }, optLabel('risk', s.a.risk) || '—'], [{ text: t('cases'), bold: true }, `${s.a.cases || 0} (${t('casesConfirmed')}: ${rec.casesConfirmed || '—'})`, { text: t('deaths'), bold: true }, s.a.deaths || '0'], [{ text: t('status'), bold: true }, optLabel('stage', s.a.stage), { text: t('reviewDate'), bold: true }, fmtDate(rec.reviewDate) || '—']], widths: [0.16, 0.34, 0.16, 0.34] },
     { type: 'h1', text: t('results717') },
-    { type: 'table', head: [t('interval'), t('target'), t('actual'), t('result')], rows: [[t('emergence') + ' → ' + t('detected'), '≤ 7 d', k.detection_.days ?? '—', cellK(k.detection_.status, mk(k.detection_.status))], [t('detected') + ' → ' + t('notified'), '≤ 1 d', k.notification_.days ?? '—', cellK(k.notification_.status, mk(k.notification_.status))], [t('notified') + ' → ' + t('responseDone'), '≤ 7 d', k.response_.days ?? '—', cellK(k.response_.status === 'pending' ? 'notdone' : k.response_.status, mk(k.response_.status))], [{ text: t('full717'), bold: true }, '7-1-7', '', cellK(k.full === 'pending' ? 'notdone' : k.full, mk(k.full))]] },
+    { type: 'table', head: [t('interval'), t('target'), t('actual'), t('result')], rows: [[t('emergence') + ' → ' + t('detected'), '≤ 7 d', k.detection_.days ?? '—', cellK(k.detection_.status, text717(k.detection_.status))], [t('detected') + ' → ' + t('notified'), '≤ 1 d', k.notification_.days ?? '—', cellK(fill717(k.notification_.status), text717(k.notification_.status))], [t('notified') + ' → ' + t('responseDone'), '≤ 7 d', k.response_.days ?? '—', cellK(fill717(k.response_.status), text717(k.response_.status))], [{ text: t('full717'), bold: true }, '7-1-7', '', cellK(fill717(k.full), text717(k.full))]] },
     { type: 'h1', text: t('milestones') },
     { type: 'table', head: [t('milestone'), t('date'), t('narrative')], widths: [0.2, 0.15, 0.65], rows: [[t('emergence'), fmtDate(k.emergence), rec.msEmergenceNarr || ''], [t('detected'), fmtDate(k.detection), rec.msDetectionNarr || ''], [t('notified'), fmtDate(k.notification), [rec.msNotificationNarr || '', [rec.notifDistrict && `${t('district')}: ${rec.notifDistrict}`, rec.notifRegion && `${t('region')}: ${rec.notifRegion}`, rec.notifNational && `${t('national')}: ${rec.notifNational}`].filter(Boolean).join(' · ')].filter(Boolean).join('\n')], [t('responseDone'), fmtDate(k.completion), rec.msResponseNarr || '']] },
     { type: 'h1', text: t('eraTitle') },
-    { type: 'table', head: ['#', t('action'), t('status'), t('date'), t('daysFromNotif')], widths: [0.06, 0.52, 0.14, 0.14, 0.14], rows: k.eras.map(e => [String(e.n), eraLabel(e.n) + (e.status === 'NA' && e.reason ? `\n${t('naRationale')}: ${e.reason}` : ''), optLabel('eraStatus', e.status), fmtDate(e.date), cellK(e.cell, e.status === 'NA' ? 'N/A' : e.days ?? t('notDone'))]) },
+    { type: 'table', head: ['#', t('action'), t('status'), t('date'), t('daysFromNotif')], widths: [0.06, 0.52, 0.14, 0.14, 0.14], rows: k.eras.map(e => [String(e.n), eraLabel(e.n) + (e.state === 'NA' && e.reason ? `\n${t('naRationale')}: ${e.reason}` : ''), t('era_' + e.state), e.state === 'ACHIEVED' ? fmtDate(e.date) : '', cellK(e.cell, e.state === 'NA' ? 'N/A' : e.state === 'ACHIEVED' ? e.days ?? '✓' : t('notDone'))]) },
     { type: 'h1', text: t('bottlenecks') + ' / ' + t('enablers') },
     bes.length ? { type: 'table', head: [t('type'), t('interval'), t('description'), t('category'), 'JEE', '★'], widths: [0.12, 0.13, 0.35, 0.28, 0.06, 0.06], rows: bes.map(b => [optLabel('beKind', b.v.beKind), optLabel('interval717', b.v.beInterval), b.v.beDescription, categoryLabel(b.v.beCategory, b.v.beKind), b.v.beJee || '', b.v.beTop === 'true' ? '★' : '']) } : { type: 'p', text: '—', muted: true },
     { type: 'h1', text: t('correctiveActions') },
@@ -183,12 +185,12 @@ async function signalReport(D, f) {
   let enrSum = null; if (enr && enr.v.enrSummary) { try { const j = JSON.parse(enr.v.enrSummary); enrSum = j.summary || enr.v.enrSummary; } catch { enrSum = enr.v.enrSummary; } }
   return { title: `${s.a.key} — ${t('tpl_signal')}`, blocks: [
     banner('signal', `${s.a.key}: ${s.a.title || optLabel('hazard', s.a.hazard)}`, { verification: 'all', status: 'all' }),
-    { type: 'table', widths: [0.18, 0.32, 0.18, 0.32], rows: [[{ text: t('hazard'), bold: true }, optLabel('hazard', s.a.hazard), { text: t('stage'), bold: true }, optLabel('stage', s.a.stage)], [{ text: t('location'), bold: true }, ouLabel(s.orgUnit), { text: t('risk'), bold: true }, optLabel('risk', s.a.risk) || '—'], [{ text: t('source'), bold: true }, optLabel('source', s.a.source), { text: t('owner'), bold: true }, s.a.owner || '—'], [{ text: t('onset'), bold: true }, fmtDate(s.a.onset), { text: t('detected'), bold: true }, fmtDateTime(s.a.detectedAt)], [{ text: t('cases'), bold: true }, s.a.cases || '0', { text: t('deaths'), bold: true }, s.a.deaths || '0'], [{ text: t('sectors'), bold: true }, (s.a.sectors || '').split(',').filter(Boolean).map(x => optLabel('sector', x)).join(', '), { text: t('full717'), bold: true }, k.full]] },
+    { type: 'table', widths: [0.18, 0.32, 0.18, 0.32], rows: [[{ text: t('hazard'), bold: true }, optLabel('hazard', s.a.hazard), { text: t('stage'), bold: true }, optLabel('stage', s.a.stage)], [{ text: t('location'), bold: true }, ouLabel(s.orgUnit), { text: t('risk'), bold: true }, optLabel('risk', s.a.risk) || '—'], [{ text: t('source'), bold: true }, optLabel('source', s.a.source), { text: t('owner'), bold: true }, s.a.owner || '—'], [{ text: t('onset'), bold: true }, fmtDate(s.a.onset), { text: t('detected'), bold: true }, fmtDateTime(s.a.detectedAt)], [{ text: t('cases'), bold: true }, s.a.cases || '0', { text: t('deaths'), bold: true }, s.a.deaths || '0'], [{ text: t('sectors'), bold: true }, (s.a.sectors || '').split(',').filter(Boolean).map(x => optLabel('sector', x)).join(', '), { text: t('full717'), bold: true }, text717(k.full)]] },
     { type: 'h1', text: t('originalReport') }, { type: 'p', text: intake.report || '—' },
     enrSum ? { type: 'h1', text: t('enrichment') } : null, enrSum ? { type: 'note', text: enrSum } : null,
     risks.length ? { type: 'h1', text: t('riskAssessment') } : null,
     risks.length ? { type: 'table', head: [t('date'), t('raTool'), t('risk'), t('confidence'), t('decision'), t('justification')], widths: [0.14, 0.12, 0.1, 0.1, 0.14, 0.4], rows: risks.map(r => [fmtDate(r.createdAt), optLabel('raTool', r.v.raTool), optLabel('risk', r.v.raDecided), optLabel('confidence', r.v.raConfidence), optLabel('decision', r.v.raDecision), r.v.raJustification || '']) } : null,
-    { type: 'h1', text: t('eraTitle') }, { type: 'table', head: ['#', t('action'), t('status'), t('date')], widths: [0.06, 0.6, 0.17, 0.17], rows: k.eras.map(e => [String(e.n), eraLabel(e.n), optLabel('eraStatus', e.status), fmtDate(e.date)]) },
+    { type: 'h1', text: t('eraTitle') }, { type: 'table', head: ['#', t('action'), t('status'), t('date')], widths: [0.06, 0.6, 0.17, 0.17], rows: k.eras.map(e => [String(e.n), eraLabel(e.n), t('era_' + e.state), e.state === 'ACHIEVED' ? fmtDate(e.date) : '']) },
     { type: 'h1', text: t('timeline') }, { type: 'table', head: [t('date'), t('action'), t('from') + ' → ' + t('to'), t('reason'), t('user')], widths: [0.17, 0.17, 0.2, 0.34, 0.12], rows: logs.map(l => [fmtDateTime(l.createdAt), l.v.logAction, l.v.logFrom !== l.v.logTo ? `${optLabel('stage', l.v.logFrom) || '∅'} → ${optLabel('stage', l.v.logTo)}` : '', l.v.logReason || '', l.v.logUser || '']) }] };
 }
 

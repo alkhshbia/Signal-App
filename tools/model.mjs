@@ -4,15 +4,20 @@ import crypto from 'node:crypto';
 
 const ALNUM = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 const LETTERS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+// This app has a DHIS2 program of its own. The salt keeps every UID apart from the program that versions up to 1.3.0
+// shared with another app (salt 'sigmgmt:'), so neither app can change the other's metadata or records.
+export const SALT = 'signal-app:';
+export const OLD_SALT = 'sigmgmt:';
 // Deterministic UID from a stable key, so re-importing updates instead of duplicating.
-export function uid(key) {
-  const h = crypto.createHash('sha256').update('sigmgmt:' + key).digest();
+export function uid(key, salt = SALT) {
+  const h = crypto.createHash('sha256').update(salt + key).digest();
   let s = LETTERS[h[0] % 52];
   for (let i = 1; i < 11; i++) s += ALNUM[h[i] % 62];
   return s;
 }
 
-export const PREFIX = 'SIG';
+// Names and codes are unique per server, so they carry their own prefix too.
+export const PREFIX = 'SGA';
 
 export const optionSets = {
   stage: ['RAW:Raw', 'TRIAGE:Triage', 'VERIFICATION:Verification', 'RISK_ASSESSMENT:Risk assessment', 'EARLY_ACTION:Early action', 'MONITORING:Monitoring', 'CLOSED:Closed', 'DISCARDED:Discarded', 'DUPLICATE:Duplicate'],
@@ -44,9 +49,11 @@ export const optionSets = {
   raTool: ['QIRA:QIRA', 'BASIC:Basic 3-question', 'RRA:Rapid risk assessment', 'JRA:Joint risk assessment'],
   decision: ['EARLY_ACTION:Early action', 'MONITOR:Monitor', 'CLOSE:Close - no further action'],
   actionType: ['INVESTIGATION:Investigation', 'SAMPLING:Sample collection', 'CASE_MGMT:Case management', 'IPC:Infection prevention and control', 'VACCINATION:Vaccination', 'VECTOR:Vector control', 'WASH:WASH', 'RISK_COMM:Risk communication', 'ANIMAL:Animal control', 'DECON:Decontamination', 'FOOD_RECALL:Food recall', 'EVACUATION:Evacuation / shelter', 'COORDINATION:Coordination', 'RRT:RRT deployment', 'OTHER:Other'],
-  actionStatus: ['PLANNED:Planned', 'IN_PROGRESS:In progress', 'COMPLETED:Completed', 'CANCELLED:Cancelled'],
+  actionStatus: ['PLANNED:Planned', 'IN_PROGRESS:In progress', 'BLOCKED:Blocked', 'COMPLETED:Completed', 'CANCELLED:Cancelled'],
   discardReason: ['NOT_HEALTH:Not relevant to public health', 'NOT_TRUE:Not a true event', 'DUPLICATE:Duplicate signal', 'OUT_OF_AREA:Outside area of responsibility', 'DATA_ERROR:Data entry error', 'OTHER:Other'],
-  eraStatus: ['DONE:Yes (completed)', 'NOT_DONE:Not yet done', 'NA:Not applicable'],
+  // An empty status means "pending review": nobody has said yet whether the action applies.
+  eraStatus: ['DONE:Achieved', 'NOT_DONE:Applicable and open', 'NA:Not applicable'],
+  era: ['ERA1:ERA1 Investigation or response team', 'ERA2:ERA2 Epidemiological analysis and risk assessment', 'ERA3:ERA3 Laboratory confirmation', 'ERA4:ERA4 Case management and IPC', 'ERA5:ERA5 Public health countermeasures', 'ERA6:ERA6 Risk communication and community engagement', 'ERA7:ERA7 Coordination mechanism', 'NONE:Supports the wider response'],
   interval717: ['DETECTION:Detection', 'NOTIFICATION:Notification', 'RESPONSE:Early response'],
   beKind: ['BOTTLENECK:Bottleneck', 'ENABLER:Enabler'],
   caTerm: ['IMMEDIATE:Immediate', 'LONG_TERM:Long-term'],
@@ -76,7 +83,6 @@ export const attributes = {
   notifiedAt: ['Notified at', 'DATETIME'],
   triagedAt: ['Triaged at', 'DATETIME'],
   verifiedAt: ['Verified at', 'DATETIME'],
-  assessedAt: ['Risk assessed at', 'DATETIME'],
   responseStartAt: ['Early response started at', 'DATETIME'],
   responseDoneAt: ['Early response completed at', 'DATETIME'],
   closedAt: ['Closed at', 'DATETIME'],
@@ -87,7 +93,6 @@ export const attributes = {
   duplicateOf: ['Duplicate of (signal key)', 'TEXT'],
   historical: ['Historical signal', 'BOOLEAN'],
   ibsKey: ['IBS rule key', 'TEXT', null, { unique: true }],
-  externalRef: ['External reference', 'TEXT'],
   sourceCount: ['Number of sources', 'INTEGER_ZERO_OR_POSITIVE'],
   origin: ['Origin system', 'TEXT', 'origin', { displayInList: true }],
   extId: ['External ID (source system)', 'TEXT', null, { unique: true, searchable: true }],
@@ -100,8 +105,7 @@ export const attributes = {
 export const stages = {
   intake: { name: 'Intake', repeatable: false, des: {
     report: ['Original report', 'LONG_TEXT'], reliability: ['Source reliability', 'TEXT', 'reliability'],
-    sourceDetection: ['Source detection date', 'DATE'], peopleAffected: ['People affected', 'INTEGER_ZERO_OR_POSITIVE'],
-    cases: ['Cases at intake', 'INTEGER_ZERO_OR_POSITIVE'], deaths: ['Deaths at intake', 'INTEGER_ZERO_OR_POSITIVE'],
+    peopleAffected: ['People affected', 'INTEGER_ZERO_OR_POSITIVE'],
     animals: ['Animals affected', 'INTEGER_ZERO_OR_POSITIVE'], animalDeaths: ['Animal deaths', 'INTEGER_ZERO_OR_POSITIVE'],
     place: ['Place detail (village, site)', 'TEXT'],
     reporterOrg: ['Reporting organisation or channel', 'TEXT'], signalDefinition: ['Signal definition (reporter)', 'TEXT'] } },
@@ -112,9 +116,9 @@ export const stages = {
   // manager groups; reporters can write to it but not read it, viewers have no access. DHIS2 enforces this.
   restricted: { name: 'Restricted details', repeatable: true, des: {
     rdKind: ['Restricted record type', 'TEXT'], rdTitle: ['Restricted title', 'TEXT'], rdReport: ['Restricted report text', 'LONG_TEXT'],
-    reporterName: ['Reporter name', 'TEXT'], reporterPhone: ['Reporter phone', 'TEXT'], srcReporter: ['Additional reporter', 'TEXT'] } },
+    reporterName: ['Reporter name', 'TEXT'], reporterPhone: ['Reporter phone', 'TEXT'] } },
   ibs: { name: 'IBS trigger', repeatable: false, des: {
-    ibsRule: ['IBS rule id', 'TEXT'], ibsDataElement: ['IBS data element', 'TEXT'], ibsPeriod: ['IBS period', 'TEXT'],
+    ibsRule: ['IBS rule id', 'TEXT'], ibsPeriod: ['IBS period', 'TEXT'],
     ibsObserved: ['IBS observed value', 'NUMBER'], ibsThreshold: ['IBS threshold', 'NUMBER'], ibsType: ['IBS threshold type', 'TEXT'],
     ibsTrend: ['IBS trend (JSON)', 'LONG_TEXT'] } },
   triage: { name: 'Triage', repeatable: true, des: {
@@ -136,10 +140,13 @@ export const stages = {
   action: { name: 'Early action', repeatable: true, des: {
     actType: ['Action type', 'TEXT', 'actionType'], actDescription: ['Action description', 'LONG_TEXT'], actResponsible: ['Responsible team / person', 'TEXT'],
     actSector: ['Action sector', 'TEXT', 'sector'], actDue: ['Action due date', 'DATE'], actStatus: ['Action status', 'TEXT', 'actionStatus'],
-    actCompleted: ['Action completed date', 'DATE'], actMandatory: ['Mandatory for early response', 'BOOLEAN'] } },
+    actCompleted: ['Action completed date', 'DATE'],
+    // one accountable DHIS2 user, the early response action it supports, and the follow-up
+    actEra: ['Early response action it supports', 'TEXT', 'era'], actAssignee: ['Assigned to (username)', 'TEXT'],
+    actBlocker: ['What is blocking it', 'LONG_TEXT'], actNextStep: ['Next step', 'LONG_TEXT'], actOutcome: ['Outcome', 'LONG_TEXT'],
+    actNotice: ['Assignment email status', 'TEXT'] } },
   closure: { name: 'Closure', repeatable: true, des: {
-    closeReason: ['Closure reason', 'TEXT', 'closeReason'], closeNotes: ['Closure notes', 'LONG_TEXT'], finalClass: ['Final classification', 'TEXT'],
-    earWell: ['Early action review: what went well', 'LONG_TEXT'], earBottlenecks: ['Early action review: bottlenecks', 'LONG_TEXT'],
+    closeReason: ['Closure reason', 'TEXT', 'closeReason'], closeNotes: ['Closure notes', 'LONG_TEXT'],
     reopenReason: ['Reopen reason', 'LONG_TEXT'] } },
   log: { name: 'Workflow log', repeatable: true, des: {
     logFrom: ['Log from stage', 'TEXT'], logTo: ['Log to stage', 'TEXT'], logAction: ['Log action', 'TEXT'], logReason: ['Log reason', 'LONG_TEXT'], logUser: ['Log user', 'TEXT'] } },
@@ -157,13 +164,15 @@ export const stages = {
     era5Status: ['ERA5 Public health countermeasures status', 'TEXT', 'eraStatus'], era5Date: ['ERA5 date', 'DATE'], era5Reason: ['ERA5 not applicable reason', 'LONG_TEXT'],
     era6Status: ['ERA6 Risk communication and community engagement status', 'TEXT', 'eraStatus'], era6Date: ['ERA6 date', 'DATE'], era6Reason: ['ERA6 not applicable reason', 'LONG_TEXT'],
     era7Status: ['ERA7 Coordination mechanism status', 'TEXT', 'eraStatus'], era7Date: ['ERA7 date', 'DATE'], era7Reason: ['ERA7 not applicable reason', 'LONG_TEXT'],
+    eraMeta: ['ERA evidence and provenance (JSON)', 'LONG_TEXT'],
     reviewHeld: ['Early action review held', 'BOOLEAN'], reviewDate: ['Early action review date', 'DATE'],
     eventEndDate: ['Event end date', 'DATE'], lastOnset: ['Date of last onset of illness', 'DATE'],
     casesConfirmed: ['Confirmed cases', 'INTEGER_ZERO_OR_POSITIVE'] } },
   bottleneck: { name: '7-1-7 bottleneck / enabler', repeatable: true, des: {
     beKind: ['Bottleneck or enabler', 'TEXT', 'beKind'], beInterval: ['7-1-7 interval', 'TEXT', 'interval717'],
     beDescription: ['Bottleneck / enabler description', 'LONG_TEXT'], beCategory: ['Bottleneck / enabler category (taxonomy code)', 'TEXT'],
-    beJee: ['JEE technical area', 'TEXT'], beTop: ['Top priority', 'BOOLEAN'] } },
+    beJee: ['JEE technical area', 'TEXT'], beTop: ['Top priority', 'BOOLEAN'],
+    beEra: ['Early response action affected', 'TEXT', 'era'], beTask: ['Linked task (event id)', 'TEXT'] } },
   corrective: { name: '7-1-7 corrective action', repeatable: true, des: {
     caBottleneck: ['Linked bottleneck (event id)', 'TEXT'], caDescription: ['Corrective action', 'LONG_TEXT'], caTerm: ['Immediate or long-term', 'TEXT', 'caTerm'],
     caPerson: ['Responsible person', 'TEXT'], caInstitution: ['Responsible institution', 'TEXT'], caStart: ['Target start date', 'DATE'], caEnd: ['Target end date', 'DATE'],
@@ -171,12 +180,12 @@ export const stages = {
     caOpportunities: ['Opportunities for planning and funding', 'LONG_TEXT'], caTimeframe: ['Target timeframe (quarter)', 'TEXT'] } },
   enrichment: { name: 'Open-source enrichment', repeatable: true, des: {
     enrQuery: ['Enrichment query', 'LONG_TEXT'], enrSources: ['Enrichment results (JSON)', 'LONG_TEXT'], enrSummary: ['Enrichment AI summary', 'LONG_TEXT'],
-    enrModel: ['Enrichment AI model', 'TEXT'], enrStatus: ['Enrichment status', 'TEXT'], enrUser: ['Enrichment requested by', 'TEXT'] } },
+    enrModel: ['Enrichment AI model', 'TEXT'], enrStatus: ['Enrichment status', 'TEXT'] } },
   notification: { name: 'Notification log', repeatable: true, des: {
     notTemplate: ['Notification template', 'TEXT'], notRecipients: ['Notification recipients', 'LONG_TEXT'], notSubject: ['Notification subject', 'TEXT'], notStatus: ['Notification status', 'TEXT'] } }
 };
 
 export const userGroups = {
-  reporters: 'SIG - Signal reporters', triage: 'SIG - Triage and verification', assessors: 'SIG - Risk assessors and response',
-  managers: 'SIG - Signal managers', viewers: 'SIG - Signal viewers', admins: 'SIG - Configuration admins'
+  reporters: 'Signal app - Signal reporters', triage: 'Signal app - Triage and verification', assessors: 'Signal app - Risk assessors and response',
+  managers: 'Signal app - Signal managers', viewers: 'Signal app - Signal viewers', admins: 'Signal app - Configuration admins'
 };

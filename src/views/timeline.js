@@ -3,14 +3,14 @@ import { h, fmtDate, fmtDateTime, localDateInput } from '../ui.js';
 import { t, optLabel } from '../i18n.js';
 import { section } from '../components.js';
 import { compute717, eraLabel, daysBetween, dayOf } from '../s717.js';
-import { rec717 } from './tab717.js';
+import { rec717 } from '../era-record.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const svgEl = (tag, a = {}, p) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); if (p) p.appendChild(e); return e; };
 
 export function axis717(sig) {
   const k = compute717(sig, rec717(sig));
-  const pts = [['emergence', k.emergence, '#455a64'], ['detection', k.detection, '#c0392b'], ['notification', k.notification, '#e67e22'], ...k.eras.filter(e => e.status === 'DONE' && e.date).map(e => ['era' + e.n, e.date, '#7b3fa0']), ['completion', k.completion, '#1f3a60']].filter(p => p[1]);
+  const pts = [['emergence', k.emergence, '#455a64'], ['detection', k.detection, '#c0392b'], ['notification', k.notification, '#e67e22'], ...k.eras.filter(e => e.state === 'ACHIEVED').map(e => ['era' + e.n, e.date, '#7b3fa0']), ['completion', k.completion, '#1f3a60']].filter(p => p[1]);
   if (!pts.length) return h('p', { class: 'muted' }, t('noMilestones'));
   const start = pts.map(p => p[1]).sort()[0]; const today = localDateInput();
   const endCand = [today, ...pts.map(p => p[1])].sort().slice(-1)[0];
@@ -42,7 +42,7 @@ export function axis717(sig) {
 }
 
 const CAT = (e) => {
-  if (e.stage === 'log') { const a = e.v.logAction || ''; if (/^(TRIAGE|VERIF|RISK|QIRA|EARLY|ADVANCE)/.test(a) || (e.v.logFrom !== e.v.logTo && e.v.logTo)) return 'stage'; if (/MILESTONE|ERA_|REVIEW/.test(a)) return 's717'; if (/BE_|CA_/.test(a)) return 'review'; if (/ENRICH/.test(a)) return 'enrich'; if (/LINK|DUPLICATE|SOURCE/.test(a)) return 'link'; return 'other'; }
+  if (e.stage === 'log') { const a = e.v.logAction || ''; if (/^(TRIAGE|VERIF|RISK|QIRA|EARLY|ADVANCE)/.test(a) || (e.v.logFrom !== e.v.logTo && e.v.logTo)) return 'stage'; if (/MILESTONE|ERA_|REVIEW/.test(a)) return 's717'; if (/^ACTION_/.test(a)) return 'action'; if (/BE_|CA_/.test(a)) return 'review'; if (/ENRICH/.test(a)) return 'enrich'; if (/LINK|DUPLICATE|SOURCE/.test(a)) return 'link'; return 'other'; }
   return { risk: 'risk', notification: 'notify', enrichment: 'enrich', action: 'action', bottleneck: 'review', corrective: 'review', sourceReport: 'link', triage: 'stage', verification: 'stage', closure: 'stage' }[e.stage] || null;
 };
 const ICON = { stage: '➜', risk: '△', notify: '✉', enrich: '✨', action: '✔', s717: '⏱', review: '◆', link: '🔗', other: '•' };

@@ -11,14 +11,14 @@ DHIS2 superusers bypass sharing and see everything.
 | Signal record (key, hazard, place, stage, dates, counts) | Program attributes; Intake stage | Read, write | Read, write | Read, write | Read, write | Read | Read, write |
 | Reporter name and phone; title and report of restricted or confidential signals | **Restricted details** stage | Write only | Read, write | Read, write | Read, write | – | – |
 | Triage and verification records | Triage, Verification stages | Read | Read, write | Read | Read, write | Read | – |
-| Risk assessment, early actions, 7-1-7 records | Risk, Early action, 7-1-7 stages | Read | Read, write (risk, 7-1-7); read (actions) | Read, write | Read, write | Read | – |
+| Risk assessment, early actions, 7-1-7 records | Risk, Early action, 7-1-7 stages | Read | Read, write | Read, write | Read, write | Read | – |
 | Notification log (recipients' addresses) | Notification log stage | Write only | Read, write | Read, write | Read, write | – | – |
-| Configuration | Data store `signal-mgmt/config` | Read | Read | Read | Read | Read | Read, write |
-| Configuration history | `signal-mgmt/config-history` | – | – | – | – | – | Read, write |
-| Overdue-reminder state | `signal-mgmt/notify-state` | – | Read, write | Read, write | Read, write | – | Read, write |
-| Threshold scan state | `signal-mgmt/ibs-state` | Read | Read | Read | Read, write | Read | Read, write |
-| EIOS connector state | `signal-mgmt/eios-state` | Read | Read | Read | Read, write | Read | Read, write (+ the connector user) |
-| AI and open-source connections | DHIS2 routes `sig-*` | – | Use | Use | Use | – | Use, change |
+| Configuration | Data store `signal-app/config` | Read | Read | Read | Read | Read | Read, write |
+| Configuration history | `signal-app/config-history` | – | – | – | – | – | Read, write |
+| Reminder state | `signal-app/notify-state` | – | Read, write | Read, write | Read, write | – | Read, write |
+| Threshold scan state | `signal-app/ibs-state` | Read | Read | Read | Read, write | Read | Read, write |
+| EIOS connector state | `signal-app/eios-state` | Read | Read | Read | Read, write | Read | Read, write (+ the connector user) |
+| AI and open-source connections | DHIS2 routes `sga-*` | – | Use | Use | Use | – | Use, change |
 | User group membership | DHIS2 user groups | – | – | – | – | – | Change (also needs the DHIS2 user-management authority) |
 | Metadata (program, stages, option sets, relationship types) | DHIS2 metadata | Read | Read | Read | Read | Read | Read, write |
 
@@ -33,16 +33,16 @@ When a signal is marked **Restricted** or **Confidential**:
 
 Reporter name and phone are stored in the Restricted details stage for **every** signal, not only for restricted ones.
 
-## Upgrading from 1.2.x
+## Tasks and emails
 
-**Setup → Install / update metadata** moves existing data automatically, in four steps:
+- **Assigning:** only people in the triage, risk assessment and manager groups whose org units cover the signal are offered and accepted.
+- **The assignee** can report on their task (status, blocker, outcome) but not redefine or reassign it. Only the signal owner or a manager can reopen a completed task. The app applies these two rules; DHIS2 itself lets the three groups above write to the Early action stage.
+- **Emails and reminders** hold the action type, the signal reference, the early response action, the due date and a link that needs a DHIS2 sign-in. They never hold the title, the task description or reporter details. They go through the DHIS2 server, so no mail credentials reach the browser.
+- **Authorities:** sending the email needs `F_SEND_EMAIL`, and reading the address needs `F_USER_VIEW`. Without them the assignment is kept and a DHIS2 message is sent instead.
 
-1. It adds the Restricted details stage.
-2. It copies reporter details and the content of restricted signals into it.
-3. It clears those values from the shared stages and masks the shared title.
-4. It applies the data store and route sharing above.
+## Upgrading from 1.3.0
 
-It is safe to run again. **Setup → Apply access rules** re-applies only the sharing, for example after the EIOS connector user is created.
+This version has its own program, groups and data store. The earlier ones are not changed. The optional copy in **Setup** only reads the earlier program; it puts reporter details and the content of restricted signals in the Restricted details stage. **Setup → Apply access rules** re-applies only the sharing, for example after the EIOS connector user is created.
 
 ## Known limitations
 
@@ -50,7 +50,8 @@ It is safe to run again. **Setup → Apply access rules** re-applies only the sh
   - The per-stage records (triage, verification, risk assessment and others) are protected by stage sharing.
   - Every change is kept in the workflow log and the DHIS2 tracker audit.
 - **Free-text notes:** notes typed in triage, verification or action forms are not moved to the restricted stage. Don't put personal details in those fields.
-- **Data store namespace:** any user can create new keys in the `signal-mgmt` namespace. The app reads only the keys listed above, whose sharing is set by Setup.
+- **Locks:** the app creates short-lived `lock-*` keys so that two people do not send the same message. They hold a username and a time.
+- **Data store namespace:** any user can create new keys in the `signal-app` namespace. The app reads only the keys listed above, whose sharing is set by Setup.
 
 ## Reporting a problem
 

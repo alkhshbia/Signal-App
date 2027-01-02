@@ -67,7 +67,7 @@ export async function runScan({ onProgress, weeksBack = 1, dryRun = false, close
         const hit = evaluate(rule, window);
         if (!hit) continue;
         const ibsKey = `${rule.id}|${ou}|${pe}`;
-        const ibsValues = { ibsRule: rule.id, ibsDataElement: rule.dataElement, ibsPeriod: pe, ibsObserved: hit.observed, ibsThreshold: hit.threshold, ibsType: rule.type, ibsTrend: JSON.stringify(window.map((v, k) => [pes[Math.max(0, idx - window.length + 1) + k], v])) };
+        const ibsValues = { ibsRule: rule.id, ibsPeriod: pe, ibsObserved: hit.observed, ibsThreshold: hit.threshold, ibsType: rule.type, ibsTrend: JSON.stringify(window.map((v, k) => [pes[Math.max(0, idx - window.length + 1) + k], v])) };
         const existing = byKey.get(ibsKey);
         const ageWeeks = (Date.now() - weekEnd(pe)) / (7 * 864e5);
         const isHist = ageWeeks > (c.historicalWeeks || 4);

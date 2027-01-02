@@ -5,7 +5,7 @@ import { get, post, put, API } from './api.js';
 import { cfg } from './config.js';
 import { IDS } from './ids.js';
 
-export const AI_ROUTE_CODE = 'sig-ai';
+export const AI_ROUTE_CODE = 'sga-ai';
 export const PROVIDERS = {
   deepseek: { label: 'DeepSeek', endpoint: 'https://api.deepseek.com/chat/completions', model: 'deepseek-chat', format: 'openai', auth: 'bearer', models: ['deepseek-chat', 'deepseek-reasoner'] },
   openai: { label: 'OpenAI', endpoint: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o-mini', format: 'openai', auth: 'bearer', models: ['gpt-4o-mini', 'gpt-4o', 'gpt-4.1-mini', 'gpt-4.1'] },
@@ -38,7 +38,7 @@ export async function saveAiRoute({ provider, endpoint, key }) {
   const authHeaders = key ? (p.auth === 'bearer' ? { Authorization: 'Bearer ' + key } : p.auth === 'x-api-key' ? { 'x-api-key': key } : p.auth === 'api-key' ? { 'api-key': key } : null) : null;
   const sharing = routeSharing(); // run: triage, assessors, managers; change: configuration admins
   const existing = await findRoute(AI_ROUTE_CODE);
-  const body = { name: 'Signal management – AI (' + p.label + ')', code: AI_ROUTE_CODE, url, headers, disabled: false, sharing, responseTimeoutSeconds: 60 }; // DHIS2 default is 5 s: too short for model answers
+  const body = { name: 'Signal app – AI (' + p.label + ')', code: AI_ROUTE_CODE, url, headers, disabled: false, sharing, responseTimeoutSeconds: 60 }; // DHIS2 default is 5 s: too short for model answers
   if (authHeaders) body.auth = { type: 'api-headers', headers: authHeaders };
   // DHIS2 never returns a route's secret, so any update without the key would erase it: require the key to change a connection.
   if (existing && !authHeaders && p.auth !== 'none') throw new Error('Paste the API key again to save or change the AI connection (the stored key is never read back).');

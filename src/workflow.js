@@ -48,13 +48,13 @@ export async function createSignal(d) {
     key, title: split.title, stage: 'RAW', method: d.method || 'EBS', hazardGroup: hg, hazard: d.hazard, leadSector: d.leadSector || c.leadSector[hg] || 'HUMAN',
     sectors: (d.sectors || []).join(','), source: d.source, owner: d.owner || '', priority: d.priority || '', confidentiality: d.confidentiality || 'OPEN',
     onset: d.onset || '', detectedAt: d.detectedAt || now, notifiedAt: official ? now : '', stageEnteredAt: now,
-    cases: d.cases || '', deaths: d.deaths || '', sourceCount: 1, historical: d.historical ? 'true' : '', ibsKey: d.ibsKey || '', externalRef: d.externalRef || '',
+    cases: d.cases || '', deaths: d.deaths || '', sourceCount: 1, historical: d.historical ? 'true' : '', ibsKey: d.ibsKey || '',
     origin: d.origin || (d.method === 'IBS' ? 'IBS' : 'MANUAL'), extId: d.extId || '', extUrl: d.extUrl || '', extPinnedAt: d.extPinnedAt || '', extBoards: d.extBoards || ''
   };
-  for (const k of ['extId', 'extUrl', 'extPinnedAt', 'extBoards', 'ibsKey', 'externalRef']) if (!attrs[k]) delete attrs[k];
+  for (const k of ['extId', 'extUrl', 'extPinnedAt', 'extBoards', 'ibsKey']) if (!attrs[k]) delete attrs[k];
   const sig = { id: te, enrollment: en, orgUnit: d.orgUnit, enrolledAt: now, occurredAt: d.onset || now.slice(0, 10) };
   const events = [];
-  events.push(eventObj(sig, 'intake', { report: split.report, reliability: d.reliability, sourceDetection: d.sourceDetection, peopleAffected: d.peopleAffected, cases: d.cases, deaths: d.deaths, animals: d.animals, animalDeaths: d.animalDeaths, place: d.place, reporterOrg: d.reporterOrg, signalDefinition: d.signalDefinition }, now));
+  events.push(eventObj(sig, 'intake', { report: split.report, reliability: d.reliability, peopleAffected: d.peopleAffected, animals: d.animals, animalDeaths: d.animalDeaths, place: d.place, reporterOrg: d.reporterOrg, signalDefinition: d.signalDefinition }, now));
   if (split.restricted) events.push(eventObj(sig, 'restricted', split.restricted, now));
   if (d.ibs) events.push(eventObj(sig, 'ibs', d.ibs, now));
   events.push(logEvent(sig, '', 'RAW', 'CREATED', d.method === 'IBS' ? 'Threshold rule' : ''));
@@ -86,8 +86,9 @@ export async function transition(sig, opts) {
   const attrs = { ...(opts.attrs || {}) };
   if (to !== from) { attrs.stage = to; attrs.stageEnteredAt = now; }
   const events = [];
-  if (opts.stageEvent) events.push(eventObj(sig, opts.stageEvent.stage, opts.stageEvent.values, now));
+  if (opts.stageEvent) events.push({ ...eventObj(sig, opts.stageEvent.stage, opts.stageEvent.values, now), ...(opts.stageEvent.id ? { event: opts.stageEvent.id } : {}) });
   for (const e of opts.extraEvents || []) events.push(eventObj(sig, e.stage, e.values, now));
+  events.push(...(opts.parts || [])); // ready-made events (see newEventPart), e.g. an ERA recorded with an assessment
   events.push(logEvent(sig, from, to, opts.action || 'UPDATE', opts.reason));
   const payload = { enrollments: [enrollmentObj(sig, attrs)], events };
   if (opts.relationships) payload.relationships = opts.relationships;
@@ -98,9 +99,15 @@ export async function transition(sig, opts) {
   return full;
 }
 
-export async function updateEvent(sig, ev, values, extraAttrs) {
-  const payload = { events: [{ event: ev.event, program: IDS.program, programStage: ev.programStage, enrollment: sig.enrollment, trackedEntity: sig.id, orgUnit: sig.orgUnit, occurredAt: ev.occurredAt, status: 'COMPLETED', dataValues: dvList(values) }] };
-  if (extraAttrs && Object.keys(extraAttrs).length) payload.enrollments = [enrollmentObj(sig, extraAttrs)];
+// ---- Parts of one import, for changes that touch several records at once ----
+export const newEventPart = (sig, stageKey, values, id) => ({ ...eventObj(sig, stageKey, values), ...(id ? { event: id } : {}) });
+// Only the values given are changed; an empty one is cleared.
+export const updateEventPart = (sig, ev, values) => ({ event: ev.event, program: IDS.program, programStage: ev.programStage, enrollment: sig.enrollment, trackedEntity: sig.id, orgUnit: sig.orgUnit, occurredAt: ev.occurredAt, status: 'COMPLETED',
+  dataValues: Object.entries(values).filter(([k]) => IDS.des[k]).map(([k, v]) => ({ dataElement: IDS.des[k], value: v === null || v === undefined ? '' : String(v) })) });
+export const logPart = (sig, action, reason) => logEvent(sig, sig.a.stage, sig.a.stage, action, reason);
+export async function commitChanges(sig, { attrs, events = [] }) {
+  const payload = { events };
+  if (attrs && Object.keys(attrs).length) payload.enrollments = [enrollmentObj(sig, attrs)];
   await trackerImport(payload);
   return loadSignal(sig.id);
 }
@@ -119,15 +126,6 @@ export async function setAttrs(sig, attrs, logAction, logReason) {
 }
 export function relationship(type, fromId, toId) {
   return { relationship: newUid(), relationshipType: IDS.relationshipTypes[type], from: { trackedEntity: { trackedEntity: fromId } }, to: { trackedEntity: { trackedEntity: toId } } };
-}
-
-// Response milestones from early actions (RE-02)
-export function responseMilestones(sig) {
-  const acts = (sig.events || []).filter(e => e.stage === 'action');
-  const started = acts.filter(e => ['IN_PROGRESS', 'COMPLETED'].includes(e.v.actStatus));
-  const mand = acts.filter(e => e.v.actMandatory === 'true' && e.v.actStatus !== 'CANCELLED');
-  const allDone = mand.length > 0 && mand.every(e => e.v.actStatus === 'COMPLETED');
-  return { started: started.length > 0, allDone, acts, mand };
 }
 
 export function reviewDate(risk) {
@@ -150,10 +148,9 @@ export async function deleteEvent(sig, ev, logAction, logReason) {
 // Non-repeatable stage: update the existing event or create it; optional attributes and log entry in the same import.
 export async function saveSingleton(sig, stageKey, values, { attrs, logAction, logReason } = {}) {
   const ev = (sig.events || []).filter(e => e.stage === stageKey).slice(-1)[0];
-  const merged = { ...(ev ? ev.v : {}), ...values };
   const evObj = ev
-    ? { event: ev.event, program: IDS.program, programStage: ev.programStage, enrollment: sig.enrollment, trackedEntity: sig.id, orgUnit: sig.orgUnit, occurredAt: ev.occurredAt, status: 'COMPLETED', dataValues: Object.entries(merged).filter(([k]) => IDS.des[k]).map(([k, v]) => ({ dataElement: IDS.des[k], value: v === null || v === undefined ? '' : String(v) })) }
-    : eventObj(sig, stageKey, merged);
+    ? updateEventPart(sig, ev, values) // only the changed values, so what someone else is saving now is not put back
+    : eventObj(sig, stageKey, values);
   const events = [evObj];
   if (logAction) events.push(logEvent(sig, sig.a.stage, sig.a.stage, logAction, logReason));
   const payload = { events };

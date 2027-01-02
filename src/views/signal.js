@@ -4,22 +4,28 @@ import { t, optLabel, getLang } from '../i18n.js';
 import { S, can, loadSignal, ouLabel, ouName, findDuplicates, findRelated, stageClock, isOpen } from '../store.js';
 import { cfg, RISK_ORDER } from '../config.js';
 import { OPTION_CODES, IDS } from '../ids.js';
-import { get, CONTEXT } from '../api.js';
+import { get, newUid, CONTEXT } from '../api.js';
 import { stageBadge, riskBadge, slaBadge, kv, section, lineChart, originBadge, originOf } from '../components.js';
-import { transition, addEvents, updateEvent, setAttrs, relationship, responseMilestones, reviewDate, allowed } from '../workflow.js';
+import { transition, addEvents, setAttrs, relationship, reviewDate, allowed } from '../workflow.js';
 import { computeQira, computeBasic, BASIC, qiraSkipped } from '../risk.js';
 import { notify, placeholders, render } from '../notify.js';
-import { tab717, k717, autoEra, mark717 } from './tab717.js';
-import { ACTION_TO_ERA, eraLabel } from '../s717.js';
+import { tab717, k717, mark717, responseProgress } from './tab717.js';
+import { eraLabel, CELL_CLASS } from '../s717.js';
+import { awaitsInitialAssessment, riskEraParts } from '../era-record.js';
+import { suggestEra } from '../tasks.js';
+import { taskForm } from './tasks.js';
+import { userGroups as UG_NAMES } from './ugnames.js';
 import { enrichTab } from './enrich.js';
 import { timelineView } from './timeline.js';
 import { richEditor, isHtml } from './richtext.js';
 
-let current = null; let tab = 'overview';
+let current = null; let tab = 'overview'; let openTask = null;
 const opts = (set, codes) => (codes || OPTION_CODES[set]).map(x => ({ value: x, label: optLabel(set, x) }));
 const lastOf = (sig, stage) => (sig.events || []).filter(e => e.stage === stage).slice(-1)[0];
 
-export async function renderSignal(root, id) {
+// query: ?tab=s717&task=<id>. Links to the earlier "Early actions" tab open the checklist that replaced it.
+export async function renderSignal(root, id, query) {
+  if (query) { const want = query.tab === 'actions' ? 's717' : query.tab; if (TAB[want]) tab = want; openTask = query.task || null; if (openTask) tab = 's717'; }
   mount(root, h('div', { class: 'loading' }, t('loading')));
   try { current = await loadSignal(id); } catch (e) { return mount(root, emptyState(e.message)); }
   if (current.loadedId !== id) tab = tab || 'overview';
@@ -30,7 +36,7 @@ function refresh(root) { return renderSignal(root, current.id); }
 
 function draw(root) {
   const sig = current, a = sig.a;
-  const tabs = [['overview', t('overview')], ['triage', t('triage')], ['verification', t('verification')], ['risk', t('riskAssessment')], ['actions', t('actions')], ['s717', '7-1-7'], ['enrich', t('enrichment')], ['timeline', t('timeline')], ['related', t('related')], ['notifications', t('notifications')]];
+  const tabs = [['overview', t('overview')], ['triage', t('triage')], ['verification', t('verification')], ['risk', t('riskAssessment')], ['s717', '7-1-7'], ['enrich', t('enrichment')], ['timeline', t('timeline')], ['related', t('related')], ['notifications', t('notifications')]];
   mount(root,
     h('div', { class: 'crumbs' }, h('a', { href: '#/queues' }, '‹ ' + t('navQueues'))),
     h('div', { class: 'sig-head card' },
@@ -40,7 +46,7 @@ function draw(root) {
         kv(t('hazard'), optLabel('hazard', a.hazard)), kv(t('location'), ouLabel(sig.orgUnit)), kv(t('risk'), riskBadge(a.risk)), kv(t('owner'), a.owner),
         kv(t('sla'), slaBadge(sig)), kv(t('leadSector'), optLabel('sector', a.leadSector)), kv(t('received'), fmtDateTime(sig.enrolledAt)), kv(t('priority'), optLabel('priority', a.priority))),
       actionBar(root)),
-    h('div', { class: 'tabs', role: 'tablist' }, tabs.map(([k, l]) => h('button', { role: 'tab', 'aria-selected': tab === k, class: tab === k ? 'on' : '', onclick: () => { tab = k; draw(root); } }, l))),
+    h('div', { class: 'tabs', role: 'tablist' }, tabs.map(([k, l]) => h('button', { role: 'tab', 'aria-selected': tab === k, class: tab === k ? 'on' : '', onclick: () => { tab = k; openTask = null; draw(root); } }, l))),
     h('div', { class: 'tab-body' }, TAB[tab](sig, root)));
 }
 
@@ -51,14 +57,14 @@ function actionBar(root) {
     const no = perm && !can(perm) ? t('needRole') : disabledWhy;
     return h('button', { class: 'btn ' + (primary ? 'btn-primary' : danger ? 'btn-danger-outline' : ''), disabled: !!no, title: no ? t('disabledWhy', { why: no }) : '', onclick: () => fn(root) }, label, no ? h('span', { class: 'why' }, ' · ' + no) : null);
   };
-  const m = responseMilestones(sig);
-  const closeWhy = (sig.a.decision === 'CLOSE' || m.allDone || k717(sig).allDone) ? null : t('closeDisabled');
+  const allDone = k717(sig).allDone;
+  const closeWhy = (sig.a.decision === 'CLOSE' || allDone) ? null : t('closeDisabled');
   const items = [];
   if (st === 'RAW' || st === 'TRIAGE') items.push(btn(t('doTriage'), triageForm, { primary: true, perm: 'triage' }));
   if (st === 'VERIFICATION') items.push(btn(t('doVerify'), verifyForm, { primary: true, perm: 'verify' }));
   if (st === 'RISK_ASSESSMENT') items.push(btn(t('doAssess'), riskForm, { primary: true, perm: 'assess' }));
-  if (st === 'EARLY_ACTION') { items.push(btn(t('doAddAction'), (r) => actionForm(r), { primary: !m.allDone, perm: 'action' })); items.push(btn(t('doReassess'), riskForm, { primary: m.allDone, perm: 'assess' })); items.push(btn(t('doClose'), closeForm, { perm: 'close', disabledWhy: closeWhy })); }
-  if (st === 'MONITORING') { items.push(btn(t('doReassess'), riskForm, { primary: true, perm: 'assess' })); items.push(btn(t('doAddAction'), (r) => actionForm(r), { perm: 'action' })); items.push(btn(t('doClose'), closeForm, { perm: 'close', disabledWhy: closeWhy })); }
+  if (st === 'EARLY_ACTION') { items.push(btn(t('doAddAction'), addTask, { primary: !allDone, perm: 'action' })); items.push(btn(t('doReassess'), riskForm, { primary: allDone, perm: 'assess' })); items.push(btn(t('doClose'), closeForm, { perm: 'close', disabledWhy: closeWhy })); }
+  if (st === 'MONITORING') { items.push(btn(t('doReassess'), riskForm, { primary: true, perm: 'assess' })); items.push(btn(t('doAddAction'), addTask, { perm: 'action' })); items.push(btn(t('doClose'), closeForm, { perm: 'close', disabledWhy: closeWhy })); }
   if (['CLOSED', 'DISCARDED', 'DUPLICATE'].includes(st)) items.push(btn(t('doReopen'), reopenForm, { primary: true, perm: 'reopen' }));
   const hi = (cfg().risk.highThreat || []).includes(sig.a.hazard);
   if (['RAW', 'TRIAGE', 'VERIFICATION'].includes(st) && hi) items.push(btn(t('doQuickQira'), (r) => riskForm(r, { pre: true }), { perm: 'assess' }));
@@ -76,7 +82,6 @@ const TAB = {
     const srcs = (sig.events || []).filter(e => e.stage === 'sourceReport');
     const rv = restrictedView(sig);
     const clock = stageClock(sig);
-    const mark = (st) => h('span', { class: 'badge m-' + st }, st === 'met' ? '✓ ' + t('met') : st === 'missed' ? '✕ ' + t('missed') : st === 'pending' ? '… ' + t('notReached') : st === 'historical' ? t('historical') : '—');
     return h('div', { class: 'grid2' },
       h('div', null,
         rv.hidden ? h('div', { class: 'alert warn' }, '🔒 ', t('restrictedHidden')) : null,
@@ -89,20 +94,21 @@ const TAB = {
           sig.a.extId ? kv(t('externalId'), sig.a.extId) : null, sig.a.extUrl && /^https?:\/\//i.test(sig.a.extUrl) ? kv(t('sourceArticle'), h('a', { href: sig.a.extUrl, target: '_blank', rel: 'noopener noreferrer' }, (() => { try { return new URL(sig.a.extUrl).hostname; } catch (e) { return sig.a.extUrl; } })() + ' ↗')) : null,
           sig.a.extBoards ? kv(t('eiosBoardsPinned'), sig.a.extBoards) : null, sig.a.extPinnedAt ? kv(t('eiosPinnedAt'), fmtDateTime(sig.a.extPinnedAt)) : null, kv(t('reliability'), optLabel('reliability', v.reliability)),
           kv(t('hazardGroup'), optLabel('hazardGroup', sig.a.hazardGroup)), kv(t('signalDefinition'), defLabel(v.signalDefinition)), kv(t('placeDetail'), v.place),
-          kv(t('onset'), fmtDate(sig.a.onset)), kv(t('detection'), fmtDate(v.sourceDetection)), kv(t('cases'), sig.a.cases), kv(t('deaths'), sig.a.deaths),
+          kv(t('onset'), fmtDate(sig.a.onset)), kv(t('detection'), fmtDate(sig.a.detectedAt)), kv(t('cases'), sig.a.cases), kv(t('deaths'), sig.a.deaths),
           kv(t('peopleAffected'), v.peopleAffected), kv(t('animalsAffected'), v.animals), kv(t('animalDeaths'), v.animalDeaths),
           kv(t('sectors'), (sig.a.sectors || '').split(',').filter(Boolean).map(s => optLabel('sector', s)).join(', ')), kv(t('source') + ' #', sig.a.sourceCount || 1),
           rv.reporterName || rv.reporterPhone ? kv(t('reporterName'), rv.reporterName) : null, rv.reporterPhone ? kv(t('reporterPhone'), rv.reporterPhone) : null, kv(t('reporterOrg'), v.reporterOrg))),
         srcs.length ? section(`${t('source')} (${srcs.length})`, srcs.map(e => h('div', { class: 'src' }, h('div', { class: 'sub' }, `${fmtDateTime(e.createdAt)} · ${optLabel('source', e.v.srcChannel)} ${e.v.srcFromSignal ? '· ⧉ ' + e.v.srcFromSignal : ''}`), h('pre', { class: 'report small' }, e.v.srcText || ''), null))) : null),
-        rv.sources.length ? section(t('restrictedSources') + ' 🔒', rv.sources.map(e => h('div', { class: 'src' }, h('div', { class: 'sub' }, fmtDateTime(e.createdAt) + (e.v.srcReporter ? ' · ' + e.v.srcReporter : '')), e.v.rdTitle ? h('pre', { class: 'report small' }, `${e.v.rdTitle}\n\n${e.v.rdReport || ''}`) : null))) : null,
+        rv.sources.length ? section(t('restrictedSources') + ' 🔒', rv.sources.map(e => h('div', { class: 'src' }, h('div', { class: 'sub' }, fmtDateTime(e.createdAt) + (e.v.reporterName ? ' · ' + e.v.reporterName : '')), e.v.rdTitle ? h('pre', { class: 'report small' }, `${e.v.rdTitle}\n\n${e.v.rdReport || ''}`) : null))) : null,
       h('div', null,
         section(t('stageClock'), clock.status === 'none' ? h('p', { class: 'muted' }, t('noClock')) : h('div', { class: 'kv-grid' }, kv(t('target'), clock.targetH ? fmtDuration(clock.targetH) : fmtDate(sig.a.nextReview)), kv(t('elapsed'), clock.elapsedH !== null && clock.elapsedH !== undefined ? fmtDuration(clock.elapsedH) : '—'), kv(t('remaining'), slaBadge(sig)))),
         (() => { const k = k717(sig); const cell = (lab, x) => h('tr', null, h('td', null, lab), h('td', null, x.days !== null && x.days !== undefined ? `${x.days} ${t('days')}` : '—'), h('td', null, `≤ ${x.target}`), h('td', null, mark717(x.status)));
           return section(t('milestones'), h('table', { class: 'table compact' }, h('thead', null, h('tr', null, h('th', null, t('interval')), h('th', null, t('actual')), h('th', null, t('target')), h('th', null, ''))),
             h('tbody', null, cell(`${t('emergence')} → ${t('detected')}`, k.detection_), cell(`${t('detected')} → ${t('notified')}`, k.notification_), cell(`${t('notified')} → ${t('responseDone')}`, k.response_),
               h('tr', null, h('td', null, h('strong', null, t('full717'))), h('td'), h('td'), h('td', null, mark717(k.full))))),
-            h('div', { class: 'era-strip' }, k.eras.map(e => h('span', { class: 'era-chip ' + ({ met: 'c-met', missed: 'c-missed', notdone: 'c-notdone', na: 'c-na' })[e.cell], title: eraLabel(e.n) }, 'ERA' + e.n))),
-            h('div', { class: 'kv-grid' }, kv(t('emergence'), fmtDate(sig.a.onset)), kv(t('detected'), fmtDateTime(sig.a.detectedAt)), kv(t('notified'), fmtDateTime(sig.a.notifiedAt)), kv(t('triage'), fmtDateTime(sig.a.triagedAt)), kv(t('verifiedAt'), fmtDateTime(sig.a.verifiedAt)), kv(t('riskAssessment'), fmtDateTime(sig.a.assessedAt)), kv(t('responseStart'), fmtDate(sig.a.responseStartAt)), kv(t('responseDone'), fmtDate(sig.a.responseDoneAt)), kv(t('closed'), fmtDateTime(sig.a.closedAt))),
+            h('div', { class: 'era-strip' }, k.eras.map(e => h('span', { class: 'era-chip ' + CELL_CLASS[e.cell], title: `${eraLabel(e.n)} · ${t('era_' + e.state)}` }, 'ERA' + e.n))),
+            responseProgress(k) ? h('p', { class: 'sub' }, responseProgress(k)) : null,
+            h('div', { class: 'kv-grid' }, kv(t('emergence'), fmtDate(sig.a.onset)), kv(t('detected'), fmtDateTime(sig.a.detectedAt)), kv(t('notified'), fmtDateTime(sig.a.notifiedAt)), kv(t('triage'), fmtDateTime(sig.a.triagedAt)), kv(t('verifiedAt'), fmtDateTime(sig.a.verifiedAt)), kv(t('riskAssessment'), fmtDateTime((lastOf(sig, 'risk') || {}).occurredAt)), kv(t('responseStart'), fmtDate(sig.a.responseStartAt)), kv(t('responseDone'), fmtDate(sig.a.responseDoneAt)), kv(t('closed'), fmtDateTime(sig.a.closedAt))),
             h('button', { class: 'link', onclick: () => { tab = 's717'; draw(document.getElementById('main')); } }, t('open717') + ' →')); })()));
   },
   triage(sig) { return eventsSection(sig, 'triage', e => [kv(t('triageOutcome'), optLabel('triageOutcome', e.v.triageOutcome)), kv(t('signalDefinition'), defLabel(e.v.triageDefinition)), kv(t('duplicateOf'), e.v.triageDuplicateOf), kv(t('discardReason'), optLabel('discardReason', e.v.triageDiscard)), kv(t('dueDate'), fmtDate(e.v.triageDue)), kv(t('notes'), e.v.triageNotes)]); },
@@ -115,16 +121,7 @@ const TAB = {
         kv(t('participatingSectors'), (e.v.raSectors || '').split(',').filter(Boolean).map(s => optLabel('sector', s)).join(', ')), ans.drivers ? kv(t('drivenBy', { d: '' }), ans.drivers.join(', ')) : null];
     });
   },
-  actions(sig, root) {
-    const m = responseMilestones(sig);
-    return h('div', null, m.allDone && ['EARLY_ACTION', 'MONITORING'].includes(sig.a.stage) ? h('div', { class: 'notice ok' }, t('allActionsDone')) : null,
-      can('action') && isOpen(sig) ? h('button', { class: 'btn btn-primary', onclick: () => actionForm(root) }, '+ ' + t('doAddAction')) : null,
-      m.acts.length ? h('div', { class: 'card table-wrap' }, h('table', { class: 'table' }, h('thead', null, h('tr', null, [t('actionType'), t('description'), t('responsible'), t('sector'), t('due'), t('status'), t('completed'), ''].map(x => h('th', null, x)))),
-        h('tbody', null, m.acts.map(e => h('tr', null, h('td', null, optLabel('actionType', e.v.actType), e.v.actMandatory === 'true' ? h('span', { class: 'sub' }, ' *') : null), h('td', null, e.v.actDescription), h('td', null, e.v.actResponsible), h('td', null, optLabel('sector', e.v.actSector)),
-          h('td', null, fmtDate(e.v.actDue)), h('td', null, badge(optLabel('actionStatus', e.v.actStatus), 'a-' + (e.v.actStatus || '').toLowerCase())), h('td', null, fmtDate(e.v.actCompleted)),
-          h('td', null, can('action') ? h('button', { class: 'link', onclick: () => actionForm(root, e) }, t('edit')) : null)))))) : emptyState(t('noActions')));
-  },
-  s717(sig, root) { return tab717(sig, root, () => refresh(root)); },
+  s717(sig, root) { return tab717(sig, root, () => refresh(root), { task: openTask }); },
   enrich(sig, root) { return enrichTab(sig, root, () => refresh(root)); },
   timeline(sig) { return timelineView(sig); },
   related(sig, root) {
@@ -224,7 +221,7 @@ async function triageForm(root) {
         const full = await loadSignal(orig.id);
         const rv = restrictedView(sig); const who = [rv.reporterName, rv.reporterPhone, intake.v.reporterOrg].filter(Boolean).join(' / ');
         await addEvents(full, [{ stage: 'sourceReport', values: { srcChannel: sig.a.source, srcText: rv.restrictedSig ? MASKED_REPORT : `${sig.a.title}\n\n${intake.v.report || ''}`, srcFromSignal: sig.a.key } },
-          ...(who || rv.title ? [{ stage: 'restricted', values: { rdKind: 'SOURCE', srcReporter: who, ...(rv.title ? { rdTitle: rv.title, rdReport: rv.report } : {}) } }] : [])], { sourceCount: (Number(full.a.sourceCount) || 1) + (Number(sig.a.sourceCount) || 1) }, 'DUPLICATE_MERGED', sig.a.key);
+          ...(who || rv.title ? [{ stage: 'restricted', values: { rdKind: 'SOURCE', reporterName: who, ...(rv.title ? { rdTitle: rv.title, rdReport: rv.report } : {}) } }] : [])], { sourceCount: (Number(full.a.sourceCount) || 1) + (Number(sig.a.sourceCount) || 1) }, 'DUPLICATE_MERGED', sig.a.key);
         toast(t('transitionDone', { stage: optLabel('stage', to) })); refresh(root); return true;
       }
       const fullT = await transition(sig, { to, stageEvent: { stage: 'triage', values }, attrs, action: 'TRIAGE_' + out, reason: v.notes || optLabel('discardReason', values.triageDiscard) });
@@ -341,6 +338,7 @@ function riskForm(root, { pre = false } = {}) {
   modal({ title: (pre ? t('doQuickQira') : t('doAssess')) + ' · ' + sig.a.key, wide: true,
     body: h('div', null, field(t('raTool'), toolSel), toolBody, result,
       h('div', { class: 'form-grid' }, field(t('decidedRisk'), decidedSel, { required: true }), field(t('confidence'), select('confidence', opts('confidence'), ''), { required: true })), overrideField,
+      !pre && awaitsInitialAssessment(sig) ? field(t('assessedOnL'), input('assessedOn', '', 'date', { max: localDateInput() }), { hint: t('assessedOnHint') }) : null,
       pre ? null : field(t('decision'), decisionSel, { required: true }), decisionDyn,
       field(t('justification'), textarea('justification', '', 3), { required: true }),
       h('div', { class: 'form-grid' }, field(t('participatingSectors'), sectorsSel), h('label', { class: 'check' }, checkbox('ihr', false), t('ihr')))),
@@ -349,52 +347,33 @@ function riskForm(root, { pre = false } = {}) {
       const v = formValues(form);
       if (computed && v.decided !== computed.risk && !v.override) { err(t('override')); return false; }
       const now = utcStamp();
-      const values = { raTool: v.tool, raAnswers: JSON.stringify({ answers, rationale, drivers: computed ? computed.drivers : [] }), raComputed: computed ? computed.risk : '', raDecided: v.decided, raOverride: v.override, raConfidence: v.confidence,
+      const values = { raTool: v.tool, raAnswers: JSON.stringify({ answers, rationale, drivers: computed ? computed.drivers : [], ...(v.assessedOn ? { assessedOn: v.assessedOn } : {}) }), raComputed: computed ? computed.risk : '', raDecided: v.decided, raOverride: v.override, raConfidence: v.confidence,
         raDecision: pre ? '' : v.decision, raJustification: v.justification, raNextReview: v.nextReview, raIhr: v.ihr ? 'true' : '', raSectors: (v.sectors || []).join(','), raPreVerification: pre ? 'true' : '' };
-      if (pre) { const f1 = await addEvents(sig, [{ stage: 'risk', values }], { risk: v.decided }, 'QIRA_PRE_VERIFICATION', v.justification); await autoEra(f1, 2, localDateInput(), t('riskAssessment')).catch(e => console.warn(e)); toast(t('saved')); refresh(root); return true; }
+      if (pre) { await addEvents(sig, [{ stage: 'risk', values }], { risk: v.decided }, 'QIRA_PRE_VERIFICATION', v.justification); toast(t('saved')); refresh(root); return true; }
       const map = { EARLY_ACTION: 'EARLY_ACTION', MONITOR: 'MONITORING', CLOSE: 'CLOSED' };
       const to = map[v.decision];
-      const attrs = { risk: v.decided, decision: v.decision, assessedAt: now, nextReview: v.decision === 'MONITOR' ? v.nextReview : '' };
+      const attrs = { risk: v.decided, decision: v.decision, nextReview: v.decision === 'MONITOR' ? v.nextReview : '' };
       const extra = [];
-      if (v.decision === 'EARLY_ACTION') for (const k of Object.keys(v).filter(k => k.startsWith('act_') && v[k])) extra.push({ stage: 'action', values: { actType: k.slice(4), actStatus: 'PLANNED', actMandatory: 'true', actSector: sig.a.leadSector, actDescription: optLabel('actionType', k.slice(4)) } });
+      if (v.decision === 'EARLY_ACTION') for (const k of Object.keys(v).filter(k => k.startsWith('act_') && v[k])) extra.push({ stage: 'action', values: { actType: k.slice(4), actStatus: 'PLANNED', actEra: suggestEra(k.slice(4)), actSector: sig.a.leadSector, actDescription: optLabel('actionType', k.slice(4)) } });
       if (v.decision === 'CLOSE') { attrs.closedAt = now; extra.push({ stage: 'closure', values: { closeReason: v.closeReason, closeNotes: v.justification } }); }
       if (!allowed(sig.a.stage, to) && sig.a.stage !== to) { err(`${optLabel('stage', sig.a.stage)} → ${optLabel('stage', to)}`); return false; }
-      const f2 = await transition(sig, { to, stageEvent: { stage: 'risk', values }, extraEvents: extra, attrs, action: 'RISK_' + v.decision, reason: `${optLabel('risk', v.decided)} · ${v.justification}`, decision: v.decision });
-      await autoEra(f2, 2, localDateInput(), t('riskAssessment')).catch(e => console.warn(e)); // REQ-RK-07
+      // ERA2 is recorded only when the assessor gave the day the initial assessment was completed, on the first full one
+      const riskId = newUid(); const fresh = v.assessedOn ? await loadSignal(sig.id) : sig;
+      const era2 = riskEraParts(fresh, { pre, date: v.assessedOn, riskId }); Object.assign(attrs, era2.attrs);
+      await transition(fresh, { to, parts: era2.events, stageEvent: { stage: 'risk', values, id: riskId }, extraEvents: extra, attrs, action: 'RISK_' + v.decision, reason: `${optLabel('risk', v.decided)} · ${v.justification}`, decision: v.decision });
       toast(t('transitionDone', { stage: optLabel('stage', to) })); refresh(root); return true;
     } });
   drawTool();
 }
 
-function actionForm(root, ev) {
-  const sig = current; const v0 = ev ? ev.v : { actStatus: 'PLANNED', actMandatory: 'true', actSector: sig.a.leadSector };
-  const status = select('actStatus', opts('actionStatus'), v0.actStatus, { empty: false });
-  const completed = input('actCompleted', v0.actCompleted || '', 'date');
-  status.addEventListener('change', () => { if (status.value === 'COMPLETED' && !completed.value) completed.value = localDateInput(); });
-  modal({ title: (ev ? t('edit') : t('doAddAction')) + ' · ' + sig.a.key, body: h('div', { class: 'form-grid' },
-    field(t('actionType'), select('actType', opts('actionType'), v0.actType), { required: true }), field(t('status'), status, { required: true }),
-    h('div', { class: 'span2' }, field(t('description'), textarea('actDescription', v0.actDescription, 2), { required: true })),
-    field(t('responsible'), input('actResponsible', v0.actResponsible)), field(t('sector'), select('actSector', opts('sector'), v0.actSector)),
-    field(t('due'), input('actDue', v0.actDue || '', 'date')), field(t('completed'), completed),
-    h('label', { class: 'check span2' }, checkbox('actMandatory', v0.actMandatory === 'true'), t('mandatory'))),
-  onSubmit: async (form, err) => {
-    const miss = missingRequired(form); if (miss.length) { err(t('missingInfo') + ': ' + miss.join(', ')); return false; }
-    const v = formValues(form); v.actMandatory = v.actMandatory ? 'true' : 'false';
-    if (v.actStatus === 'COMPLETED' && !v.actCompleted) v.actCompleted = localDateInput();
-    let full = ev ? await updateEvent(sig, ev, v) : await addEvents(sig, [{ stage: 'action', values: v }], null, 'ACTION_' + (ev ? 'UPDATED' : 'ADDED'), `${optLabel('actionType', v.actType)}: ${optLabel('actionStatus', v.actStatus)}`);
-    const m = responseMilestones(full);
-    const era = ACTION_TO_ERA[v.actType];
-    if (v.actStatus === 'COMPLETED' && era) full = await autoEra(full, era, v.actCompleted, optLabel('actionType', v.actType)).catch(e => { console.warn(e); return full; });
-    toast(m.allDone ? t('allActionsDone') : t('saved') + (v.actStatus === 'COMPLETED' && era ? ` · ERA${era} ${eraLabel(era, true)}` : '')); refresh(root); return true;
-  } });
-}
+// The header button and the checklist rows open the same form.
+function addTask(root) { taskForm(current, null, () => { tab = 's717'; refresh(root); }); }
 
 function closeForm(root, { admin = false } = {}) {
   const sig = current;
   modal({ title: t('doClose') + ' · ' + sig.a.key, danger: true, submitLabel: t('doClose'), body: h('div', null,
     field(t('closeReason'), select('closeReason', opts('closeReason'), admin ? 'ADMIN' : (sig.a.decision === 'CLOSE' ? 'NO_RISK' : 'CONTROLLED')), { required: true }),
-    field(t('notes'), textarea('closeNotes', '', 3), { required: true }), field(t('finalClass'), input('finalClass')),
-    field(t('earWell'), textarea('earWell', '', 2)), field(t('earBottlenecks'), textarea('earBottlenecks', '', 2))),
+    field(t('notes'), textarea('closeNotes', '', 3), { required: true })),
   onSubmit: async (form, err) => {
     const miss = missingRequired(form); if (miss.length) { err(t('missingInfo') + ': ' + miss.join(', ')); return false; }
     const v = formValues(form); const now = utcStamp();
@@ -450,7 +429,7 @@ export function notifyForm(root, { templateId, sector } = {}) {
   const fill = () => { const tp = c.templates.find(x => x.id === tplSel.value); const vars = placeholders(sig, {}, tp && tp.lang); subj.value = tp ? render(tp.subject, vars) : ''; body.setHtml(tp ? render(tp.body, vars, { html: isHtml(tp.body) }) : ''); };
   tplSel.addEventListener('change', fill); fill();
   const groups = select('userGroups', Object.entries(IDS.userGroups).map(([k]) => ({ value: k, label: t(k === 'reporters' ? 'reporter' : 'userGroupsL') + ' · ' + k })), [], { multiple: true });
-  groups.innerHTML = ''; for (const [k, id] of Object.entries(IDS.userGroups)) groups.appendChild(h('option', { value: k }, ({ reporters: 'SIG - Signal reporters', triage: 'SIG - Triage and verification', assessors: 'SIG - Risk assessors and response', managers: 'SIG - Signal managers', viewers: 'SIG - Signal viewers', admins: 'SIG - Configuration admins' })[k]));
+  groups.innerHTML = ''; for (const [k, id] of Object.entries(IDS.userGroups)) groups.appendChild(h('option', { value: k }, UG_NAMES[k]));
   const focal = sector && c.sectorFocal ? (c.sectorFocal[sector] || []) : [];
   const contacts = select('contacts', (c.contacts || []).map(x => ({ value: x.id, label: `${x.name} <${x.email}>${x.sector ? ' · ' + optLabel('sector', x.sector) : ''}` })), (c.contacts || []).filter(x => sector && x.sector === sector).map(x => x.id).concat(focal), { multiple: true });
   modal({ title: t('doNotify') + ' · ' + sig.a.key, wide: true, submitLabel: '✉ ' + t('send'), body: h('div', null,

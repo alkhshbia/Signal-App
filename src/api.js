@@ -41,12 +41,36 @@ export const put = (p, b, o) => request('PUT', p, b, o);
 export const del = (p) => request('DELETE', p);
 
 // ---- DataStore ----
-export const NS = 'signal-mgmt';
+// This app's own namespace. Versions up to 1.3.0 used 'signal-mgmt', which another app still uses: it is only read, by the
+// optional copy in Setup.
+export const NS = 'signal-app';
 export async function dsGet(key, fallback = null) {
   try { return await get(`/dataStore/${NS}/${key}`); } catch (e) { if (e.status === 404) return fallback; throw e; }
 }
 export async function dsSet(key, value) {
   try { return await put(`/dataStore/${NS}/${key}`, value); } catch (e) { if (e.status === 404) return post(`/dataStore/${NS}/${key}`, value); throw e; }
+}
+
+// A short lock shared by everyone who uses the app: creating a data store key fails when it exists. One left behind by
+// a closed browser is taken over after two minutes. Returns { ran, value }.
+const LOCK_MS = 120000;
+// A page closed half way gives its locks back, so nobody waits for them to go stale.
+const held = new Set();
+if (window.addEventListener) window.addEventListener('pagehide', () => { for (const path of held) fetch(API + path, { method: 'DELETE', credentials: 'include', keepalive: true }).catch(() => {}); held.clear(); });
+export async function withLock(name, fn, { owner = '', tries = 5, waitMs = 700 } = {}) {
+  const path = `/dataStore/${NS}/lock-${name}`;
+  for (let i = 0; i < tries; i++) {
+    let mine = false;
+    try { await post(path, { owner, at: Date.now() }); mine = true; }
+    catch (e) {
+      if (e.status !== 409) throw e;
+      const other = await get(path).catch(() => null);
+      if (other && Date.now() - other.at > LOCK_MS) await del(path).catch(() => {});
+    }
+    if (mine) { held.add(path); try { return { ran: true, value: await fn() }; } finally { held.delete(path); await del(path).catch(() => {}); } }
+    await new Promise(r => setTimeout(r, waitMs));
+  }
+  return { ran: false, value: null };
 }
 
 // ---- Tracker ----
