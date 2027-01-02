@@ -7,7 +7,7 @@ import { get, post, del, dsGet, dsSet, newUid } from '../api.js';
 import { runScan, seedRules } from '../ibs.js';
 import { userGroups as UG_NAMES } from './ugnames.js';
 import { richEditor, isHtml, sanitizeHtml } from './richtext.js';
-import { PROVIDERS, aiCfg, saveAiRoute, findRoute, aiChat, clearRouteCache, AI_ROUTE_CODE } from '../ai.js';
+import { PROVIDERS, aiCfg, saveAiRoute, findRoute, aiChat, hostedProvider, clearRouteCache, AI_ROUTE_CODE } from '../ai.js';
 import { sources as allSources, DEFAULT_SOURCES, ensureSourceRoutes, setSourceCredential } from '../enrich.js';
 import { DEFAULT_TAXONOMY, JEE_AREAS } from '../s717.js';
 import { download, csvEscape } from '../ui.js';
@@ -46,17 +46,19 @@ const VIEWS = {
     const tz = input('tz', draft.timeZone, 'text', { list: 'tzlist' });
     return h('div', { class: 'card form-grid' },
       field(t('countryCode'), bind(root, input('cc', draft.countryCode, 'text', { maxlength: 4 }), 'countryCode')),
-      field(t('displayTz'), bind(root, tz, 'timeZone'), { hint: 'e.g. Africa/Djibouti, Africa/Cairo, UTC' }),
-      h('datalist', { id: 'tzlist' }, ['Africa/Djibouti', 'Africa/Cairo', 'Asia/Riyadh', 'Asia/Amman', 'Africa/Khartoum', 'UTC'].map(z => h('option', { value: z }))),
+      field(t('displayTz'), bind(root, tz, 'timeZone'), { hint: t('tzHint') }),
+      h('datalist', { id: 'tzlist' }, (Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : ['UTC']).map(z => h('option', { value: z }))),
       field(t('defaultLang'), bind(root, select('lang', LANGS, draft.defaultLang, { empty: false }), 'defaultLang')),
       field(t('officialChannels'), bind(root, select('oc', opts('source'), draft.officialChannels, { multiple: true }), 'officialChannels')),
       field(t('historicalWeeks'), bind(root, input('hw', draft.historicalWeeks, 'number', { min: 1 }), 'historicalWeeks', Number)),
       field(t('dupDays'), bind(root, input('dd', draft.dup.days, 'number', { min: 1 }), 'dup.days', Number)),
       field(t('dupLevel'), bind(root, select('dl', [...new Set([...S.ous.values()].map(o => o.level))].sort().map(l => ({ value: String(l), label: 'L' + l })), String(draft.dup.level), { empty: false }), 'dup.level', Number)),
+      field(t('neighboursL'), bind(root, input('nb', (draft.enrichNeighbours || []).join(', ')), 'enrichNeighbours', v => v.split(',').map(x => x.trim()).filter(Boolean)), { hint: t('neighboursHint') }),
+      field(t('mapTilesL'), bind(root, input('mt', draft.mapTiles.url, 'text'), 'mapTiles.url', v => v.trim()), { hint: t('mapTilesHint') }),
       h('label', { class: 'check' }, bind(root, checkbox('dt', draft.dup.text), 'dup.text'), t('dupText')),
       h('label', { class: 'check' }, bind(root, checkbox('an', draft.autoNotify), 'autoNotify'), t('autoNotify')),
       h('div', { class: 'span2' }, h('h4', null, t('reportSettings'))),
-      field(t('reportOrg'), bind(root, input('ro', draft.reportOrg || '', 'text', { placeholder: 'Ministry of Health – Djibouti' }), 'reportOrg')),
+      field(t('reportOrg'), bind(root, input('ro', draft.reportOrg || '', 'text', { placeholder: 'Ministry of Health' }), 'reportOrg')),
       field(t('emailFooter'), bind(root, input('ef', draft.emailFooter || '', 'text', { placeholder: 'Signal management · Ministry of Health' }), 'emailFooter')));
   },
   hazards(root) {
@@ -94,7 +96,7 @@ const VIEWS = {
     dsGet('ibs-state', null).catch(() => null).then(st => { const ls = (st && st.lastScan) || cfg().lastScan; if (ls) lastScanP.textContent = t('lastScan', { d: fmtDateTime(ls.at) + ' · ' + JSON.stringify(ls.result) }); });
     return h('div', null, h('div', { class: 'card' }, h('p', null, t('ibsIntro')), lastScanP,
       h('div', { class: 'filter-row' }, h('button', { class: 'btn', onclick: () => { rules.push({ id: 'ibs_' + Date.now().toString(36), name: '', dataElement: '', hazard: 'BIO_OTHER', type: 'ABSOLUTE', value: 1, min: 1, weeks: 8, level: 4, enabled: true }); mark(root); renderAdmin(root); } }, '+ ' + t('addRule')),
-        h('button', { class: 'btn', onclick: async () => { draft.ibsRules = await seedRules(draft.ibsDataSet); mark(root); renderAdmin(root); } }, '↺ ' + t('seedDefaults')),
+        h('button', { class: 'btn', disabled: !draft.ibsDataSet, onclick: async () => { draft.ibsRules = await seedRules(draft.ibsDataSet); mark(root); renderAdmin(root); } }, '↺ ' + t('seedDefaults')),
         h('label', { class: 'inline' }, t('weeksToScan'), weeksBack),
         h('label', { class: 'check' }, closeHist, t('closeHistorical')),
         h('button', { class: 'btn', disabled: dirty, onclick: async (e) => { e.target.disabled = true; try {
@@ -142,7 +144,7 @@ const VIEWS = {
       }
       fileIn.value = ''; mark(root); renderAdmin(root); toast(t('csvImported', { a: added, u: updated, s: skipped }), skipped ? 'warn' : 'ok', 8000);
     } });
-    const tmpl = () => download('signal-contacts-template.csv', COLS.join(',') + '\nAmina Hassan,amina@example.org,+253 77 00 00 00,Ministry of Agriculture,ANIMAL,national,Focal point,fr');
+    const tmpl = () => download('signal-contacts-template.csv', COLS.join(',') + '\nAmina Hassan,amina@example.org,+000 000 0000,Ministry of Agriculture,ANIMAL,national,Focal point,fr');
     return h('div', { class: 'card' }, h('p', { class: 'sub' }, t('contactsIntro')),
       h('div', { class: 'btn-row' }, h('button', { class: 'btn', onclick: () => { list.push({ id: newUid(), name: '', email: '', organisation: '', sector: '' }); mark(root); renderAdmin(root); } }, '+ ' + t('addContact')),
         h('button', { class: 'btn', onclick: () => fileIn.click() }, '⬆ ' + t('importCsv')), h('button', { class: 'btn', onclick: exportCsv, disabled: !list.length }, '⬇ ' + t('exportCsv')), h('button', { class: 'link', onclick: tmpl }, t('csvTemplate')), fileIn),
@@ -203,26 +205,29 @@ const VIEWS = {
   },
   ai(root) {
     const a = draft.ai = { ...aiCfg(), ...(draft.ai || {}) };
-    const prov = select('prov', Object.entries(PROVIDERS).map(([k, p]) => ({ value: k, label: p.label })), a.provider, { empty: false });
-    const ep = input('ep', a.endpoint || PROVIDERS[a.provider].endpoint, 'url');
-    const model = input('model', a.model || PROVIDERS[a.provider].model, 'text', { list: 'models' });
-    const models = h('datalist', { id: 'models' }, (PROVIDERS[a.provider].models || []).map(m => h('option', { value: m })));
+    const prov = select('prov', Object.entries(PROVIDERS).map(([k, p]) => ({ value: k, label: p.label })), a.provider);
+    const chosen = PROVIDERS[a.provider] || { endpoint: '', model: '', models: [] };
+    const ep = input('ep', a.endpoint || chosen.endpoint, 'url');
+    const model = input('model', a.model || chosen.model, 'text', { list: 'models' });
+    const models = h('datalist', { id: 'models' }, (chosen.models || []).map(m => h('option', { value: m })));
     const key = input('key', '', 'password', { autocomplete: 'new-password', placeholder: t('aiKeyPlaceholder') });
     const status = h('div', { class: 'sub' }, t('loading'));
     const routeSel = input('rc', a.routeCode || AI_ROUTE_CODE);
     findRoute(a.routeCode || AI_ROUTE_CODE).then(r => { status.textContent = r ? `✓ ${t('aiRouteOk')}: ${r.name} → ${r.url}` : '✕ ' + t('aiRouteMissing'); }).catch(e => { status.textContent = e.message; });
-    prov.addEventListener('change', () => { const p = PROVIDERS[prov.value]; a.provider = prov.value; ep.value = p.endpoint; model.value = p.model; a.endpoint = ''; a.model = p.model; mark(root); models.innerHTML = ''; (p.models || []).forEach(m => models.appendChild(h('option', { value: m }))); hint.textContent = p.local ? t('aiLocalHint') : t('aiKeyHint'); });
+    prov.addEventListener('change', () => { const p = PROVIDERS[prov.value] || { endpoint: '', model: '', models: [] }; a.provider = prov.value; if (!a.provider) a.enabled = false; enable.checked = !!a.enabled; enable.disabled = !a.provider; showHosted(); ep.value = p.endpoint; model.value = p.model; a.endpoint = ''; a.model = p.model; mark(root); models.innerHTML = ''; (p.models || []).forEach(m => models.appendChild(h('option', { value: m }))); hint.textContent = p.local ? t('aiLocalHint') : t('aiKeyHint'); });
     ep.addEventListener('input', () => { a.endpoint = ep.value; mark(root); }); model.addEventListener('input', () => { a.model = model.value; mark(root); });
-    const hint = h('p', { class: 'sub' }, PROVIDERS[a.provider].local ? t('aiLocalHint') : t('aiKeyHint'));
+    const enable = bind(root, checkbox('en', a.enabled && !!a.provider), 'ai.enabled'); enable.disabled = !a.provider; enable.addEventListener('change', () => showHosted());
+    const hostedBox = h('div', { class: 'notice warn span2' }); const showHosted = () => { const p = hostedProvider(a); hostedBox.hidden = !p; hostedBox.textContent = t('aiHosted', { p }); }; showHosted();
+    const hint = h('p', { class: 'sub' }, chosen.local ? t('aiLocalHint') : t('aiKeyHint'));
     const out = h('pre', { class: 'report small', hidden: true });
     return h('div', null, h('div', { class: 'card form-grid' },
       h('div', { class: 'span2' }, h('p', null, t('aiIntro'))),
-      h('label', { class: 'check span2' }, bind(root, checkbox('en', a.enabled), 'ai.enabled'), t('aiEnable')),
+      hostedBox, h('label', { class: 'check span2' }, enable, t('aiEnable')),
       field(t('aiProvider'), prov), field(t('aiModel'), model), models,
       h('div', { class: 'span2' }, field(t('aiEndpoint'), ep)),
       field(t('aiKey'), key), h('div', null, hint),
       h('div', { class: 'span2 btn-row' },
-        h('button', { class: 'btn btn-primary', onclick: async (e) => { e.target.disabled = true; try { const r = await saveAiRoute({ provider: prov.value, endpoint: ep.value, key: key.value.trim() }); key.value = ''; a.routeCode = AI_ROUTE_CODE; mark(root); status.textContent = `✓ ${t('aiRouteOk')}: ${r.name} → ${r.url}`; toast(t('aiRouteSaved')); } catch (x) { toast(x.message, 'error'); } finally { e.target.disabled = false; } } }, '🔐 ' + t('aiSaveRoute')),
+        h('button', { class: 'btn btn-primary', onclick: async (e) => { if (!prov.value) return toast(t('aiChooseProvider'), 'error'); e.target.disabled = true; try { const r = await saveAiRoute({ provider: prov.value, endpoint: ep.value, key: key.value.trim() }); key.value = ''; a.routeCode = AI_ROUTE_CODE; mark(root); status.textContent = `✓ ${t('aiRouteOk')}: ${r.name} → ${r.url}`; toast(t('aiRouteSaved')); } catch (x) { toast(x.message, 'error'); } finally { e.target.disabled = false; } } }, '🔐 ' + t('aiSaveRoute')),
         h('button', { class: 'btn', onclick: async (e) => { e.target.disabled = true; out.hidden = false; out.textContent = t('loading'); try { const prev = cfg().ai; cfg().ai = { ...a }; const r = await aiChat([{ role: 'user', content: 'Reply with the single word OK.' }], { maxTokens: 10 }); cfg().ai = prev; out.textContent = `✓ ${r.provider}/${r.model} · ${r.ms} ms · "${r.text.trim().slice(0, 60)}"`; } catch (x) { out.textContent = '✕ ' + x.message; } finally { e.target.disabled = false; } } }, '▶ ' + t('aiTest'))),
       h('div', { class: 'span2' }, status, out)),
       h('div', { class: 'card form-grid' }, h('div', { class: 'span2' }, h('h3', null, t('aiPrivacy'))),
@@ -240,7 +245,7 @@ const VIEWS = {
       h('div', { class: 'btn-row' }, h('button', { class: 'btn btn-primary', onclick: async (e) => { e.target.disabled = true; log.hidden = false; log.textContent = t('loading'); try { const r = await ensureSourceRoutes(); log.textContent = r.map(x => `${x.ok ? '✓' : '✕'} ${x.id}${x.error ? ' – ' + x.error : ''}`).join('\n'); } finally { e.target.disabled = false; } } }, '🔌 ' + t('createConnections')),
         h('button', { class: 'btn', onclick: () => addSource(root, saved) }, '+ ' + t('addSource'))), log),
       h('div', { class: 'card table-wrap' }, h('table', { class: 'table compact' }, h('thead', null, h('tr', null, [t('enabled'), t('source'), t('type'), t('url'), t('note'), ''].map(x => h('th', null, x)))),
-        h('tbody', null, list.map(src => h('tr', null, h('td', null, h('input', { type: 'checkbox', checked: !!src.enabled, onchange: (e) => upd(src, { enabled: e.target.checked }) })), h('td', null, src.name, h('div', { class: 'sub' }, src.mode === 'direct' ? t('direct') : t('viaRoute'))), h('td', null, src.type),
+        h('tbody', null, list.map(src => h('tr', null, h('td', null, h('input', { type: 'checkbox', checked: !!src.enabled, onchange: (e) => upd(src, { enabled: e.target.checked }) })), h('td', null, src.name, h('div', { class: 'sub' }, t('viaRoute'))), h('td', null, src.type),
           h('td', { class: 'small' }, src.type === 'pubmed' || src.type === 'whodon' ? h('span', { class: 'muted' }, t('builtIn')) : h('input', { value: src.url || '', class: 'wide-input', onchange: (e) => upd(src, { url: e.target.value.trim() }) }),
             src.type === 'reliefweb' ? h('input', { value: src.appname || '', placeholder: 'appname', onchange: (e) => upd(src, { appname: e.target.value.trim() }) }) : null),
           h('td', { class: 'small' }, src.note || ''),
@@ -263,13 +268,13 @@ const VIEWS = {
   },
   history(root) {
     const box = h('div', null, t('loading'));
-    dsGet('config-history', []).then(hist => mount(box, (hist || []).length ? h('table', { class: 'table compact card' }, h('tbody', null, hist.map((c, i) => h('tr', null, h('td', null, fmtDateTime(c.updatedAt)), h('td', null, c.updatedBy || ''), h('td', null, h('button', { class: 'link', onclick: () => { draft = JSON.parse(JSON.stringify(c)); mark(root); tab = 'general'; renderAdmin(root); toast('Revision loaded – press Save to restore'); } }, 'Restore')))))) : emptyState('—')));
+    dsGet('config-history', []).then(hist => mount(box, (hist || []).length ? h('table', { class: 'table compact card' }, h('tbody', null, hist.map((c, i) => h('tr', null, h('td', null, fmtDateTime(c.updatedAt)), h('td', null, c.updatedBy || ''), h('td', null, h('button', { class: 'link', onclick: () => { draft = { ...JSON.parse(JSON.stringify(c)), contacts: JSON.parse(JSON.stringify(cfg().contacts || [])), rules: (c.rules || []).map(r => ({ ...r, emails: ((cfg().rules || []).find(x => x.id === r.id) || {}).emails || '' })) }; draft.mapTiles = draft.mapTiles || { url: '' }; mark(root); tab = 'general'; renderAdmin(root); toast('Revision loaded – press Save to restore'); } }, 'Restore')))))) : emptyState('—')));
     return box;
   }
 };
 
 let desCache = null;
-async function loadDes() { if (desCache) return desCache; const ds = await get(`/dataSets/${draft.ibsDataSet}?fields=dataSetElements[dataElement[id,displayName]]`).catch(() => ({ dataSetElements: [] })); desCache = ds.dataSetElements.map(x => x.dataElement).sort((a, b) => a.displayName.localeCompare(b.displayName)); return desCache; }
+async function loadDes() { if (desCache) return desCache; if (!draft.ibsDataSet) return []; const ds = await get(`/dataSets/${draft.ibsDataSet}?fields=dataSetElements[dataElement[id,displayName]]`).catch(() => ({ dataSetElements: [] })); desCache = ds.dataSetElements.map(x => x.dataElement).sort((a, b) => a.displayName.localeCompare(b.displayName)); return desCache; }
 
 function addHazard(root) {
   modal({ title: t('addHazard'), body: h('div', null, field(t('group'), select('group', opts('hazardGroup'), 'BIOLOGICAL', { empty: false })), field(t('code') + ' (A–Z, _)', input('code', '', 'text', { pattern: '[A-Z0-9_]+' }), { required: true }), field('English', input('en'), { required: true }), field('Français', input('fr')), field('العربية', input('ar'))),

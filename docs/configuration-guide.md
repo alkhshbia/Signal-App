@@ -73,7 +73,7 @@ Decide these before configuring:
 
 ### Coming from version 1.3.0
 
-Version 1.4.0 uses its own program, user groups, settings and connections. The earlier ones stay as they are, and another app can keep using them. After installing:
+Since version 1.4.0 the app uses its own program, user groups, settings and connections. The earlier ones stay as they are, and another app can keep using them. After installing:
 
 1. Run **Setup → Install / update metadata**, then **Assign program to all org units**.
 2. Add the users to the **Signal app - …** groups. Membership of the earlier SIG groups does not carry over.
@@ -101,6 +101,7 @@ The app also uses the data store namespace **`signal-app`**:
 | Key | Holds |
 |---|---|
 | `config` | All settings on the Configuration page |
+| `contacts` | Contacts, and addresses typed into notification rules; closed to reporters and viewers |
 | `config-history` | Previous versions of `config`, which can be restored |
 | `notify-state` | Which overdue and task reminders were already sent |
 | `ibs-state` | Result of the last threshold scan |
@@ -134,7 +135,7 @@ Each user also needs:
 - an email address in their DHIS2 profile to receive email (the Users tab shows *no email* when it is missing);
 - the **Signal management** app in a user role.
 
-**Service account for the EIOS connector.** Give it only what it needs: the reporter group, plus read and write on the `signal-app` data store namespace. Use the national org unit for data capture.
+**Service account for the EIOS connector.** Give it only what it needs: the reporter group, plus read and write on the `signal-app` data store namespace and access to the **Signal management** app in a user role. Use the national org unit for data capture.
 
 ![Users](screenshots/config-users.jpg)
 
@@ -148,6 +149,8 @@ Open **Configuration**. Changes are kept in a draft until you click **Save** at 
 |---|---|---|
 | Country code (for signal keys) | Prefix of every key: `SIG-<code>-<date>-<random>` | `DJ` |
 | Display time zone | Time zone for dates on screen and in reports | `Africa/Djibouti` |
+| Neighbouring countries | Used to look for cross-border events during enrichment | `Ethiopia, Somalia` |
+| Map tile server | Background map called by the browser; empty shows only the boundaries | OpenStreetMap |
 | Default language | English, French or Arabic | English |
 | Official channels | Channels where the receipt time counts as the 7-1-7 *notification* time | Health facility, Hotline, EIOS |
 | Historical window (weeks) | IBS periods older than this are marked *historical* and excluded from timeliness | 4 |
@@ -155,7 +158,7 @@ Open **Configuration**. Changes are kept in a draft until you click **Save** at 
 | Duplicate area | Org unit level that counts as "same area" | Level 2 (region) |
 | Also compare description text | Adds text similarity to the duplicate check | On |
 | Send automatic notifications | Master switch for the notification rules | On |
-| Organisation name on reports / Email footer | Printed on reports and at the bottom of emails | Ministry of Health – Djibouti |
+| Organisation name on reports / Email footer | Printed on reports and at the bottom of emails | Ministry of Health |
 
 ![General](screenshots/config-general.jpg)
 
@@ -335,8 +338,7 @@ For a local model, run Ollama or LM Studio on a server the DHIS2 server can reac
 
 These are the open sources searched during enrichment.
 
-- **Direct sources** (PubMed, WHO Disease Outbreak News) need no setup.
-- **Sources marked "via route"** are reached server-side through DHIS2 routes: WHO EMRO and AFRO feeds, ECDC, Outbreak News Today, Bing News, Europe PMC, ReliefWeb, GDELT.
+- **All sources** are reached server-side through DHIS2 routes; the browser never calls them: PubMed, WHO Disease Outbreak News, WHO EMRO and AFRO feeds, ECDC, Outbreak News Today, Bing News, Europe PMC, ReliefWeb, GDELT.
 
 **After adding or changing sources**, click **Create / update connections**.
 

@@ -4,7 +4,7 @@ import { t } from '../i18n.js';
 import { can } from '../store.js';
 import { section } from '../components.js';
 import { sources, sharedFacts, enrichBlockedReason, runEnrichment } from '../enrich.js';
-import { aiAvailable, aiCfg, PROVIDERS } from '../ai.js';
+import { aiAvailable, hostedProvider } from '../ai.js';
 import { addEvents } from '../workflow.js';
 
 export function enrichTab(sig, root, refresh) {
@@ -31,6 +31,7 @@ export function enrichTab(sig, root, refresh) {
   box.append(
     section(t('enrichment'), h('p', { class: 'sub' }, t('enrichIntro')),
       blocked ? h('div', { class: 'notice warn' }, t(blocked)) : null,
+      hostedProvider() ? h('div', { class: 'notice' }, t('aiHosted', { p: hostedProvider() })) : null,
       h('details', { class: 'shared' }, h('summary', null, '🔒 ' + t('enrichShared')), h('pre', { class: 'report small' }, JSON.stringify(facts, null, 1)), h('p', { class: 'sub' }, t('enrichNeverShared'))),
       h('div', { class: 'sub' }, t('enrichSources') + ': ', srcs.map(s => badge(s.name, 'b-muted'))),
       h('div', { class: 'btn-row' }, bAi, bSearch), prog));

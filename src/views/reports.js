@@ -11,7 +11,8 @@ import { text717 } from './tab717.js';
 import { vbars, hbars, lines, mapSvg, loadGeo, svgToPng, COLORS, PALETTE } from '../charts.js';
 import { buildDocx } from '../report/docx.js';
 import { blocksToPdf } from '../report/pdf.js';
-import { aiAvailable, aiChat } from '../ai.js';
+import { aiAvailable, aiCfg, aiChat, hostedProvider } from '../ai.js';
+import { aiMayUse, reportFacts } from '../report-ai.js';
 
 export const TEMPLATES = ['executive', 'operational', 'synthesis', 'performance', 'ear', 'signal', 'qira'];
 const R = { tpl: 'executive', region: '', hazardGroup: '', hazard: '', verification: 'all', status: 'all', from: '', to: '', sig: '', ev: '', selected: null, aiNotes: {} };
@@ -278,11 +279,13 @@ export async function renderReports(root, query = {}) {
   const bAi = h('button', { class: 'btn', title: t('aiDraftHelp') }, '✨ ' + t('aiDraft'));
   bAi.onclick = busy(bAi, async () => {
     if (!(await aiAvailable())) { toast(t('aiNotConfigured'), 'warn'); return; }
-    const facts = model.blocks.filter(b => b && ['bullets', 'kpis', 'table'].includes(b.type)).slice(0, 8).map(b => b.type === 'bullets' ? b.items.join('\n') : b.type === 'kpis' ? b.items.map(k => `${k.label}: ${k.value}`).join('; ') : [b.head && b.head.join(' | '), ...b.rows.slice(0, 15).map(r => r.map(c => typeof c === 'object' && c ? c.text : c).join(' | '))].join('\n')).join('\n\n');
+    const ai = aiCfg(); const shared = await BUILD[R.tpl](D, { ...R, aiNotes: {}, allow: aiMayUse(ai) }); // built again from the signals AI may use
+    const facts = reportFacts(shared.blocks, S.signals, ai);
     const out = await aiChat([{ role: 'system', content: t('aiReportSystem') }, { role: 'user', content: `${t('aiReportAsk', { kind: t('tpl_' + R.tpl), lang: ({ en: 'English', fr: 'French', ar: 'Arabic' })[getLang()] })}\n\n${facts}` }], { maxTokens: 700 });
     R.aiNotes[R.tpl] = out.text.trim(); await draw();
   });
   const head = h('div', { class: 'page-head' }, h('h1', null, t('navReports')), h('div', { class: 'head-actions' }, bPrint, bPdf, bWord, bBooklet, (R.tpl === 'executive' || R.tpl === 'synthesis') ? bAi : null));
+  const hosted = (R.tpl === 'executive' || R.tpl === 'synthesis') && hostedProvider() ? h('p', { class: 'notice' }, t('aiHosted', { p: hostedProvider() })) : null;
   // Synthesis: incident selection (B9)
   const selBox = h('div');
   async function draw() {
@@ -299,6 +302,6 @@ export async function renderReports(root, query = {}) {
           h('td', null, h('a', { href: '#/signal/' + r.sig.id }, r.sig.a.key), h('div', { class: 'sub' }, optLabel('hazard', r.sig.a.hazard))), h('td', null, fmtDate(r.sig.enrolledAt)), h('td', null, r.k.detection_.days ?? '—'), h('td', null, r.k.notification_.days ?? '—'), h('td', null, r.k.response_.days ?? t('notDone')), h('td', null, r.k.complete ? '✓' : '—'))))))));
   }
   for (const el of ctrl.querySelectorAll('select,input')) el.addEventListener('change', () => { R[el.name] = el.value; if (el.name === 'tpl') { location.hash = '#/reports?tpl=' + el.value + (R.sig ? '&sig=' + R.sig : ''); return; } if (el.name !== 'sig') R.selected = null; drawSelection(); draw(); });
-  mount(root, head, ctrl, selBox, preview);
+  mount(root, head, hosted, ctrl, selBox, preview);
   drawSelection(); await draw();
 }

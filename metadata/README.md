@@ -1,6 +1,6 @@
 # DHIS2 metadata
 
-`signal-management-metadata.json` is the DHIS2 metadata package for the Signal management app, version 1.4.0. It's the same file the app installs from **Setup → Install / update metadata**, which is the file `src/metadata.json`.
+`signal-management-metadata.json` is the DHIS2 metadata package for the Signal management app, version 2.3.0. It's the same file the app installs from **Setup → Install / update metadata**, which is the file `src/metadata.json`.
 
 ## Contents
 

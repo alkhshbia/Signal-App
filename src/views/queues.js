@@ -1,3 +1,4 @@
+import { cfg } from '../config.js';
 import { h, mount, select, input, fmtDateTime, emptyState, download, csvEscape, badge } from '../ui.js';
 import { t, optLabel } from '../i18n.js';
 import { S, isOpen, isOverdue, ouName, ouAncestor, ouLabel, loadSignals, stageClock } from '../store.js';
@@ -116,7 +117,7 @@ function mapView(list) {
     const geo = await loadGeo();
     const map = window.L.map(el, { scrollWheelZoom: false });
     map.on('click', () => map.scrollWheelZoom.enable()); map.on('mouseout', () => map.scrollWheelZoom.disable());
-    window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(map); // optional; boundaries below work offline
+    const tiles = cfg().mapTiles || {}; if (/^https:\/\//.test(tiles.url || '')) window.L.tileLayer(tiles.url, { maxZoom: 18, attribution: tiles.attribution || '' }).addTo(map); // optional; boundaries below work offline
     const bounds = []; const layers = [];
     // Layers are added only after the map has a view (Leaflet cannot project paths before that).
     for (const o of geo.values()) if (o.level === 2 && o.geometry.type !== 'Point') { const layer = window.L.geoJSON(o.geometry, { style: { color: '#475569', weight: 1, fillOpacity: 0.03 } }); layers.push(layer); bounds.push(layer.getBounds()); }

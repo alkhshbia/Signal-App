@@ -2,6 +2,7 @@
 import { dsGet, dsSet } from './api.js';
 import { OPTION_CODES } from './ids.js';
 import { DEFAULT_EIOS } from './eios-core.js';
+import { protectKey } from './access.js';
 
 export const GROUP_OF_PREFIX = { BIO: 'BIOLOGICAL', CHE: 'CHEMICAL', RAD: 'RADIONUCLEAR', NAT: 'NATURAL', TEC: 'TECHNOLOGICAL', SOC: 'SOCIETAL', UNK: 'UNKNOWN' };
 export const hazardGroupOf = (code) => GROUP_OF_PREFIX[(code || '').split('_')[0]] || 'UNKNOWN';
@@ -73,13 +74,18 @@ const P = '{{key}} {{hazard}} {{location}} {{stage}} {{risk}} {{decision}} {{own
 export const PLACEHOLDERS = P.split(' ');
 
 const templates = [
-  { id: 'tpl_new', name: 'New signal', lang: 'fr', subject: '[Signal {{key}}] Nouveau signal : {{hazard}} – {{location}}', body: 'Bonjour,\n\nUn nouveau signal a été enregistré.\n\nClé : {{key}}\nRésumé : {{title}}\nDanger : {{hazard}}\nLieu : {{location}}\nDate de début : {{onset}}\nCas / décès : {{cases}} / {{deaths}}\nSecteurs : {{sectors}}\n\nMerci de le trier dans les 24 heures :\n{{link}}\n\nGestion des signaux – {{date}}' },
-  { id: 'tpl_new_en', name: 'New signal (English)', lang: 'en', subject: '[Signal {{key}}] New signal: {{hazard}} – {{location}}', body: 'Hello,\n\nA new signal has been recorded.\n\nKey: {{key}}\nSummary: {{title}}\nHazard: {{hazard}}\nLocation: {{location}}\nOnset: {{onset}}\nCases / deaths: {{cases}} / {{deaths}}\nSectors: {{sectors}}\n\nPlease triage within 24 hours:\n{{link}}\n\nSignal management – {{date}}' },
-  { id: 'tpl_stage', name: 'Stage change', lang: 'fr', subject: '[Signal {{key}}] Étape : {{stage}}', body: 'Le signal {{key}} ({{hazard}}, {{location}}) est passé à l’étape « {{stage}} » par {{user}}.\n\nMotif / notes : {{reason}}\nResponsable : {{owner}}\n\n{{link}}' },
-  { id: 'tpl_decision', name: 'Risk decision / high risk', lang: 'fr', subject: '[Signal {{key}}] Risque {{risk}} – décision : {{decision}}', body: 'Évaluation des risques du signal {{key}}\n\nDanger : {{hazard}}\nLieu : {{location}}\nRisque retenu : {{risk}}\nDécision : {{decision}}\nJustification : {{reason}}\n\nÉvalué par {{user}} le {{date}}.\n{{link}}' },
-  { id: 'tpl_overdue', name: 'Overdue reminder', lang: 'fr', subject: '[Signal {{key}}] En retard à l’étape {{stage}}', body: 'Rappel : le signal {{key}} ({{hazard}}, {{location}}) a dépassé le délai de l’étape « {{stage}} ».\nResponsable : {{owner}}\n\nMerci d’agir dès que possible :\n{{link}}' },
-  { id: 'tpl_sector', name: 'Request confirmation from another sector', lang: 'fr', subject: '[Signal {{key}}] Demande de confirmation intersectorielle', body: 'Bonjour,\n\nNous vous demandons de confirmer ou d’infirmer le signal suivant :\n\n{{title}}\nDanger : {{hazard}}\nLieu : {{location}}\nDate de début : {{onset}}\n\nMerci de répondre à {{user}}.\n{{link}}' },
-  { id: 'tpl_general', name: 'General update', lang: 'fr', subject: '[Signal {{key}}] Mise à jour', body: 'Mise à jour sur le signal {{key}} ({{hazard}}, {{location}}).\nÉtape : {{stage}} – Risque : {{risk}}\n\n{{reason}}\n\n{{link}}' }
+  { id: 'tpl_new', name: 'New signal', lang: 'en', subject: '[Signal {{key}}] New signal: {{hazard}} – {{location}}', body: 'Hello,\n\nA new signal has been recorded.\n\nKey: {{key}}\nSummary: {{title}}\nHazard: {{hazard}}\nLocation: {{location}}\nOnset: {{onset}}\nCases / deaths: {{cases}} / {{deaths}}\nSectors: {{sectors}}\n\nPlease triage within 24 hours:\n{{link}}\n\nSignal management – {{date}}' },
+  { id: 'tpl_stage', name: 'Stage change', lang: 'en', subject: '[Signal {{key}}] Stage: {{stage}}', body: 'Signal {{key}} ({{hazard}}, {{location}}) was moved to the stage "{{stage}}" by {{user}}.\n\nReason / notes: {{reason}}\nOwner: {{owner}}\n\n{{link}}' },
+  { id: 'tpl_decision', name: 'Risk decision / high risk', lang: 'en', subject: '[Signal {{key}}] Risk {{risk}} – decision: {{decision}}', body: 'Risk assessment of signal {{key}}\n\nHazard: {{hazard}}\nLocation: {{location}}\nRisk level: {{risk}}\nDecision: {{decision}}\nJustification: {{reason}}\n\nAssessed by {{user}} on {{date}}.\n{{link}}' },
+  { id: 'tpl_overdue', name: 'Overdue reminder', lang: 'en', subject: '[Signal {{key}}] Overdue at stage {{stage}}', body: 'Reminder: signal {{key}} ({{hazard}}, {{location}}) has passed the time target of the stage "{{stage}}".\nOwner: {{owner}}\n\nPlease act as soon as possible:\n{{link}}' },
+  { id: 'tpl_sector', name: 'Request confirmation from another sector', lang: 'en', subject: '[Signal {{key}}] Request for confirmation from another sector', body: 'Hello,\n\nPlease confirm or rule out the following signal:\n\n{{title}}\nHazard: {{hazard}}\nLocation: {{location}}\nOnset: {{onset}}\n\nPlease reply to {{user}}.\n{{link}}' },
+  { id: 'tpl_general', name: 'General update', lang: 'en', subject: '[Signal {{key}}] Update', body: 'Update on signal {{key}} ({{hazard}}, {{location}}).\nStage: {{stage}} – Risk: {{risk}}\n\n{{reason}}\n\n{{link}}' },
+  { id: 'tpl_new_fr', name: 'New signal (French)', lang: 'fr', subject: '[Signal {{key}}] Nouveau signal : {{hazard}} – {{location}}', body: 'Bonjour,\n\nUn nouveau signal a été enregistré.\n\nClé : {{key}}\nRésumé : {{title}}\nDanger : {{hazard}}\nLieu : {{location}}\nDate de début : {{onset}}\nCas / décès : {{cases}} / {{deaths}}\nSecteurs : {{sectors}}\n\nMerci de le trier dans les 24 heures :\n{{link}}\n\nGestion des signaux – {{date}}' },
+  { id: 'tpl_stage_fr', name: 'Stage change (French)', lang: 'fr', subject: '[Signal {{key}}] Étape : {{stage}}', body: 'Le signal {{key}} ({{hazard}}, {{location}}) est passé à l’étape « {{stage}} » par {{user}}.\n\nMotif / notes : {{reason}}\nResponsable : {{owner}}\n\n{{link}}' },
+  { id: 'tpl_decision_fr', name: 'Risk decision / high risk (French)', lang: 'fr', subject: '[Signal {{key}}] Risque {{risk}} – décision : {{decision}}', body: 'Évaluation des risques du signal {{key}}\n\nDanger : {{hazard}}\nLieu : {{location}}\nRisque retenu : {{risk}}\nDécision : {{decision}}\nJustification : {{reason}}\n\nÉvalué par {{user}} le {{date}}.\n{{link}}' },
+  { id: 'tpl_overdue_fr', name: 'Overdue reminder (French)', lang: 'fr', subject: '[Signal {{key}}] En retard à l’étape {{stage}}', body: 'Rappel : le signal {{key}} ({{hazard}}, {{location}}) a dépassé le délai de l’étape « {{stage}} ».\nResponsable : {{owner}}\n\nMerci d’agir dès que possible :\n{{link}}' },
+  { id: 'tpl_sector_fr', name: 'Request confirmation from another sector (French)', lang: 'fr', subject: '[Signal {{key}}] Demande de confirmation intersectorielle', body: 'Bonjour,\n\nNous vous demandons de confirmer ou d’infirmer le signal suivant :\n\n{{title}}\nDanger : {{hazard}}\nLieu : {{location}}\nDate de début : {{onset}}\n\nMerci de répondre à {{user}}.\n{{link}}' },
+  { id: 'tpl_general_fr', name: 'General update (French)', lang: 'fr', subject: '[Signal {{key}}] Mise à jour', body: 'Mise à jour sur le signal {{key}} ({{hazard}}, {{location}}).\nÉtape : {{stage}} – Risque : {{risk}}\n\n{{reason}}\n\n{{link}}' }
 ];
 
 const rules = [
@@ -92,38 +98,53 @@ const rules = [
 export function defaultConfig() {
   return {
     eios: { ...DEFAULT_EIOS },
-    version: 1, countryCode: 'DJ', timeZone: 'Africa/Djibouti', defaultLang: 'fr',
+    version: 1, countryCode: '', timeZone: '', defaultLang: 'en',
     officialChannels: ['HEALTH_FACILITY', 'LAB', 'POE', 'IBS_SYSTEM', 'HOTLINE'],
     historicalWeeks: 4, dup: { days: 7, level: 2, text: true }, autoNotify: true,
     hazards: Object.fromEntries(OPTION_CODES.hazard.map(c => [c, { enabled: true }])),
-    customHazards: [],
+    customHazards: [], enrichNeighbours: [], mapTiles: { url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', attribution: '© OpenStreetMap' },
     leadSector: { BIOLOGICAL: 'HUMAN', CHEMICAL: 'ENVIRONMENT', RADIONUCLEAR: 'CIVIL_PROTECTION', NATURAL: 'CIVIL_PROTECTION', TECHNOLOGICAL: 'CIVIL_PROTECTION', SOCIETAL: 'CIVIL_PROTECTION', UNKNOWN: 'HUMAN' },
     animalHazards: ['BIO_ANIMAL_DEATHS', 'BIO_ZOONOSIS', 'BIO_RABIES'],
     sla: { triageH: 24, verificationH: 24, riskH: 24, detectionD: 7, notificationH: 24, responseD: 7, warnPct: 75, review: { LOW: 7, MODERATE: 3, HIGH: 2, VERY_HIGH: 1 } },
-    definitions, ibsDataSet: 'SD5Z07SJjxX', ibsRules: [], ibsSeeded: false, lastScan: null,
+    definitions, ibsDataSet: '', ibsRules: [], ibsSeeded: false, lastScan: null,
     risk: { defaultTool: 'QIRA', qira, highThreat: ['BIO_VHF', 'BIO_PLAGUE', 'BIO_AWD', 'BIO_ZOONOSIS', 'CHE_SPILL', 'RAD_EXPOSURE', 'BIO_AFP', 'BIO_MENINGITIS'] },
     contacts: [], templates, rules, sectorFocal: {}
   };
 }
 
+// The contact list and the addresses typed into notification rules are personal data. They live in their own key
+// ('contacts'), closed to reporters and viewers; the shared 'config' key and its history never hold them.
+export function splitPrivate(c) {
+  const { contacts, _contactsDenied, _saved, _movePrivate, ...rest } = c; const ruleEmails = {};
+  const rules = (rest.rules || []).map(r => { if (r.emails) ruleEmails[r.id] = r.emails; return { ...r, emails: '' }; });
+  return { shared: { ...rest, rules }, priv: { contacts: contacts || [], ruleEmails } };
+}
+const joinPrivate = (c, priv) => ({ ...c, contacts: priv.contacts || c.contacts || [], rules: (c.rules || []).map(r => ({ ...r, emails: (priv.ruleEmails || {})[r.id] || r.emails || '' })) });
+const hasPrivate = (c) => !!((c.contacts || []).length || (c.rules || []).some(r => r.emails));
+
 let current = null;
 export function cfg() { return current; }
 export async function loadConfig() {
   const saved = await dsGet('config', null);
-  const def = defaultConfig();
-  current = saved ? deepMerge(def, saved) : def;
+  const def = defaultConfig(); let priv = {}, denied = false;
+  try { priv = (await dsGet('contacts', {})) || {}; } catch (e) { if (e.status !== 403 && e.status !== 401) throw e; denied = true; }
+  current = joinPrivate(saved ? deepMerge(def, saved) : def, priv);
   if (!saved || !saved.risk || !saved.risk.qira || saved.risk.qira.version !== 2) current.risk.qira = def.risk.qira; // migrate earlier draft structure
-  current._saved = !!saved;
+  current._saved = !!saved; current._contactsDenied = denied; current._movePrivate = !!saved && hasPrivate(saved);
   return current;
 }
 export async function saveConfig(next, user) {
-  const clean = JSON.parse(JSON.stringify(next)); delete clean._saved;
-  clean.updatedAt = new Date().toISOString(); clean.updatedBy = user;
-  const hist = (await dsGet('config-history', [])) || [];
-  if (current && current._saved) { const prev = JSON.parse(JSON.stringify(current)); delete prev._saved; hist.unshift(prev); }
+  const before = current || {};
+  // a revision restored from the history has no contacts: keep the ones in use
+  const { shared, priv } = splitPrivate(JSON.parse(JSON.stringify({ ...next, contacts: next.contacts || before.contacts || [] })));
+  const clean = { ...shared, updatedAt: new Date().toISOString(), updatedBy: user };
+  const hist = ((await dsGet('config-history', [])) || []).map(x => splitPrivate(x).shared);
+  if (before._saved) hist.unshift(splitPrivate(JSON.parse(JSON.stringify(before))).shared);
+  // first, so that nothing is removed from 'config' before it is safe in its own key
+  if (!before._contactsDenied) { await protectKey('contacts'); await dsSet('contacts', priv); }
   await dsSet('config-history', hist.slice(0, 20));
   await dsSet('config', clean);
-  current = { ...clean, _saved: true };
+  current = { ...joinPrivate(clean, before._contactsDenied ? {} : priv), _saved: true, _contactsDenied: !!before._contactsDenied, _movePrivate: false };
   return current;
 }
 function deepMerge(a, b) {

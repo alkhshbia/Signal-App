@@ -22,7 +22,7 @@ This connector imports articles pinned in EIOS, for one community (`egypt_16` by
 
 ## Updating from 1.3.0
 
-Version 1.4.0 of the app has its own program and the data store namespace `signal-app`. A connector installed with an earlier version keeps writing to the earlier program. To feed this app, install the connector package from this version, then give its user access to the new program and namespace.
+The app has, since version 1.4.0, its own program and the data store namespace `signal-app`. A connector installed with an earlier version keeps writing to the earlier program. To feed this app, install the connector package from this version, then give its user access to the new program and namespace.
 
 ## Requirements
 
@@ -34,6 +34,7 @@ Version 1.4.0 of the app has its own program and the data store namespace `signa
 - A DHIS2 user for the connector (for example `eios-connector`), with:
   - data capture access to the *Signal management* program and its org units (national level is enough),
   - read and write access to the `signal-app` data store namespace,
+  - access to the *Signal management* app in a user role, because the namespace is reserved for the app,
   - a **Personal Access Token** (Profile → Personal access tokens).
 
 ## Install

@@ -8,18 +8,20 @@ const { IDS } = await import('../src/ids.js');
 const { S, loadSignal, loadSession } = await import('../src/store.js');
 const { loadConfig, cfg } = await import('../src/config.js');
 
-export const server = { store: new Map(), te: new Map(), events: new Map(), users: [], mails: [], messages: [], failMail: false, denyUsers: false, imports: 0, attrs: {} };
+export const server = { store: new Map(), te: new Map(), events: new Map(), users: [], mails: [], messages: [], failMail: false, denyUsers: false, deny: '', shared: [], imports: 0, attrs: {} };
 const reply = (status, body) => ({ ok: status < 400, status, statusText: '', text: async () => JSON.stringify(body ?? null), json: async () => body });
 
 globalThis.fetch = async (url, { method = 'GET', body } = {}) => {
   const u = new URL(url); const path = u.pathname.replace('/api', ''); const q = u.searchParams;
   if (path.startsWith('/dataStore/')) {
-    const key = path.split('/').slice(2).join('/'); const has = server.store.has(key);
+    if (path.endsWith('/metaData')) return server.store.has(path.split('/').slice(2, 4).join('/')) ? reply(200, { id: path.split('/')[3] }) : reply(404, {});
+    const key = path.split('/').slice(2).join('/'); if (server.deny && key.endsWith(server.deny)) return reply(403, {}); const has = server.store.has(key);
     if (method === 'GET') return has ? reply(200, JSON.parse(server.store.get(key))) : reply(404, {});
     if (method === 'POST') { if (has) return reply(409, {}); server.store.set(key, body); return reply(201, {}); }
     if (method === 'PUT') { if (!has) return reply(404, {}); server.store.set(key, body); return reply(200, {}); }
     server.store.delete(key); return reply(200, {});
   }
+  if (path === '/sharing') { server.shared.push(q.get('id')); return reply(200, {}); }
   if (path === '/me') return reply(200, server.me);
   if (path.startsWith('/programs/')) return reply(200, {});
   if (path === '/users') {
@@ -51,7 +53,7 @@ export async function as(username, ...groups) {
   await loadSession();
 }
 export async function reset(attrs = {}) {
-  Object.assign(server, { mails: [], messages: [], failMail: false, denyUsers: false, imports: 0, attrs: {} }); server.store.clear(); server.events.clear(); S.signals = [];
+  Object.assign(server, { mails: [], messages: [], failMail: false, denyUsers: false, deny: '', shared: [], imports: 0, attrs: {} }); server.store.clear(); server.events.clear(); S.signals = [];
   server.users = ['manager', 'assessor', 'triage', 'nomail'].map(x => ({ id: 'id-' + x, username: x, displayName: x, email: x === 'nomail' ? '' : x + '@example.org' }));
   for (const [k, v] of Object.entries({ key: 'SIG-XX-1', title: 'Secret title', stage: 'EARLY_ACTION', owner: 'manager', ...attrs })) server.attrs[IDS.attributes[k]] = v;
   await loadConfig(); cfg().defaultLang = 'en'; await as('manager', 'managers');
