@@ -1,6 +1,6 @@
 {
   "name": "signal-management",
-  "version": "1.4.0",
+  "version": "2.3.0",
   "description": "All-hazard signal management for DHIS2: event-based surveillance, risk assessment, 7-1-7, EIOS connector",
   "license": "BSD-3-Clause",
   "private": true,

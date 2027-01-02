@@ -14,6 +14,7 @@ DHIS2 superusers bypass sharing and see everything.
 | Risk assessment, early actions, 7-1-7 records | Risk, Early action, 7-1-7 stages | Read | Read, write | Read, write | Read, write | Read | – |
 | Notification log (recipients' addresses) | Notification log stage | Write only | Read, write | Read, write | Read, write | – | – |
 | Configuration | Data store `signal-app/config` | Read | Read | Read | Read | Read | Read, write |
+| Contacts, and addresses typed into notification rules | `signal-app/contacts` | – | Read, write | Read, write | Read, write | – | Read, write |
 | Configuration history | `signal-app/config-history` | – | – | – | – | – | Read, write |
 | Reminder state | `signal-app/notify-state` | – | Read, write | Read, write | Read, write | – | Read, write |
 | Threshold scan state | `signal-app/ibs-state` | Read | Read | Read | Read, write | Read | Read, write |
@@ -51,7 +52,7 @@ This version has its own program, groups and data store. The earlier ones are no
   - Every change is kept in the workflow log and the DHIS2 tracker audit.
 - **Free-text notes:** notes typed in triage, verification or action forms are not moved to the restricted stage. Don't put personal details in those fields.
 - **Locks:** the app creates short-lived `lock-*` keys so that two people do not send the same message. They hold a username and a time.
-- **Data store namespace:** any user can create new keys in the `signal-app` namespace. The app reads only the keys listed above, whose sharing is set by Setup.
+- **Data store namespace:** the `signal-app` namespace is reserved for users with access to the app. Any of them can create new keys in it. The app reads only the keys listed above, whose sharing is set by Setup.
 
 ## Reporting a problem
 

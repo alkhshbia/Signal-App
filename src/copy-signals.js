@@ -130,8 +130,10 @@ export async function runCopy(plan, log = () => {}) {
 // notify twice; API keys live in DHIS2 routes and are never read.
 export async function copySettings(user) {
   const res = await get(`/dataStore/${OLD_NS}/config`).catch(() => null); if (!res) throw new Error('No earlier settings found.');
-  const own = defaultConfig(); const next = { ...own, ...Object.fromEntries(Object.entries(res).filter(([k]) => k in own || ['ai', 'enrichSources', 'enrichNeighbours', 'related', 'taxonomy', 'reportOrg', 'emailFooter'].includes(k))) };
+  const own = defaultConfig(); const next = { ...own, ...Object.fromEntries(Object.entries(res).filter(([k]) => k in own || ['ai', 'enrichSources', 'related', 'taxonomy', 'reportOrg', 'emailFooter'].includes(k))) };
   next.autoNotify = false; next.eios = { ...(next.eios || {}), enabled: false };
-  if (next.ai) next.ai = { ...next.ai, enabled: false, routeCode: undefined, route: undefined };
+  if (next.ai) { next.ai = { ...next.ai, enabled: false }; delete next.ai.routeCode; delete next.ai.route; }
+  // versions up to 1.3.0 knew one country's neighbours without a setting
+  if (!(res.enrichNeighbours || []).length && String(res.countryCode).toUpperCase() === 'DJ') next.enrichNeighbours = ['Ethiopia', 'Somalia', 'Somaliland', 'Eritrea', 'Yemen'];
   return saveConfig(next, user);
 }

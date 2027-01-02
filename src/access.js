@@ -14,6 +14,7 @@ const acc = (map) => Object.entries(map).map(([k, access]) => ({ id: G[k], acces
 export const DATASTORE_RULES = {
   'config':         { public: 'r-------', groups: { admins: 'rw------' } },
   'config-history': { public: '--------', groups: { admins: 'rw------' } },
+  'contacts':       { public: '--------', groups: { triage: 'rw------', assessors: 'rw------', managers: 'rw------', admins: 'rw------' } },
   'notify-state':   { public: '--------', groups: { triage: 'rw------', assessors: 'rw------', managers: 'rw------', admins: 'rw------' } },
   'ibs-state':      { public: 'r-------', groups: { managers: 'rw------', admins: 'rw------' } },
   'eios-state':     { public: 'r-------', groups: { admins: 'rw------', managers: 'rw------' }, connectorUser: true }
@@ -32,6 +33,13 @@ async function setSharing(type, id, publicAccess, userGroupAccesses, userAccesse
 
 async function keyMeta(key) {
   try { return await get(`/dataStore/${NS}/${key}/metaData`); } catch (e) { if (e.status === 404) return null; throw e; }
+}
+
+// Closes one key before anything private is written to it: created empty if needed, then shared by its rule.
+export async function protectKey(key) {
+  let meta = await keyMeta(key);
+  if (!meta) { await post(`/dataStore/${NS}/${key}`, {}); meta = await keyMeta(key); }
+  await setSharing('dataStore', meta.id, DATASTORE_RULES[key].public, acc(DATASTORE_RULES[key].groups));
 }
 
 // Applies the data store and route sharing. Creates missing keys first so that they never start public.

@@ -20,7 +20,10 @@ export const PROVIDERS = {
   custom: { label: 'Other OpenAI-compatible', endpoint: 'https://', model: '', format: 'openai', auth: 'bearer', models: [] }
 };
 
-export function aiCfg() { return { provider: 'deepseek', routeCode: AI_ROUTE_CODE, model: '', temperature: 0.2, maxTokens: 1500, enabled: false, ...(cfg().ai || {}) }; }
+export function aiCfg() { return { provider: '', routeCode: AI_ROUTE_CODE, model: '', temperature: 0.2, maxTokens: 1500, enabled: false, ...(cfg().ai || {}) }; }
+
+// The hosted provider that requests leave DHIS2 for, or '' when AI is off or the model runs on a local server.
+export function hostedProvider(ai = aiCfg()) { const p = PROVIDERS[ai.provider]; return ai.enabled && p && !p.local ? p.label : ''; }
 
 let routeIdCache = {};
 export async function findRoute(code) {
@@ -48,13 +51,13 @@ export async function saveAiRoute({ provider, endpoint, key }) {
 }
 
 export async function aiAvailable() {
-  const c = aiCfg(); if (!c.enabled) return false;
+  const c = aiCfg(); if (!c.enabled || !PROVIDERS[c.provider]) return false;
   try { return !!(await findRoute(c.routeCode || AI_ROUTE_CODE)); } catch { return false; }
 }
 
 // messages: [{role:'system'|'user'|'assistant', content}]
 export async function aiChat(messages, { maxTokens, json = false, temperature } = {}) {
-  const c = aiCfg(); const p = PROVIDERS[c.provider] || PROVIDERS.custom;
+  const c = aiCfg(); const p = PROVIDERS[c.provider]; if (!p) throw new Error('No AI provider is chosen.');
   const route = await findRoute(c.routeCode || AI_ROUTE_CODE); if (!route) throw new Error('AI is not configured (no route ' + (c.routeCode || AI_ROUTE_CODE) + ').');
   const model = c.model || p.model; const mt = maxTokens || c.maxTokens || 1500; const temp = temperature ?? c.temperature ?? 0.2;
   let body;

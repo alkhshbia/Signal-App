@@ -50,6 +50,32 @@ This is an all-hazard, multisectoral **event-based surveillance signal managemen
 - **EIOS connector (optional):** articles pinned in EIOS are imported as signals on a schedule. A unique article ID prevents duplicates (see [`connector/`](connector/)).
 - **Languages:** English, French and Arabic (partial).
 
+## External services
+
+The browser calls only:
+
+- the DHIS2 server;
+- the map tile server, `tile.openstreetmap.org` by default. Change it or turn it off in **Configuration → General**.
+
+Everything else is optional and runs through DHIS2 routes, which an administrator sets up in the app's **Configuration**. Nothing is sent until the route exists. Reporter details are never sent.
+
+| Route | Used for | Host |
+|---|---|---|
+| `sga-ai` | AI summaries | The chosen provider: DeepSeek, OpenAI, Anthropic, Google Gemini, Mistral, Azure OpenAI, OpenRouter, Groq, a local server, or another OpenAI-compatible endpoint |
+| `sga-src-pubmed`, `sga-src-europepmc` | Literature | `eutils.ncbi.nlm.nih.gov`, `www.ebi.ac.uk` |
+| `sga-src-whodon`, `sga-src-emro`, `sga-src-afro`, `sga-src-ecdc` | Official outbreak news | `www.who.int`, `www.emro.who.int`, `www.afro.who.int`, `www.ecdc.europa.eu` |
+| `sga-src-ont`, `sga-src-bing`, `sga-src-gdelt` | Media | `outbreaknewstoday.com`, `www.bing.com`, `api.gdeltproject.org` |
+| `sga-src-reliefweb` | Humanitarian reports | `api.reliefweb.int` |
+| `sga-src-promed`, `sga-src-gphin`, `sga-src-eios` | Restricted sources | Set by the administrator |
+
+Notifications use the DHIS2 server's own email settings. The optional EIOS connector runs on a server, not in the browser, and calls `eios.who.int` and `login.microsoftonline.com`.
+
+**AI** is off by default and no provider is chosen. When a hosted provider is on, the app shows a notice in **Configuration → AI** on the **Enrichment** tab and in **Reports**. In enrichment and in **Draft with AI** in Reports, restricted and confidential signals are left out, and signal titles are withheld, unless an administrator allows them. An API key typed in **Configuration → AI** is stored in the DHIS2 route and is never read back.
+
+## Use of AI tools in development
+
+AI coding assistants, mainly Anthropic's Claude (Claude Code), were used to write and refactor parts of the code, tests and documentation. The app itself contains no AI model.
+
 ## Requirements
 
 - DHIS2 2.41 or later. Tested on 2.43.

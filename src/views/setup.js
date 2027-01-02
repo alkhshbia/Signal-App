@@ -23,7 +23,7 @@ export async function renderSetup(root) {
   mount(root, h('p', { class: 'loading' }, t('loading')));
   const smtp = await smtpConfigured();
   let ouAssigned = false, ouTotal = 0; try { const p = await get(`/programs/${IDS.program}?fields=organisationUnits~size`); ouAssigned = p.organisationUnits; ouTotal = (await get('/organisationUnits?fields=id&pageSize=1')).pager.total; } catch {}
-  let dataOk = false; try { const ds = await get(`/dataSets/${cfg().ibsDataSet}?fields=id`); dataOk = !!ds.id; } catch {}
+  let dataOk = null; if (cfg().ibsDataSet) try { dataOk = false; const ds = await get(`/dataSets/${cfg().ibsDataSet}?fields=id`); dataOk = !!ds.id; } catch {}
   const acc = S.programInstalled ? await accessStatus() : { datastore: false, restrictedStage: false };
   const inGroup = S.roles.size > 0 && !S.superuser ? true : (S.me.userGroups || []).some(g => Object.values(IDS.userGroups).includes(g.id));
   const checks = [
@@ -32,10 +32,11 @@ export async function renderSetup(root) {
     [t('checkOus') + (S.programInstalled ? ` (${ouAssigned || 0}/${ouTotal})` : ''), S.programInstalled ? ouAssigned > 0 && ouAssigned >= ouTotal : false, null],
     [t('checkGroups'), inGroup, null],
     [t('checkSmtp'), smtp, null],
-    [t('checkData') + ` (${cfg().ibsDataSet})`, dataOk, '#/admin/ibs'],
-    ['IBS rules', (cfg().ibsRules || []).length > 0, '#/admin/ibs'],
+    [t('checkCountry'), !!(cfg().countryCode && cfg().timeZone), '#/admin/general'],
+    ...(cfg().ibsDataSet ? [[t('checkData') + ` (${cfg().ibsDataSet})`, dataOk, '#/admin/ibs'], ['IBS rules', (cfg().ibsRules || []).length > 0, '#/admin/ibs']] : []),
     [t('checkAccessDs'), acc.datastore, null],
-    [t('checkRestricted'), acc.restrictedStage, null]
+    [t('checkRestricted'), acc.restrictedStage, null],
+    [t('checkContacts'), !cfg()._movePrivate, null]
   ];
   const log = h('pre', { class: 'report small', hidden: true });
   const testTo = input('to', S.me.email || '', 'email', { placeholder: 'name@example.org' });
@@ -61,7 +62,8 @@ export async function renderSetup(root) {
             const n = await assignAllOus(); log.textContent += `\nProgram assigned to ${n} org units`;
             for (const k of ['managers', 'admins']) await post(`/userGroups/${IDS.userGroups[k]}/users/${S.me.id}`).catch(() => {});
             await loadSession();
-            if (!cfg()._saved) { const c = { ...cfg() }; try { c.ibsRules = await seedRules(c.ibsDataSet); c.ibsSeeded = true; } catch {} await saveConfig(c, S.me.username); }
+            if (!cfg()._saved) { const c = { ...cfg() }; if (c.ibsDataSet) try { c.ibsRules = await seedRules(c.ibsDataSet); c.ibsSeeded = true; } catch {} await saveConfig(c, S.me.username); }
+            else if (cfg()._movePrivate) { await saveConfig(cfg(), S.me.username); say(t('contactsMoved')); }
             await applyAccessRules(say);
             toast(t('metaInstalled', { s: JSON.stringify(stats) }));
             setTimeout(() => location.reload(), 800);
@@ -69,7 +71,7 @@ export async function renderSetup(root) {
         } catch (ex) { log.textContent = ex.message; } finally { e.target.disabled = false; }
       } }, '⬇ ' + t('installMeta')),
       h('button', { class: 'btn', disabled: !S.programInstalled, onclick: async () => { try { const n = await assignAllOus(); toast(t('ousAssigned', { n })); } catch (e) { toast(e.message, 'error'); } } }, t('assignOus')),
-      h('button', { class: 'btn', disabled: !S.programInstalled || !(S.superuser || can('configure')), onclick: async () => { log.hidden = false; log.textContent = ''; try { await applyAccessRules(x => { log.textContent += x + '\n'; }); toast(t('accessApplied')); } catch (e) { toast(e.message, 'error'); } } }, '🔒 ' + t('applyAccess')),
+      h('button', { class: 'btn', disabled: !S.programInstalled || !(S.superuser || can('configure')), onclick: async () => { log.hidden = false; log.textContent = ''; try { if (cfg()._movePrivate) { await saveConfig(cfg(), S.me.username); log.textContent += t('contactsMoved') + '\n'; } await applyAccessRules(x => { log.textContent += x + '\n'; }); toast(t('accessApplied')); } catch (e) { toast(e.message, 'error'); } } }, '🔒 ' + t('applyAccess')),
       h('button', { class: 'btn', onclick: async () => { for (const k of ['managers', 'admins']) await post(`/userGroups/${IDS.userGroups[k]}/users/${S.me.id}`).catch(() => {}); toast(t('saved')); } }, t('addMeToGroups')), log),
     S.programInstalled ? copyCard() : null,
     h('div', { class: 'card' }, h('h3', null, t('emailTest')), h('div', { class: 'filter-row' }, h('label', { class: 'inline' }, t('emailTo'), testTo),

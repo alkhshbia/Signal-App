@@ -1,6 +1,16 @@
 // Labels for the merged 7-1-7 tab, tasks, My actions and the copy of earlier signals (added in v1.4). These win over
 // older labels with the same key.
 export const EN = {
+  tzHint: "Leave empty to use each browser's time zone.",
+  neighboursL: "Neighbouring countries",
+  neighboursHint: "Separated by commas. Used to look for cross-border events.",
+  mapTilesL: "Map tile server",
+  mapTilesHint: "Called by the browser when a map is shown. Leave empty to show only the boundaries.",
+  aiHosted: "AI requests leave this DHIS2 server and go to {p}. Reporter details are never sent.",
+  aiChooseProvider: "Choose an AI provider first.",
+  checkCountry: "Country code and time zone set",
+  checkContacts: "Contacts kept apart from the shared configuration",
+  contactsMoved: "Contacts moved to their own protected entry.",
   inProgressS: "In progress",
   s_overdue: "Overdue",
   s_missing: "Notification date missing",
@@ -128,6 +138,16 @@ export const EN = {
   noWriteConfig: "You cannot change the configuration: only members of \"Signal app - Configuration admins\" can save it.",
 };
 export const FR = {
+  tzHint: "Laisser vide pour utiliser le fuseau horaire du navigateur.",
+  neighboursL: "Pays voisins",
+  neighboursHint: "Séparés par des virgules. Servent à chercher des événements transfrontaliers.",
+  mapTilesL: "Serveur de fonds de carte",
+  mapTilesHint: "Appelé par le navigateur à l’affichage d’une carte. Laisser vide pour ne montrer que les limites.",
+  aiHosted: "Les requêtes d’IA quittent ce serveur DHIS2 vers {p}. Les coordonnées du déclarant ne sont jamais envoyées.",
+  aiChooseProvider: "Choisissez d’abord un fournisseur d’IA.",
+  checkCountry: "Code pays et fuseau horaire définis",
+  checkContacts: "Contacts séparés de la configuration partagée",
+  contactsMoved: "Contacts déplacés dans leur propre entrée protégée.",
   inProgressS: "En cours",
   s_overdue: "En retard",
   s_missing: "Date de notification manquante",
@@ -255,6 +275,16 @@ export const FR = {
   noWriteConfig: "Vous ne pouvez pas modifier la configuration : seuls les membres de « Signal app - Configuration admins » peuvent l’enregistrer.",
 };
 export const AR = {
+  tzHint: "اتركه فارغًا لاستخدام المنطقة الزمنية للمتصفح.",
+  neighboursL: "الدول المجاورة",
+  neighboursHint: "مفصولة بفواصل. تُستخدم للبحث عن الأحداث العابرة للحدود.",
+  mapTilesL: "خادم خرائط الخلفية",
+  mapTilesHint: "يتصل به المتصفح عند عرض الخريطة. اتركه فارغًا لعرض الحدود فقط.",
+  aiHosted: "تغادر طلبات الذكاء الاصطناعي خادم DHIS2 إلى {p}. لا تُرسل بيانات المُبلِّغ أبدًا.",
+  aiChooseProvider: "اختر مزود الذكاء الاصطناعي أولًا.",
+  checkCountry: "رمز البلد والمنطقة الزمنية محددان",
+  checkContacts: "جهات الاتصال منفصلة عن الإعدادات المشتركة",
+  contactsMoved: "نُقلت جهات الاتصال إلى مدخل محمي خاص بها.",
   inProgressS: "قيد التنفيذ",
   s_overdue: "متأخرة",
   s_missing: "تاريخ الإبلاغ غير مسجل",

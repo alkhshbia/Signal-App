@@ -55,7 +55,7 @@ async function boot() {
     setCustomLabels(customLabelMap(cfg()));
     const ui = (S.me.settings && S.me.settings.keyUiLocale) || '';
     setLang(localStorage.getItem('sig.lang') || (['en', 'fr', 'ar'].includes(ui.slice(0, 2)) ? ui.slice(0, 2) : cfg().defaultLang || 'en'));
-    setTimeZone(cfg().timeZone || 'UTC');
+    setTimeZone(cfg().timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC');
     await loadOrgUnits();
     await loadSignals();
   } catch (e) { mount(app, h('div', { class: 'empty' }, 'Startup failed: ' + e.message)); return; }

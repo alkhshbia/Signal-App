@@ -27,7 +27,7 @@ export async function perfData(force) {
 
 // Filtered signal list + 7-1-7 rows
 export function scoped(d = D, f = F) {
-  const sigs = S.signals.filter(s => (!f.region || ouAncestor(s.orgUnit, 2) === f.region) && (!f.hazardGroup || s.a.hazardGroup === f.hazardGroup) && (!f.hazard || s.a.hazard === f.hazard)
+  const sigs = S.signals.filter(s => (!f.allow || f.allow(s)) && (!f.region || ouAncestor(s.orgUnit, 2) === f.region) && (!f.hazardGroup || s.a.hazardGroup === f.hazardGroup) && (!f.hazard || s.a.hazard === f.hazard)
     && (!f.method || s.a.method === f.method)
     && (f.status === 'all' || (f.status === 'open' ? isOpen(s) : !isOpen(s)))
     && (f.verification === 'all' || (f.verification === 'verified' ? !!s.a.verifiedAt : !s.a.verifiedAt))

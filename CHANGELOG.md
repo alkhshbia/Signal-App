@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.3.0
+
+This version continues the 1.x app. Versions 2.2.0 and 2.2.1 were a separate app under the same listing; 2.3.0 does not use their program or settings. It includes everything in 1.4.0 below, and these changes for the App Hub review:
+
+- **Contacts are private.** The contact list and the addresses typed into notification rules are kept in their own data store key, `signal-app/contacts`, which reporters and viewers cannot read. The configuration history no longer holds them. Notifications triggered by someone without access go only to DHIS2 users and groups.
+- **Reserved data store:** only users with access to the app can read or write the `signal-app` namespace.
+- **AI:** no provider is chosen by default, and AI cannot be turned on until one is. A notice shows when requests go to a hosted provider. **Draft with AI** in Reports now leaves out restricted and confidential signals and withholds titles, unless an administrator allows them, as enrichment does.
+- **External services:** the browser calls only the DHIS2 server and the map tile server, which can be changed or turned off. PubMed and WHO Disease Outbreak News now run through DHIS2 routes, like the other sources.
+- **Neutral defaults:** no built-in country, time zone, neighbouring countries or data set. English is the default language, with English email templates and French copies.
+- **Upgrading from 1.4.0:** run **Setup → Install / update metadata** or **Apply access rules** once to move the contacts, and **Configuration → Open sources → Create connections** for PubMed and WHO Disease Outbreak News. Saved settings are kept. The user of the EIOS connector needs access to the app.
+
 ## 1.4.0
 
 - **One 7-1-7 tab.** Early Actions is merged into it. Old links open the checklist.
