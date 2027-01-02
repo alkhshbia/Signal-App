@@ -1,7 +1,0 @@
-packages:
-  - 'packages/*'
-onlyBuiltDependencies:
-  - esbuild
-ignoredBuiltDependencies:
-  - '@dhis2/cli-helpers-engine'
-  - core-js-pure
